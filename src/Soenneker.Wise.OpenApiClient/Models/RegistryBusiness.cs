@@ -29,8 +29,6 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("businessName") is { } nullNodeBusinessName && nullNodeBusinessName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BusinessName = null;
             if (parseNode.GetChildNode("companyFullDescription") is null) { _explicitNullValueCompanyFullDescription = default!; _explicitNullProperties?.Remove("companyFullDescription"); }
             else if (parseNode.GetChildNode("companyFullDescription") is { } nullNodeCompanyFullDescription && nullNodeCompanyFullDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompanyFullDescription = null;
-            if (parseNode.GetChildNode("companyStatus") is null) { _explicitNullValueCompanyStatus = default!; _explicitNullProperties?.Remove("companyStatus"); }
-            else if (parseNode.GetChildNode("companyStatus") is { } nullNodeCompanyStatus && nullNodeCompanyStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompanyStatus = null;
             if (parseNode.GetChildNode("companyType") is null) { _explicitNullValueCompanyType = default!; _explicitNullProperties?.Remove("companyType"); }
             else if (parseNode.GetChildNode("companyType") is { } nullNodeCompanyType && nullNodeCompanyType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompanyType = null;
             if (parseNode.GetChildNode("firstLevelCategory") is null) { _explicitNullValueFirstLevelCategory = default!; _explicitNullProperties?.Remove("firstLevelCategory"); }
@@ -102,16 +100,6 @@ namespace Soenneker.Wise.OpenApiClient.Models
 #else
         public string CompanyFullDescription { get => _explicitNullValueCompanyFullDescription; set { _explicitNullValueCompanyFullDescription = value; AdditionalData?.Remove("companyFullDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyFullDescription"); else _explicitNullProperties?.Remove("companyFullDescription"); } }
         private string _explicitNullValueCompanyFullDescription = default!;
-#endif
-        /// <summary>Registration status of the business, in upper case. Values differ between countries.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CompanyStatus { get => _explicitNullValueCompanyStatus; set { _explicitNullValueCompanyStatus = value; AdditionalData?.Remove("companyStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyStatus"); else _explicitNullProperties?.Remove("companyStatus"); } }
-        private string? _explicitNullValueCompanyStatus = default!;
-#nullable restore
-#else
-        public string CompanyStatus { get => _explicitNullValueCompanyStatus; set { _explicitNullValueCompanyStatus = value; AdditionalData?.Remove("companyStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyStatus"); else _explicitNullProperties?.Remove("companyStatus"); } }
-        private string _explicitNullValueCompanyStatus = default!;
 #endif
         /// <summary>Legal form of the business, as one of the `companyType` values you can use when you create a business profile. Omitted when the legal form doesn&apos;t match any of them.</summary>
         public global::Soenneker.Wise.OpenApiClient.Models.RegistryBusinessCompanyType? CompanyType { get => _explicitNullValueCompanyType; set { _explicitNullValueCompanyType = value; AdditionalData?.Remove("companyType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyType"); else _explicitNullProperties?.Remove("companyType"); } }
@@ -214,14 +202,13 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "address", n => { Address = n.GetObjectValue<global::Soenneker.Wise.OpenApiClient.Models.RegistryAddress>(global::Soenneker.Wise.OpenApiClient.Models.RegistryAddress.CreateFromDiscriminatorValue); } },
                 { "alternativeBusinessNames", n => { AlternativeBusinessNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "businessFreeFormDescription", n => { BusinessFreeFormDescription = n.GetStringValue(); } },
                 { "businessName", n => { BusinessName = n.GetStringValue(); } },
                 { "companyFullDescription", n => { CompanyFullDescription = n.GetStringValue(); } },
-                { "companyStatus", n => { CompanyStatus = n.GetStringValue(); } },
                 { "companyType", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.RegistryBusinessCompanyType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCompanyType = default; _explicitNullProperties?.Remove("companyType"); AdditionalData["companyType"] = unknown; } else { CompanyType = parsed; AdditionalData.Remove("companyType"); } } },
                 { "firstLevelCategory", n => { FirstLevelCategory = n.GetStringValue(); } },
                 { "incorporationDate", n => { IncorporationDate = n.GetDateValue(); } },
@@ -245,7 +232,6 @@ namespace Soenneker.Wise.OpenApiClient.Models
             writer.WriteStringValue("businessFreeFormDescription", BusinessFreeFormDescription);
             writer.WriteStringValue("businessName", BusinessName);
             writer.WriteStringValue("companyFullDescription", CompanyFullDescription);
-            writer.WriteStringValue("companyStatus", CompanyStatus);
             writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.RegistryBusinessCompanyType>("companyType", CompanyType);
             writer.WriteStringValue("firstLevelCategory", FirstLevelCategory);
             writer.WriteDateValue("incorporationDate", IncorporationDate);

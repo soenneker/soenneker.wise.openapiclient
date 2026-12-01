@@ -25,17 +25,10 @@ namespace Soenneker.Wise.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The payinSessionId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PayinSessionId { get => _explicitNullValuePayinSessionId; set { _explicitNullValuePayinSessionId = value; AdditionalData?.Remove("payinSessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payinSessionId"); else _explicitNullProperties?.Remove("payinSessionId"); } }
-        private string? _explicitNullValuePayinSessionId = default!;
-#nullable restore
-#else
-        public string PayinSessionId { get => _explicitNullValuePayinSessionId; set { _explicitNullValuePayinSessionId = value; AdditionalData?.Remove("payinSessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payinSessionId"); else _explicitNullProperties?.Remove("payinSessionId"); } }
-        private string _explicitNullValuePayinSessionId = default!;
-#endif
-        /// <summary>The reference property</summary>
+        /// <summary>The `payinSessionId` value from the transfer to be funded. This ID links the payin to the transfer.</summary>
+        public Guid? PayinSessionId { get => _explicitNullValuePayinSessionId; set { _explicitNullValuePayinSessionId = value; AdditionalData?.Remove("payinSessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payinSessionId"); else _explicitNullProperties?.Remove("payinSessionId"); } }
+        private Guid? _explicitNullValuePayinSessionId = default!;
+        /// <summary>Additional statement reference (displayed alongside payment instrument reference).**Not supported for ACH and EFT**. Use `details.reference` in the [transfer request](/api-reference/standard-transfer/transfercreate) instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reference { get => _explicitNullValueReference; set { _explicitNullValueReference = value; AdditionalData?.Remove("reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reference"); else _explicitNullProperties?.Remove("reference"); } }
@@ -70,7 +63,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "payinSessionId", n => { PayinSessionId = n.GetStringValue(); } },
+                { "payinSessionId", n => { PayinSessionId = n.GetGuidValue(); } },
                 { "reference", n => { Reference = n.GetStringValue(); } },
             };
         }
@@ -81,7 +74,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("payinSessionId", PayinSessionId);
+            writer.WriteGuidValue("payinSessionId", PayinSessionId);
             writer.WriteStringValue("reference", Reference);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

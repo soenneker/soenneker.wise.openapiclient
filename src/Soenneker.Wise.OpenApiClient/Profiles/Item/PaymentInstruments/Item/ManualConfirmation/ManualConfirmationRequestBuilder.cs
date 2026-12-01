@@ -34,7 +34,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.Man
         {
         }
         /// <summary>
-        /// Manually confirms a payment instrument
+        /// Manually confirms a payment instrument.This step activates the payment instrument, changing the status from `PENDING` to `CONNECTED`, allowing it to be used to initiate payins.{% admonition type=&quot;warning&quot; name=&quot;Important!&quot; %}Only call this endpoint **after** you have obtained proper authorization from your customer according to [scheme requirements](/guides/product/send-money/funding/direct-debit/mandates-standards). This action confirms to Wise that you have followed all scheme rules.{% /admonition %}
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResource"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.Man
             return await RequestAdapter.SendAsync<global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResource>(requestInfo, global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResource.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Manually confirms a payment instrument
+        /// Manually confirms a payment instrument.This step activates the payment instrument, changing the status from `PENDING` to `CONNECTED`, allowing it to be used to initiate payins.{% admonition type=&quot;warning&quot; name=&quot;Important!&quot; %}Only call this endpoint **after** you have obtained proper authorization from your customer according to [scheme requirements](/guides/product/send-money/funding/direct-debit/mandates-standards). This action confirms to Wise that you have followed all scheme rules.{% /admonition %}
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

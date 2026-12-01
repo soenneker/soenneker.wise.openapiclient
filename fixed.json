@@ -11318,7 +11318,7 @@
           "link-requests"
         ],
         "summary": "Get embedded flow configuration",
-        "description": "Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.\n\nEmbedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).\n",
+        "description": "Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.\n\nEmbedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).\n",
         "operationId": "EmbeddedLinkRequestGet",
         "parameters": [
           {
@@ -15582,13 +15582,14 @@
         "tags": [
           "payment-instruments"
         ],
-        "summary": "Create instrument",
-        "description": "Creates a payment-instrument\n",
+        "summary": "Create payment instrument",
+        "description": "Creates the payment instrument resource used for funding transfers via direct debit funding method.\n\nPayment instruments record the bank funding source details and the account holder authorisation for Wise to collect payments from the account.\n",
         "operationId": "PaymentInstrumentsCreate",
         "parameters": [
           {
             "name": "profileId",
             "in": "path",
+            "description": "The profile ID of the Wise profile performing the transactions (that is, the transfers and payins).",
             "required": true,
             "schema": {
               "type": "integer",
@@ -15612,7 +15613,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "The payment instrument is created in a \u0060PENDING\u0060 status.\n\nThe payment instrument must be [confirmed](/api-reference/payment-instruments/paymentinstrumentconfirm) before it can be used for payins.\n",
             "headers": {
               "X-External-Correlation-Id": {
                 "$ref": "#/components/headers/X-External-Correlation-Id"
@@ -15682,6 +15683,7 @@
           {
             "name": "profileId",
             "in": "path",
+            "description": "The profile ID of the Wise profile that created the payment instrument.",
             "required": true,
             "schema": {
               "type": "integer",
@@ -15691,6 +15693,7 @@
           {
             "name": "paymentInstrumentId",
             "in": "path",
+            "description": "The ID of the payment instrument to retrieve.",
             "required": true,
             "schema": {
               "type": "string"
@@ -15703,7 +15706,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Returns the requested payment instrument resource.",
             "headers": {
               "X-External-Correlation-Id": {
                 "$ref": "#/components/headers/X-External-Correlation-Id"
@@ -15766,13 +15769,14 @@
         "tags": [
           "payment-instruments"
         ],
-        "summary": "Confirm instrument",
-        "description": "Manually confirms a payment instrument\n",
+        "summary": "Confirm payment instrument",
+        "description": "Manually confirms a payment instrument.\n\nThis step activates the payment instrument, changing the status from \u0060PENDING\u0060 to \u0060CONNECTED\u0060, allowing it to be used to initiate payins.\n\n{% admonition type=\u0022warning\u0022 name=\u0022Important!\u0022 %}\nOnly call this endpoint **after** you have obtained proper authorization from your customer according to [scheme requirements](/guides/product/send-money/funding/direct-debit/mandates-standards). This action confirms to Wise that you have followed all scheme rules.\n{% /admonition %}\n",
         "operationId": "PaymentInstrumentConfirm",
         "parameters": [
           {
             "name": "profileId",
             "in": "path",
+            "description": "The profile ID of the Wise profile that created the payment instrument.",
             "required": true,
             "schema": {
               "type": "integer",
@@ -15782,6 +15786,7 @@
           {
             "name": "paymentInstrumentId",
             "in": "path",
+            "description": "The ID of the payment instrument to confirm.",
             "required": true,
             "schema": {
               "type": "string"
@@ -15794,7 +15799,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Returns the payment instrument in a \u0060CONNECTED\u0060 status. Connected payment instruments can be used to initiate payins.",
             "headers": {
               "X-External-Correlation-Id": {
                 "$ref": "#/components/headers/X-External-Correlation-Id"
@@ -15857,13 +15862,14 @@
         "tags": [
           "payment-instruments"
         ],
-        "summary": "Get all payins for a given payment instrument",
-        "description": "Get all payins for a given payment instrument\n",
+        "summary": "Get all payins for a payment instrument",
+        "description": "Retrieves the most recent payins (up to 1000) for the specified payment instrument.\n\n{% admonition type=\u0022warning\u0022 %}\nPagination is not currently supported for this request.\n{% /admonition %}\n",
         "operationId": "PaymentInstrumentGetAllPayins",
         "parameters": [
           {
             "name": "profileId",
             "in": "path",
+            "description": "The profile ID of the Wise profile that created the payin.",
             "required": true,
             "schema": {
               "type": "integer",
@@ -15873,6 +15879,7 @@
           {
             "name": "paymentInstrumentId",
             "in": "path",
+            "description": "The ID of the payment instrument.",
             "required": true,
             "schema": {
               "type": "string"
@@ -15885,7 +15892,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Returns an array of the payin objects connected to the payment instrument (up to 1000).\n\nAll schemes return the same response structure.\n",
             "headers": {
               "X-External-Correlation-Id": {
                 "$ref": "#/components/headers/X-External-Correlation-Id"
@@ -15947,12 +15954,13 @@
           "payment-instruments"
         ],
         "summary": "Create payin",
-        "description": "Create a payin for payment instrument\n",
+        "description": "Request a payin for a transfer using a specific payment instrument.\n",
         "operationId": "PaymentInstrumentCreatePayin",
         "parameters": [
           {
             "name": "profileId",
             "in": "path",
+            "description": "The profile ID of the Wise profile performing the transaction.",
             "required": true,
             "schema": {
               "type": "integer",
@@ -15962,9 +15970,11 @@
           {
             "name": "paymentInstrumentId",
             "in": "path",
+            "description": "The ID of the payment instrument to use for the payin (payment instrument must be in a \u0060CONNECTED\u0060 state to use for a payin).",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           },
           {
@@ -15984,7 +15994,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Payin resource created successfully.\n\nThe payin is in a \u0060PROCESSING\u0060 state until updated to \u0060CONFIRMED\u0060, \u0060SETTLED\u0060, or \u0060FAILED\u0060 once the payin is processed.\n",
             "headers": {
               "X-External-Correlation-Id": {
                 "$ref": "#/components/headers/X-External-Correlation-Id"
@@ -16198,7 +16208,6 @@
                         "registrationNumber": "13211214",
                         "companyType": "LIMITED",
                         "companyFullDescription": "Activities of financial services holding companies",
-                        "companyStatus": "ACTIVE",
                         "incorporationDate": "2021-02-18",
                         "address": {
                           "addressFirstLine": "1st Floor Worship Square 65 Clifton Street",
@@ -16241,7 +16250,6 @@
                       "business": {
                         "businessName": "Kestrel Lane Consulting Ltd",
                         "registrationNumber": "SC654321",
-                        "companyStatus": "ACTIVE",
                         "address": {
                           "addressFirstLine": "3 Placeholder Street",
                           "city": "Glasgow",
@@ -33326,6 +33334,19 @@
         },
         "description": "A rough estimate of the monthly volumes the business intends to send or receive.\n"
       },
+      "BusinessOwnershipAttestation": {
+        "title": "BUSINESS_OWNERSHIP_ATTESTATION",
+        "required": [
+          "submissionData"
+        ],
+        "type": "object",
+        "properties": {
+          "submissionData": {
+            "$ref": "#/components/schemas/BusinessOwnershipAttestationSubmissionData"
+          }
+        },
+        "description": "Confirm that the business\u0027s ownership and control information is up to date and accurate. Submit this requirement after the other ownership requirements in the same KYC review. Until those requirements are submitted, this requirement is rejected.\n\nBefore you submit it, show your customer the ownership information you have provided and get their confirmation that it\u0027s up to date and accurate. Wise records the ownership information it holds at the time of submission as what your customer confirmed.\n\nIf the ownership information is incomplete, for example a controlling person or a shareholder\u0027s details are missing, the submission is rejected and the error names the section to complete.\n"
+      },
       "BusinessRegistrationDocs": {
         "title": "BUSINESS_REGISTRATION_DOCS",
         "required": [
@@ -33617,6 +33638,34 @@
         },
         "description": "A legal entity shareholder is another business or organisation that directly or indirectly owns part or all of the business being onboarded. Provide the name, registered country and ownership percentage of every legal entity shareholder that owns 25% or more, directly or indirectly. Do not include individual shareholders or the business being onboarded. If there are no qualifying legal entity shareholders, submit an empty list.\n"
       },
+      "PersonalProofOfAddress": {
+        "title": "PERSONAL_PROOF_OF_ADDRESS",
+        "required": [
+          "submissionData",
+          "files"
+        ],
+        "type": "object",
+        "properties": {
+          "submissionData": {
+            "$ref": "#/components/schemas/PersonalProofOfAddressSubmissionData"
+          },
+          "files": {
+            "examples": [
+              [
+                "document.pdf"
+              ]
+            ],
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "description": "Upload the proof document.\n\nAccepted file types: \u0060image/png\u0060 (\u0060.png\u0060), \u0060image/jpeg\u0060 (\u0060.jpg\u0060 or \u0060.jpeg\u0060) and \u0060application/pdf\u0060 (\u0060.pdf\u0060). The content type must match the file extension.\n\n\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n[\u0022document.pdf\u0022]\n\u0060\u0060\u0060\n"
+          }
+        },
+        "description": "A clear photo or scan of a document confirming the customer\u0027s residential address. It must show their full name and home address matching their profile, the issue date, and the issuer\u0027s name or logo.\n\nAccepted documents include:\n- Utility bills for gas, electricity or landline telephone.\n- Bank or credit card statements.\n- Council tax bills.\n- Vehicle registration or tax documents.\n- Photo driving licences showing the address and expiry date.\n- Rental agreements showing the customer\u0027s and landlord\u0027s names, property address, both signatures and tenancy dates.\n- University acceptance letters confirming an on-campus address, issued within 3 months.\n- Other government or financial institution documents.\n\nUtility bills, bank statements and council tax bills must be less than 3 months old. Documents from a local authority or an FCA-authorised institution, including annual council tax bills, may be accepted up to 12 months old.\n\nDon\u0027t submit mobile phone bills, PO box addresses, proof of a business address, Wise statements or transfer receipts, or documents from MoneyGram, Western Union or Revolut. A driving licence submitted here can\u0027t also be used as the customer\u0027s identity document.\n\nNo \u0060data\u0060 field is needed.\n"
+      },
       "ProofOfTradingAddress": {
         "title": "PROOF_OF_TRADING_ADDRESS",
         "required": [
@@ -33808,6 +33857,9 @@
             "$ref": "#/components/schemas/BusinessMonthlyVolume"
           },
           {
+            "$ref": "#/components/schemas/BusinessOwnershipAttestation"
+          },
+          {
             "$ref": "#/components/schemas/BusinessRegistrationDocs"
           },
           {
@@ -33848,6 +33900,9 @@
           },
           {
             "$ref": "#/components/schemas/LegalEntityShareholder"
+          },
+          {
+            "$ref": "#/components/schemas/PersonalProofOfAddress"
           },
           {
             "$ref": "#/components/schemas/ProofOfTradingAddress"
@@ -35350,19 +35405,29 @@
         "type": "object",
         "properties": {
           "addressFirstLine": {
-            "type": "string"
+            "type": "string",
+            "description": "Address first line (e.g., street name and number).",
+            "example": "123 Main St"
           },
           "city": {
-            "type": "string"
+            "type": "string",
+            "description": "City of the account holder\u0027s address.",
+            "example": "New York"
           },
           "country": {
-            "type": "string"
+            "type": "string",
+            "description": "Country of the account holder\u0027s address (ISO 3166-1 alpha-2 code).",
+            "example": "US"
           },
           "postCode": {
-            "type": "string"
+            "type": "string",
+            "description": "Postal code of the address.",
+            "example": "10001"
           },
           "state": {
-            "type": "string"
+            "type": "string",
+            "description": "State or province of the address.",
+            "example": "NY"
           }
         }
       },
@@ -35376,6 +35441,7 @@
             "maxLength": 254,
             "minLength": 0,
             "type": "string",
+            "description": "The email address of the account holder.",
             "x-client-original-format": "email"
           }
         }
@@ -35388,28 +35454,38 @@
         "type": "object",
         "properties": {
           "accountHolderName": {
-            "type": "string"
+            "type": "string",
+            "description": "Account holder name. Defaults to associated business profile\u0027s company name if not provided.",
+            "example": "John Doe"
           },
           "accountNumber": {
-            "type": "string"
+            "type": "string",
+            "description": "Bank account number for the payment instrument. \n\nFor SEPA, this is the IBAN.\n",
+            "example": "988466713"
           },
           "accountOwnerDetails": {
             "$ref": "#/components/schemas/AccountOwnerDetails"
           },
           "accountType": {
-            "type": "string"
+            "$ref": "#/components/schemas/InitialiseInstrumentRequestAccountType"
           },
           "bankCode": {
-            "type": "string"
+            "type": "string",
+            "description": "Bank identifier code. Required for ACH and EFT.\n\n- For ACH, provide the 9-digit ABA routing number.\n- For EFT, provide the 9-character routing number (institution \u002B transit).\n",
+            "example": "123000999"
           },
           "branchCode": {
-            "type": "string"
+            "type": "string",
+            "description": "UK sort code (format \u0060XX-XX-XX\u0060). Required for BACS only.",
+            "example": null
           },
           "reference": {
-            "type": "string"
+            "type": "string",
+            "description": "A reference value you can use to identify the payment instrument.\n\nThis field may end up on the debtor\u0027s bank statement and has different constraints based on the currency.\n\nSee our [payment instrument request examples](/guides/product/send-money/funding/direct-debit/create-payment-instrument#request-examples-by-scheme) for more details.\n",
+            "example": null
           },
           "type": {
-            "type": "string"
+            "$ref": "#/components/schemas/InitialiseInstrumentRequestType"
           }
         }
       },
@@ -35417,22 +35493,34 @@
         "type": "object",
         "properties": {
           "city": {
-            "type": "string"
+            "type": "string",
+            "description": "City of the account holder\u0027s address.",
+            "example": "New York"
           },
           "companyName": {
-            "type": "string"
+            "type": "string",
+            "description": "Name of the account holder\u0027s company.",
+            "example": "Example Company"
           },
           "country": {
-            "type": "string"
+            "type": "string",
+            "description": "Country of the account holder\u0027s address (ISO 3166-1 alpha-2 code).",
+            "example": "US"
           },
           "firstLine": {
-            "type": "string"
+            "type": "string",
+            "description": "Address first line (e.g., street name and number).",
+            "example": "123 Main St"
           },
           "postCode": {
-            "type": "string"
+            "type": "string",
+            "description": "Postal code of the address.",
+            "example": "10001"
           },
           "state": {
-            "type": "string"
+            "type": "string",
+            "description": "State or province of the address.",
+            "example": "NY"
           }
         }
       },
@@ -35440,35 +35528,49 @@
         "type": "object",
         "properties": {
           "accountNumber": {
-            "type": "string"
+            "type": "string",
+            "description": "Bank account number for the payment instrument. \n\nFor SEPA, this is the IBAN.\n",
+            "example": "988466713"
           },
           "accountOwnerDetails": {
             "$ref": "#/components/schemas/AccountOwnerDetailsDto"
           },
           "bankCode": {
-            "type": "string"
+            "type": "string",
+            "description": "Bank identifier code. Required for ACH and EFT.\n\n- For ACH, provide the 9-digit ABA routing number.\n- For EFT, provide the 9-character routing number (institution \u002B transit).\n",
+            "example": "123000999"
           },
           "bankName": {
-            "type": "string"
+            "type": "string",
+            "description": "Name of the bank.",
+            "example": "Example Bank"
           },
           "branchCode": {
-            "type": "string"
+            "type": "string",
+            "description": "UK sort code (format \u0060XX-XX-XX\u0060). Required for BACS only.",
+            "example": null
           },
           "disconnectReason": {
-            "type": "string"
+            "$ref": "#/components/schemas/PaymentInstrumentDetailsResourceDisconnectReason"
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "description": "Payment instrument ID. Save this value to use when [requesting a payin](/api-reference/payment-instruments/paymentinstrumentcreatepayin).",
+            "format": "uuid",
+            "example": "123e4567-e89b-12d3-a456-426614172222"
           },
           "reference": {
-            "type": "string"
+            "type": "string",
+            "description": "The reference value you provided when creating the payment instrument.",
+            "example": "REFERENCE01"
           },
           "status": {
-            "type": "string"
+            "$ref": "#/components/schemas/PaymentInstrumentDetailsResourceStatus"
           },
           "type": {
-            "type": "string"
+            "type": "string",
+            "description": "The scheme type for the payment instrument, used to determine the payment method.",
+            "example": "ACH"
           }
         }
       },
@@ -35476,28 +35578,44 @@
         "type": "object",
         "properties": {
           "amount": {
-            "type": "number"
+            "type": "number",
+            "description": "The payin amount (derived from the transfer).",
+            "format": "decimal",
+            "example": 100
           },
           "currency": {
-            "type": "string"
+            "type": "string",
+            "description": "The 3-character currency code of the payin (e.g.,\u0060GBP\u0060, \u0060EUR\u0060, \u0060USD\u0060, \u0060CAD\u0060).",
+            "example": "GBP"
           },
           "failureReason": {
-            "type": "string"
+            "$ref": "#/components/schemas/PayinSessionPayinInitiationResourceFailureReason"
           },
           "id": {
-            "type": "string"
+            "type": "string",
+            "description": "The unique payin ID.",
+            "format": "uuid",
+            "example": "123e4567-e89b-12d3-a456-426614174111"
           },
           "payinSessionId": {
-            "type": "string"
+            "type": "string",
+            "description": "The ID of the payin session from the transfer to be funded.",
+            "format": "uuid",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           },
           "paymentInstrumentId": {
-            "type": "string"
+            "type": "string",
+            "description": "The ID of the payment instrument used for the payin.",
+            "format": "uuid",
+            "example": "123e4567-e89b-12d3-a456-426614172222"
           },
           "reference": {
-            "type": "string"
+            "type": "string",
+            "description": "Additional statement reference (displayed alongside payment instrument reference).",
+            "example": "REFERENCE02"
           },
           "status": {
-            "type": "string"
+            "$ref": "#/components/schemas/PayinSessionPayinInitiationResourceStatus"
           }
         }
       },
@@ -35508,10 +35626,15 @@
         "type": "object",
         "properties": {
           "payinSessionId": {
-            "type": "string"
+            "type": "string",
+            "description": "The \u0060payinSessionId\u0060 value from the transfer to be funded. This ID links the payin to the transfer.",
+            "format": "uuid",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           },
           "reference": {
-            "type": "string"
+            "type": "string",
+            "description": "Additional statement reference (displayed alongside payment instrument reference).\n\n**Not supported for ACH and EFT**. Use \u0060details.reference\u0060 in the [transfer request](/api-reference/standard-transfer/transfercreate) instead.\n",
+            "example": "REFERENCE02"
           }
         }
       },
@@ -35575,11 +35698,6 @@
             "type": "string",
             "description": "Further description of the business, such as its entity type or nature of business.",
             "example": "Retail sale via mail order houses or via Internet"
-          },
-          "companyStatus": {
-            "type": "string",
-            "description": "Registration status of the business, in upper case. Values differ between countries.",
-            "example": "ACTIVE"
           },
           "incorporationDate": {
             "type": "string",
@@ -42189,6 +42307,29 @@
         },
         "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022data\u0022: {\n    \u0022amount\u0022: 4500.00,\n    \u0022currency\u0022: \u0022USD\u0022\n  },\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
       },
+      "BusinessOwnershipAttestationSubmissionData": {
+        "required": [
+          "data",
+          "version",
+          "kycReviewId"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/BusinessOwnershipAttestationSubmissionDataData"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "kycReviewId": {
+            "type": "string",
+            "description": "The ID of the KYC Review this submission belongs to.",
+            "format": "uuid",
+            "example": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+          }
+        },
+        "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022data\u0022: {\n    \u0022attested\u0022: true\n  },\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
+      },
       "BusinessRegistrationDocsSubmissionData": {
         "required": [
           "version",
@@ -42475,6 +42616,25 @@
           }
         },
         "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022data\u0022: {\n    \u0022legalEntityShareholders\u0022: [\n      {\n        \u0022name\u0022: \u0022Example Holdings Inc\u0022,\n        \u0022country\u0022: \u0022US\u0022,\n        \u0022ownershipPercentage\u0022: 40\n      }\n    ]\n  },\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
+      },
+      "PersonalProofOfAddressSubmissionData": {
+        "required": [
+          "version",
+          "kycReviewId"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "kycReviewId": {
+            "type": "string",
+            "description": "The ID of the KYC Review this submission belongs to.",
+            "format": "uuid",
+            "example": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+          }
+        },
+        "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
       },
       "ProofOfTradingAddressSubmissionData": {
         "required": [
@@ -46548,6 +46708,17 @@
             "type": "string",
             "description": "The currency code (e.g. \u0060USD\u0060, \u0060EUR\u0060).",
             "example": "USD"
+          }
+        }
+      },
+      "BusinessOwnershipAttestationSubmissionDataData": {
+        "required": [
+          "attested"
+        ],
+        "type": "object",
+        "properties": {
+          "attested": {
+            "$ref": "#/components/schemas/BusinessOwnershipAttestationSubmissionDataDataAttested"
           }
         }
       },
@@ -65704,6 +65875,204 @@
           ]
         }
       },
+      "InitialiseInstrumentRequestAccountType": {
+        "enum": [
+          "CHECKING",
+          "SAVINGS"
+        ],
+        "type": "string",
+        "description": "The type of account. Required for ACH and EFT.",
+        "example": "CHECKING",
+        "x-ms-enum": {
+          "name": "InitialiseInstrumentRequestAccountType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "CHECKING",
+              "name": "Checking"
+            },
+            {
+              "value": "SAVINGS",
+              "name": "Savings"
+            }
+          ]
+        }
+      },
+      "InitialiseInstrumentRequestType": {
+        "enum": [
+          "BACS",
+          "SEPA",
+          "ACH",
+          "EFT"
+        ],
+        "type": "string",
+        "description": "The scheme type for the payment instrument, used to determine the payment method.",
+        "example": "ACH",
+        "x-ms-enum": {
+          "name": "InitialiseInstrumentRequestType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "BACS",
+              "name": "Bacs"
+            },
+            {
+              "value": "SEPA",
+              "name": "Sepa"
+            },
+            {
+              "value": "ACH",
+              "name": "Ach"
+            },
+            {
+              "value": "EFT",
+              "name": "Eft"
+            }
+          ]
+        }
+      },
+      "PaymentInstrumentDetailsResourceDisconnectReason": {
+        "enum": [
+          "AUTHORISATION_REMOVED",
+          "ACCOUNT_NO_LONGER_VALID",
+          "REFER_TO_PAYER",
+          "INCORRECT_ACCOUNT_DETAILS",
+          "PAYMENT_INSTRUMENT_TYPE_NOT_ENABLED",
+          "MANUALLY_DISCONNECTED",
+          "OTHER"
+        ],
+        "type": "string",
+        "description": "Reason for the payment instrument being in a disconnected state.",
+        "example": null,
+        "x-ms-enum": {
+          "name": "PaymentInstrumentDetailsResourceDisconnectReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "AUTHORISATION_REMOVED",
+              "name": "AuthorisationRemoved"
+            },
+            {
+              "value": "ACCOUNT_NO_LONGER_VALID",
+              "name": "AccountNoLongerValid"
+            },
+            {
+              "value": "REFER_TO_PAYER",
+              "name": "ReferToPayer"
+            },
+            {
+              "value": "INCORRECT_ACCOUNT_DETAILS",
+              "name": "IncorrectAccountDetails"
+            },
+            {
+              "value": "PAYMENT_INSTRUMENT_TYPE_NOT_ENABLED",
+              "name": "PaymentInstrumentTypeNotEnabled"
+            },
+            {
+              "value": "MANUALLY_DISCONNECTED",
+              "name": "ManuallyDisconnected"
+            },
+            {
+              "value": "OTHER",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "PaymentInstrumentDetailsResourceStatus": {
+        "enum": [
+          "PENDING",
+          "CONNECTED",
+          "DISCONNECTED"
+        ],
+        "type": "string",
+        "description": "The status of the payment instrument.",
+        "example": "PENDING",
+        "x-ms-enum": {
+          "name": "PaymentInstrumentDetailsResourceStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "CONNECTED",
+              "name": "Connected"
+            },
+            {
+              "value": "DISCONNECTED",
+              "name": "Disconnected"
+            }
+          ]
+        }
+      },
+      "PayinSessionPayinInitiationResourceFailureReason": {
+        "enum": [
+          "REFER_TO_PAYER",
+          "AUTHORISATION_DISPUTED",
+          "PAYMENT_INSTRUMENT_DISCONNECTED",
+          "OTHER"
+        ],
+        "type": "string",
+        "description": "The reason for the payin failing. Will be \u0060null\u0060 unless \u0060status\u0060 is \u0060FAILED\u0060.\n\nSee our [Create payins guide](/guides/product/send-money/funding/direct-debit/create-payin#failure-reasons) for failure reason details.\n",
+        "example": null,
+        "x-ms-enum": {
+          "name": "PayinSessionPayinInitiationResourceFailureReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "REFER_TO_PAYER",
+              "name": "ReferToPayer"
+            },
+            {
+              "value": "AUTHORISATION_DISPUTED",
+              "name": "AuthorisationDisputed"
+            },
+            {
+              "value": "PAYMENT_INSTRUMENT_DISCONNECTED",
+              "name": "PaymentInstrumentDisconnected"
+            },
+            {
+              "value": "OTHER",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "PayinSessionPayinInitiationResourceStatus": {
+        "enum": [
+          "PROCESSING",
+          "CONFIRMED",
+          "SETTLED",
+          "FAILED"
+        ],
+        "type": "string",
+        "description": "The status of the payin.",
+        "example": "PROCESSING",
+        "x-ms-enum": {
+          "name": "PayinSessionPayinInitiationResourceStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PROCESSING",
+              "name": "Processing"
+            },
+            {
+              "value": "CONFIRMED",
+              "name": "Confirmed"
+            },
+            {
+              "value": "SETTLED",
+              "name": "Settled"
+            },
+            {
+              "value": "FAILED",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
       "RegistryBusinessCompanyType": {
         "enum": [
           "LIMITED",
@@ -68358,6 +68727,14 @@
             }
           ]
         }
+      },
+      "BusinessOwnershipAttestationSubmissionDataDataAttested": {
+        "enum": [
+          true
+        ],
+        "type": "boolean",
+        "description": "Whether your customer confirmed that their ownership information is up to date and accurate. Must be \u0060true\u0060.",
+        "example": true
       },
       "BusinessSourceOfWealthSubmissionDataDataSourceOfWealthListItem": {
         "enum": [
@@ -72326,6 +72703,7 @@
           "BUSINESS_INCOME_CLASSIFICATION",
           "BUSINESS_INCORPORATION_DATE",
           "BUSINESS_MONTHLY_VOLUME",
+          "BUSINESS_OWNERSHIP_ATTESTATION",
           "BUSINESS_REGISTRATION_DOCS",
           "BUSINESS_SHAREHOLDER_CONTACT_DETAILS",
           "BUSINESS_SHAREHOLDERS_CHECK",
@@ -72340,6 +72718,7 @@
           "JPN_BUSINESS_CERT",
           "JPN_PERSONAL_MYNUMBER",
           "LEGAL_ENTITY_SHAREHOLDER",
+          "PERSONAL_PROOF_OF_ADDRESS",
           "PROOF_OF_TRADING_ADDRESS",
           "SOURCE_OF_FUNDS",
           "SOURCE_OF_WEALTH",
@@ -72399,6 +72778,10 @@
               "name": "BusinessMonthlyVolume"
             },
             {
+              "value": "BUSINESS_OWNERSHIP_ATTESTATION",
+              "name": "BusinessOwnershipAttestation"
+            },
+            {
               "value": "BUSINESS_REGISTRATION_DOCS",
               "name": "BusinessRegistrationDocs"
             },
@@ -72453,6 +72836,10 @@
             {
               "value": "LEGAL_ENTITY_SHAREHOLDER",
               "name": "LegalEntityShareholder"
+            },
+            {
+              "value": "PERSONAL_PROOF_OF_ADDRESS",
+              "name": "PersonalProofOfAddress"
             },
             {
               "value": "PROOF_OF_TRADING_ADDRESS",
@@ -77031,7 +77418,7 @@
     },
     {
       "name": "payment-instruments",
-      "description": "This set of APIs allows you to create and utilize payment instruments for direct debits.",
+      "description": "These operations allow you to create payment instruments and use them for direct debit funding.",
       "x-displayName": "Payment Instruments"
     },
     {
@@ -78639,7 +79026,7 @@
           "recipient"
         ],
         "summary": "Recipient state change",
-        "description": "Triggered when a recipient account created or changed through hosted recipient creation changes state.\nSee the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow) for an example recipient creation flow.\n\nEvents may not be delivered in the order they occurred. Use \u0060data.resource.occurred_at\u0060 to reconcile the order.\nSee the [Event Ordering](/guides/developer/webhooks/event-ordering) guide for details.\n\n* Event type: \u0060recipients#state-change\u0060\n* Profile level subscriptions: Supported\n* Application level subscriptions: Supported\n",
+        "description": "Triggered when a recipient account created or changed through hosted recipient creation changes state.\nSee the [Create recipient flow guide](/guides/product/embedded-flows/flows/recipient-creation) for details on how the flow works.\n\nEvents may not be delivered in the order they occurred. Use \u0060data.resource.occurred_at\u0060 to reconcile the order.\nSee the [Event Ordering](/guides/developer/webhooks/event-ordering) guide for details.\n\n* Event type: \u0060recipients#state-change\u0060\n* Profile level subscriptions: Supported\n* Application level subscriptions: Supported\n",
         "operationId": "EventRecipientsStateChange",
         "parameters": [
           {

@@ -1486,8 +1486,8 @@ tags:
   - name: payment-instruments
     x-displayName: Payment Instruments
     description: >-
-      This set of APIs allows you to create and utilize payment instruments for
-      direct debits.
+      These operations allow you to create payment instruments and use them for
+      direct debit funding.
   - name: user
     x-displayName: Users
     description: >
@@ -10290,6 +10290,7 @@ paths:
               - BUSINESS_INCOME_CLASSIFICATION
               - BUSINESS_INCORPORATION_DATE
               - BUSINESS_MONTHLY_VOLUME
+              - BUSINESS_OWNERSHIP_ATTESTATION
               - BUSINESS_REGISTRATION_DOCS
               - BUSINESS_SHAREHOLDER_CONTACT_DETAILS
               - BUSINESS_SHAREHOLDERS_CHECK
@@ -10304,6 +10305,7 @@ paths:
               - JPN_BUSINESS_CERT
               - JPN_PERSONAL_MYNUMBER
               - LEGAL_ENTITY_SHAREHOLDER
+              - PERSONAL_PROOF_OF_ADDRESS
               - PROOF_OF_TRADING_ADDRESS
               - SOURCE_OF_FUNDS
               - SOURCE_OF_WEALTH
@@ -11407,9 +11409,8 @@ paths:
 
 
         Embedded Flows uses this endpoint to load the configuration for a
-        previously created link request. For an example flow, see the [Embedded
-        Flows
-        guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+        previously created link request. For example flows, see the [Embedded
+        Flows guides](/guides/product/embedded-flows).
       tags:
         - link-requests
       security:
@@ -14436,13 +14437,20 @@ paths:
           $ref: '#/components/responses/429'
   /profiles/{profileId}/payment-instruments:
     post:
-      operationId: paymentInstrumentsCreate
-      description: |
-        Creates a payment-instrument
-      security:
-        - UserToken: []
       tags:
         - payment-instruments
+      summary: Create payment instrument
+      operationId: paymentInstrumentsCreate
+      description: >
+        Creates the payment instrument resource used for funding transfers via
+        direct debit funding method.
+
+
+        Payment instruments record the bank funding source details and the
+        account holder authorisation for Wise to collect payments from the
+        account.
+      security:
+        - UserToken: []
       parameters:
         - in: path
           name: profileId
@@ -14450,20 +14458,29 @@ paths:
           schema:
             type: integer
             format: int64
+          description: >-
+            The profile ID of the Wise profile performing the transactions (that
+            is, the transfers and payins).
         - $ref: '#/components/parameters/X-External-Correlation-Id'
       requestBody:
+        required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/InitialiseInstrumentRequest'
-        required: true
       responses:
         '200':
+          description: >
+            The payment instrument is created in a `PENDING` status.
+
+
+            The payment instrument must be
+            [confirmed](/api-reference/payment-instruments/paymentinstrumentconfirm)
+            before it can be used for payins.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentInstrumentDetailsResource'
-          description: OK
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -14471,16 +14488,16 @@ paths:
               $ref: '#/components/headers/x-trace-id'
         '429':
           $ref: '#/components/responses/429'
-      summary: Create instrument
   /profiles/{profileId}/payment-instruments/{paymentInstrumentId}:
     get:
+      tags:
+        - payment-instruments
+      summary: Get payment instrument
       operationId: paymentInstrumentsGet
       description: |
         Retrieves a payment instrument.
       security:
         - UserToken: []
-      tags:
-        - payment-instruments
       parameters:
         - in: path
           name: profileId
@@ -14488,19 +14505,23 @@ paths:
           schema:
             type: integer
             format: int64
+          description: >-
+            The profile ID of the Wise profile that created the payment
+            instrument.
         - in: path
           name: paymentInstrumentId
           required: true
           schema:
             type: string
+          description: The ID of the payment instrument to retrieve.
         - $ref: '#/components/parameters/X-External-Correlation-Id'
       responses:
         '200':
+          description: Returns the requested payment instrument resource.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentInstrumentDetailsResource'
-          description: OK
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -14508,16 +14529,30 @@ paths:
               $ref: '#/components/headers/x-trace-id'
         '429':
           $ref: '#/components/responses/429'
-      summary: Get payment instrument
   /profiles/{profileId}/payment-instruments/{paymentInstrumentId}/manual-confirmation:
     post:
-      operationId: paymentInstrumentConfirm
-      description: |
-        Manually confirms a payment instrument
-      security:
-        - UserToken: []
       tags:
         - payment-instruments
+      summary: Confirm payment instrument
+      operationId: paymentInstrumentConfirm
+      description: >
+        Manually confirms a payment instrument.
+
+
+        This step activates the payment instrument, changing the status from
+        `PENDING` to `CONNECTED`, allowing it to be used to initiate payins.
+
+
+        {% admonition type="warning" name="Important!" %}
+
+        Only call this endpoint **after** you have obtained proper authorization
+        from your customer according to [scheme
+        requirements](/guides/product/send-money/funding/direct-debit/mandates-standards).
+        This action confirms to Wise that you have followed all scheme rules.
+
+        {% /admonition %}
+      security:
+        - UserToken: []
       parameters:
         - in: path
           name: profileId
@@ -14525,19 +14560,25 @@ paths:
           schema:
             type: integer
             format: int64
+          description: >-
+            The profile ID of the Wise profile that created the payment
+            instrument.
         - in: path
           name: paymentInstrumentId
           required: true
           schema:
             type: string
+          description: The ID of the payment instrument to confirm.
         - $ref: '#/components/parameters/X-External-Correlation-Id'
       responses:
         '200':
+          description: >-
+            Returns the payment instrument in a `CONNECTED` status. Connected
+            payment instruments can be used to initiate payins.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentInstrumentDetailsResource'
-          description: OK
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -14545,16 +14586,24 @@ paths:
               $ref: '#/components/headers/x-trace-id'
         '429':
           $ref: '#/components/responses/429'
-      summary: Confirm instrument
   /profiles/{profileId}/payment-instruments/{paymentInstrumentId}/payins:
     get:
-      operationId: paymentInstrumentGetAllPayins
-      description: |
-        Get all payins for a given payment instrument
-      security:
-        - UserToken: []
       tags:
         - payment-instruments
+      summary: Get all payins for a payment instrument
+      operationId: paymentInstrumentGetAllPayins
+      description: >
+        Retrieves the most recent payins (up to 1000) for the specified payment
+        instrument.
+
+
+        {% admonition type="warning" %}
+
+        Pagination is not currently supported for this request.
+
+        {% /admonition %}
+      security:
+        - UserToken: []
       parameters:
         - in: path
           name: profileId
@@ -14562,14 +14611,22 @@ paths:
           schema:
             type: integer
             format: int64
+          description: The profile ID of the Wise profile that created the payin.
         - in: path
           name: paymentInstrumentId
           required: true
           schema:
             type: string
+          description: The ID of the payment instrument.
         - $ref: '#/components/parameters/X-External-Correlation-Id'
       responses:
         '200':
+          description: >
+            Returns an array of the payin objects connected to the payment
+            instrument (up to 1000).
+
+
+            All schemes return the same response structure.
           content:
             application/json:
               schema:
@@ -14579,7 +14636,6 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/PayinSessionPayinInitiationResource'
-          description: OK
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -14587,15 +14643,15 @@ paths:
               $ref: '#/components/headers/x-trace-id'
         '429':
           $ref: '#/components/responses/429'
-      summary: Get all payins for a given payment instrument
     post:
-      operationId: paymentInstrumentCreatePayin
-      description: |
-        Create a payin for payment instrument
-      security:
-        - UserToken: []
       tags:
         - payment-instruments
+      summary: Create payin
+      operationId: paymentInstrumentCreatePayin
+      description: |
+        Request a payin for a transfer using a specific payment instrument.
+      security:
+        - UserToken: []
       parameters:
         - in: path
           name: profileId
@@ -14603,11 +14659,16 @@ paths:
           schema:
             type: integer
             format: int64
+          description: The profile ID of the Wise profile performing the transaction.
         - in: path
           name: paymentInstrumentId
           required: true
           schema:
             type: string
+            format: uuid
+          description: >-
+            The ID of the payment instrument to use for the payin (payment
+            instrument must be in a `CONNECTED` state to use for a payin).
         - $ref: '#/components/parameters/X-External-Correlation-Id'
       requestBody:
         content:
@@ -14617,11 +14678,16 @@ paths:
         required: true
       responses:
         '200':
+          description: >
+            Payin resource created successfully.
+
+
+            The payin is in a `PROCESSING` state until updated to `CONFIRMED`,
+            `SETTLED`, or `FAILED` once the payin is processed.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PayinSessionPayinInitiationResource'
-          description: OK
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -14629,7 +14695,6 @@ paths:
               $ref: '#/components/headers/x-trace-id'
         '429':
           $ref: '#/components/responses/429'
-      summary: Create payin
   /profiles/{profileId}/transfers/{transferId}/deposit-details/bank-transfer:
     get:
       operationId: payinDepositDetailGet
@@ -14919,7 +14984,6 @@ paths:
                       registrationNumber: '13211214'
                       companyType: LIMITED
                       companyFullDescription: Activities of financial services holding companies
-                      companyStatus: ACTIVE
                       incorporationDate: '2021-02-18'
                       address:
                         addressFirstLine: 1st Floor Worship Square 65 Clifton Street
@@ -14950,7 +15014,6 @@ paths:
                     business:
                       businessName: Kestrel Lane Consulting Ltd
                       registrationNumber: SC654321
-                      companyStatus: ACTIVE
                       address:
                         addressFirstLine: 3 Placeholder Street
                         city: Glasgow
@@ -29176,9 +29239,9 @@ webhooks:
         Triggered when a recipient account created or changed through hosted
         recipient creation changes state.
 
-        See the [Embedded Flows
-        guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow)
-        for an example recipient creation flow.
+        See the [Create recipient flow
+        guide](/guides/product/embedded-flows/flows/recipient-creation) for
+        details on how the flow works.
 
 
         Events may not be delivered in the order they occurred. Use
@@ -33485,6 +33548,62 @@ components:
               $ref: '#/components/schemas/version'
             kycReviewId:
               $ref: '#/components/schemas/kyc-review-id'
+    business-ownership-attestation:
+      title: BUSINESS_OWNERSHIP_ATTESTATION
+      description: >
+        Confirm that the business's ownership and control information is up to
+        date and accurate. Submit this requirement after the other ownership
+        requirements in the same KYC review. Until those requirements are
+        submitted, this requirement is rejected.
+
+
+        Before you submit it, show your customer the ownership information you
+        have provided and get their confirmation that it's up to date and
+        accurate. Wise records the ownership information it holds at the time of
+        submission as what your customer confirmed.
+
+
+        If the ownership information is incomplete, for example a controlling
+        person or a shareholder's details are missing, the submission is
+        rejected and the error names the section to complete.
+      type: object
+      required:
+        - submissionData
+      properties:
+        submissionData:
+          description: |
+            ```json {% title="Example" %}
+            {
+              "data": {
+                "attested": true
+              },
+              "version": "V1",
+              "kycReviewId": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+            }
+            ```
+          type: object
+          required:
+            - data
+            - version
+            - kycReviewId
+          properties:
+            data:
+              type: object
+              required:
+                - attested
+              properties:
+                attested:
+                  type: boolean
+                  description: >-
+                    Whether your customer confirmed that their ownership
+                    information is up to date and accurate. Must be `true`.
+                  enum:
+                    - true
+                  example: true
+            version:
+              $ref: '#/components/schemas/version'
+            kycReviewId:
+              $ref: '#/components/schemas/kyc-review-id'
     business-registration-docs:
       title: BUSINESS_REGISTRATION_DOCS
       description: >
@@ -34740,6 +34859,92 @@ components:
               $ref: '#/components/schemas/version'
             kycReviewId:
               $ref: '#/components/schemas/kyc-review-id'
+    personal-proof-of-address:
+      title: PERSONAL_PROOF_OF_ADDRESS
+      description: >
+        A clear photo or scan of a document confirming the customer's
+        residential address. It must show their full name and home address
+        matching their profile, the issue date, and the issuer's name or logo.
+
+
+        Accepted documents include:
+
+        - Utility bills for gas, electricity or landline telephone.
+
+        - Bank or credit card statements.
+
+        - Council tax bills.
+
+        - Vehicle registration or tax documents.
+
+        - Photo driving licences showing the address and expiry date.
+
+        - Rental agreements showing the customer's and landlord's names,
+        property address, both signatures and tenancy dates.
+
+        - University acceptance letters confirming an on-campus address, issued
+        within 3 months.
+
+        - Other government or financial institution documents.
+
+
+        Utility bills, bank statements and council tax bills must be less than 3
+        months old. Documents from a local authority or an FCA-authorised
+        institution, including annual council tax bills, may be accepted up to
+        12 months old.
+
+
+        Don't submit mobile phone bills, PO box addresses, proof of a business
+        address, Wise statements or transfer receipts, or documents from
+        MoneyGram, Western Union or Revolut. A driving licence submitted here
+        can't also be used as the customer's identity document.
+
+
+        No `data` field is needed.
+      type: object
+      required:
+        - submissionData
+        - files
+      properties:
+        submissionData:
+          description: |
+            ```json {% title="Example" %}
+            {
+              "version": "V1",
+              "kycReviewId": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+            }
+            ```
+          type: object
+          required:
+            - version
+            - kycReviewId
+          properties:
+            version:
+              $ref: '#/components/schemas/version'
+            kycReviewId:
+              $ref: '#/components/schemas/kyc-review-id'
+        files:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            format: binary
+          examples:
+            - - document.pdf
+          description: >
+            Upload the proof document.
+
+
+            Accepted file types: `image/png` (`.png`), `image/jpeg` (`.jpg` or
+            `.jpeg`) and `application/pdf` (`.pdf`). The content type must match
+            the file extension.
+
+
+            ```json {% title="Example" %}
+
+            ["document.pdf"]
+
+            ```
     proof-of-trading-address:
       title: PROOF_OF_TRADING_ADDRESS
       description: >
@@ -35739,6 +35944,7 @@ components:
         - $ref: '#/components/schemas/business-income-classification'
         - $ref: '#/components/schemas/business-incorporation-date'
         - $ref: '#/components/schemas/business-monthly-volume'
+        - $ref: '#/components/schemas/business-ownership-attestation'
         - $ref: '#/components/schemas/business-registration-docs'
         - $ref: '#/components/schemas/business-shareholder-contact-details'
         - $ref: '#/components/schemas/business-shareholders-check'
@@ -35753,6 +35959,7 @@ components:
         - $ref: '#/components/schemas/jpn-business-cert'
         - $ref: '#/components/schemas/jpn-personal-mynumber'
         - $ref: '#/components/schemas/legal-entity-shareholder'
+        - $ref: '#/components/schemas/personal-proof-of-address'
         - $ref: '#/components/schemas/proof-of-trading-address'
         - $ref: '#/components/schemas/source-of-funds'
         - $ref: '#/components/schemas/source-of-wealth'
@@ -37660,14 +37867,24 @@ components:
       properties:
         addressFirstLine:
           type: string
+          description: Address first line (e.g., street name and number).
+          example: 123 Main St
         city:
           type: string
+          description: City of the account holder's address.
+          example: New York
         country:
           type: string
+          description: Country of the account holder's address (ISO 3166-1 alpha-2 code).
+          example: US
         postCode:
           type: string
+          description: Postal code of the address.
+          example: '10001'
         state:
           type: string
+          description: State or province of the address.
+          example: NY
     AccountOwnerDetails:
       type: object
       properties:
@@ -37678,25 +37895,72 @@ components:
           format: email
           maxLength: 254
           minLength: 0
+          description: The email address of the account holder.
     InitialiseInstrumentRequest:
       type: object
       properties:
         accountHolderName:
           type: string
+          description: >-
+            Account holder name. Defaults to associated business profile's
+            company name if not provided.
+          example: John Doe
         accountNumber:
           type: string
+          description: |
+            Bank account number for the payment instrument. 
+
+            For SEPA, this is the IBAN.
+          example: '988466713'
         accountOwnerDetails:
           $ref: '#/components/schemas/AccountOwnerDetails'
         accountType:
           type: string
+          enum:
+            - CHECKING
+            - SAVINGS
+          description: The type of account. Required for ACH and EFT.
+          example: CHECKING
         bankCode:
           type: string
+          description: >
+            Bank identifier code. Required for ACH and EFT.
+
+
+            - For ACH, provide the 9-digit ABA routing number.
+
+            - For EFT, provide the 9-character routing number (institution +
+            transit).
+          example: '123000999'
         branchCode:
           type: string
+          description: UK sort code (format `XX-XX-XX`). Required for BACS only.
+          example: null
         reference:
           type: string
+          description: >
+            A reference value you can use to identify the payment instrument.
+
+
+            This field may end up on the debtor's bank statement and has
+            different constraints based on the currency.
+
+
+            See our [payment instrument request
+            examples](/guides/product/send-money/funding/direct-debit/create-payment-instrument#request-examples-by-scheme)
+            for more details.
+          example: null
         type:
           type: string
+          enum:
+            - BACS
+            - SEPA
+            - ACH
+            - EFT
+          description: >-
+            The scheme type for the payment instrument, used to determine the
+            payment method.
+          example: ACH
       required:
         - accountNumber
         - type
@@ -37705,66 +37969,179 @@ components:
       properties:
         city:
           type: string
+          description: City of the account holder's address.
+          example: New York
         companyName:
           type: string
+          description: Name of the account holder's company.
+          example: Example Company
         country:
           type: string
+          description: Country of the account holder's address (ISO 3166-1 alpha-2 code).
+          example: US
         firstLine:
           type: string
+          description: Address first line (e.g., street name and number).
+          example: 123 Main St
         postCode:
           type: string
+          description: Postal code of the address.
+          example: '10001'
         state:
           type: string
+          description: State or province of the address.
+          example: NY
     PaymentInstrumentDetailsResource:
       type: object
       properties:
         accountNumber:
           type: string
+          description: |
+            Bank account number for the payment instrument. 
+
+            For SEPA, this is the IBAN.
+          example: '988466713'
         accountOwnerDetails:
           $ref: '#/components/schemas/AccountOwnerDetailsDto'
         bankCode:
           type: string
+          description: >
+            Bank identifier code. Required for ACH and EFT.
+
+
+            - For ACH, provide the 9-digit ABA routing number.
+
+            - For EFT, provide the 9-character routing number (institution +
+            transit).
+          example: '123000999'
         bankName:
           type: string
+          description: Name of the bank.
+          example: Example Bank
         branchCode:
           type: string
+          description: UK sort code (format `XX-XX-XX`). Required for BACS only.
+          example: null
         disconnectReason:
           type: string
+          enum:
+            - AUTHORISATION_REMOVED
+            - ACCOUNT_NO_LONGER_VALID
+            - REFER_TO_PAYER
+            - INCORRECT_ACCOUNT_DETAILS
+            - PAYMENT_INSTRUMENT_TYPE_NOT_ENABLED
+            - MANUALLY_DISCONNECTED
+            - OTHER
+          description: Reason for the payment instrument being in a disconnected state.
+          example: null
         id:
           type: string
           format: uuid
+          description: >-
+            Payment instrument ID. Save this value to use when [requesting a
+            payin](/api-reference/payment-instruments/paymentinstrumentcreatepayin).
+          example: 123e4567-e89b-12d3-a456-426614172222
         reference:
           type: string
+          description: >-
+            The reference value you provided when creating the payment
+            instrument.
+          example: REFERENCE01
         status:
           type: string
+          enum:
+            - PENDING
+            - CONNECTED
+            - DISCONNECTED
+          description: The status of the payment instrument.
+          example: PENDING
         type:
           type: string
+          description: >-
+            The scheme type for the payment instrument, used to determine the
+            payment method.
+          example: ACH
     PayinSessionPayinInitiationResource:
       type: object
       properties:
         amount:
           type: number
+          format: decimal
+          description: The payin amount (derived from the transfer).
+          example: 100
         currency:
           type: string
+          description: >-
+            The 3-character currency code of the payin (e.g.,`GBP`, `EUR`,
+            `USD`, `CAD`).
+          example: GBP
         failureReason:
           type: string
+          enum:
+            - REFER_TO_PAYER
+            - AUTHORISATION_DISPUTED
+            - PAYMENT_INSTRUMENT_DISCONNECTED
+            - OTHER
+          description: >
+            The reason for the payin failing. Will be `null` unless `status` is
+            `FAILED`.
+
+
+            See our [Create payins
+            guide](/guides/product/send-money/funding/direct-debit/create-payin#failure-reasons)
+            for failure reason details.
+          example: null
         id:
           type: string
+          format: uuid
+          description: The unique payin ID.
+          example: 123e4567-e89b-12d3-a456-426614174111
         payinSessionId:
           type: string
+          format: uuid
+          description: The ID of the payin session from the transfer to be funded.
+          example: 123e4567-e89b-12d3-a456-426614174000
         paymentInstrumentId:
           type: string
+          format: uuid
+          description: The ID of the payment instrument used for the payin.
+          example: 123e4567-e89b-12d3-a456-426614172222
         reference:
           type: string
+          description: >-
+            Additional statement reference (displayed alongside payment
+            instrument reference).
+          example: REFERENCE02
         status:
           type: string
+          enum:
+            - PROCESSING
+            - CONFIRMED
+            - SETTLED
+            - FAILED
+          description: The status of the payin.
+          example: PROCESSING
     PayinSessionPayinInitiationRequest:
       type: object
       properties:
         payinSessionId:
           type: string
+          format: uuid
+          description: >-
+            The `payinSessionId` value from the transfer to be funded. This ID
+            links the payin to the transfer.
+          example: 123e4567-e89b-12d3-a456-426614174000
         reference:
           type: string
+          description: >
+            Additional statement reference (displayed alongside payment
+            instrument reference).
+
+
+            **Not supported for ACH and EFT**. Use `details.reference` in the
+            [transfer request](/api-reference/standard-transfer/transfercreate)
+            instead.
+          example: REFERENCE02
       required:
         - payinSessionId
     registry-address:
@@ -37842,12 +38219,6 @@ components:
             Further description of the business, such as its entity type or
             nature of business.
           example: Retail sale via mail order houses or via Internet
-        companyStatus:
-          type: string
-          description: >-
-            Registration status of the business, in upper case. Values differ
-            between countries.
-          example: ACTIVE
         incorporationDate:
           type: string
           format: date

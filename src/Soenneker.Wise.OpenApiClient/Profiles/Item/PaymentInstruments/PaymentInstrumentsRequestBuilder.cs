@@ -19,7 +19,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments
     public partial class PaymentInstrumentsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Wise.OpenApiClient.profiles.item.paymentInstruments.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The ID of the payment instrument to retrieve.</param>
         /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.WithPaymentInstrumentItemRequestBuilder"/></returns>
         public global::Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.WithPaymentInstrumentItemRequestBuilder this[string position]
         {
@@ -47,7 +47,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments
         {
         }
         /// <summary>
-        /// Creates a payment-instrument
+        /// Creates the payment instrument resource used for funding transfers via direct debit funding method.Payment instruments record the bank funding source details and the account holder authorisation for Wise to collect payments from the account.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResource"/></returns>
         /// <param name="body">The request body</param>
@@ -74,7 +74,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments
             return await RequestAdapter.SendAsync<global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResource>(requestInfo, global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResource.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a payment-instrument
+        /// Creates the payment instrument resource used for funding transfers via direct debit funding method.Payment instruments record the bank funding source details and the account holder authorisation for Wise to collect payments from the account.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

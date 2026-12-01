@@ -35,7 +35,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
-        /// <summary>The accountHolderName property</summary>
+        /// <summary>Account holder name. Defaults to associated business profile&apos;s company name if not provided.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountHolderName { get => _explicitNullValueAccountHolderName; set { _explicitNullValueAccountHolderName = value; AdditionalData?.Remove("accountHolderName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountHolderName"); else _explicitNullProperties?.Remove("accountHolderName"); } }
@@ -45,7 +45,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string AccountHolderName { get => _explicitNullValueAccountHolderName; set { _explicitNullValueAccountHolderName = value; AdditionalData?.Remove("accountHolderName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountHolderName"); else _explicitNullProperties?.Remove("accountHolderName"); } }
         private string _explicitNullValueAccountHolderName = default!;
 #endif
-        /// <summary>The accountNumber property</summary>
+        /// <summary>Bank account number for the payment instrument. For SEPA, this is the IBAN.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountNumber { get => _explicitNullValueAccountNumber; set { _explicitNullValueAccountNumber = value; AdditionalData?.Remove("accountNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountNumber"); else _explicitNullProperties?.Remove("accountNumber"); } }
@@ -65,19 +65,12 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public global::Soenneker.Wise.OpenApiClient.Models.AccountOwnerDetails AccountOwnerDetails { get => _explicitNullValueAccountOwnerDetails; set { _explicitNullValueAccountOwnerDetails = value; AdditionalData?.Remove("accountOwnerDetails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountOwnerDetails"); else _explicitNullProperties?.Remove("accountOwnerDetails"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.AccountOwnerDetails _explicitNullValueAccountOwnerDetails = default!;
 #endif
-        /// <summary>The accountType property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AccountType { get => _explicitNullValueAccountType; set { _explicitNullValueAccountType = value; AdditionalData?.Remove("accountType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountType"); else _explicitNullProperties?.Remove("accountType"); } }
-        private string? _explicitNullValueAccountType = default!;
-#nullable restore
-#else
-        public string AccountType { get => _explicitNullValueAccountType; set { _explicitNullValueAccountType = value; AdditionalData?.Remove("accountType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountType"); else _explicitNullProperties?.Remove("accountType"); } }
-        private string _explicitNullValueAccountType = default!;
-#endif
+        /// <summary>The type of account. Required for ACH and EFT.</summary>
+        public global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestAccountType? AccountType { get => _explicitNullValueAccountType; set { _explicitNullValueAccountType = value; AdditionalData?.Remove("accountType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountType"); else _explicitNullProperties?.Remove("accountType"); } }
+        private global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestAccountType? _explicitNullValueAccountType = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The bankCode property</summary>
+        /// <summary>Bank identifier code. Required for ACH and EFT.- For ACH, provide the 9-digit ABA routing number.- For EFT, provide the 9-character routing number (institution + transit).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BankCode { get => _explicitNullValueBankCode; set { _explicitNullValueBankCode = value; AdditionalData?.Remove("bankCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bankCode"); else _explicitNullProperties?.Remove("bankCode"); } }
@@ -87,7 +80,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string BankCode { get => _explicitNullValueBankCode; set { _explicitNullValueBankCode = value; AdditionalData?.Remove("bankCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bankCode"); else _explicitNullProperties?.Remove("bankCode"); } }
         private string _explicitNullValueBankCode = default!;
 #endif
-        /// <summary>The branchCode property</summary>
+        /// <summary>UK sort code (format `XX-XX-XX`). Required for BACS only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BranchCode { get => _explicitNullValueBranchCode; set { _explicitNullValueBranchCode = value; AdditionalData?.Remove("branchCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branchCode"); else _explicitNullProperties?.Remove("branchCode"); } }
@@ -97,7 +90,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string BranchCode { get => _explicitNullValueBranchCode; set { _explicitNullValueBranchCode = value; AdditionalData?.Remove("branchCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branchCode"); else _explicitNullProperties?.Remove("branchCode"); } }
         private string _explicitNullValueBranchCode = default!;
 #endif
-        /// <summary>The reference property</summary>
+        /// <summary>A reference value you can use to identify the payment instrument.This field may end up on the debtor&apos;s bank statement and has different constraints based on the currency.See our [payment instrument request examples](/guides/product/send-money/funding/direct-debit/create-payment-instrument#request-examples-by-scheme) for more details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reference { get => _explicitNullValueReference; set { _explicitNullValueReference = value; AdditionalData?.Remove("reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reference"); else _explicitNullProperties?.Remove("reference"); } }
@@ -107,16 +100,9 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string Reference { get => _explicitNullValueReference; set { _explicitNullValueReference = value; AdditionalData?.Remove("reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reference"); else _explicitNullProperties?.Remove("reference"); } }
         private string _explicitNullValueReference = default!;
 #endif
-        /// <summary>The type property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string? _explicitNullValueType = default!;
-#nullable restore
-#else
-        public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string _explicitNullValueType = default!;
-#endif
+        /// <summary>The scheme type for the payment instrument, used to determine the payment method.</summary>
+        public global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestType? _explicitNullValueType = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequest"/> and sets the default values.
         /// </summary>
@@ -145,11 +131,11 @@ namespace Soenneker.Wise.OpenApiClient.Models
                 { "accountHolderName", n => { AccountHolderName = n.GetStringValue(); } },
                 { "accountNumber", n => { AccountNumber = n.GetStringValue(); } },
                 { "accountOwnerDetails", n => { AccountOwnerDetails = n.GetObjectValue<global::Soenneker.Wise.OpenApiClient.Models.AccountOwnerDetails>(global::Soenneker.Wise.OpenApiClient.Models.AccountOwnerDetails.CreateFromDiscriminatorValue); } },
-                { "accountType", n => { AccountType = n.GetStringValue(); } },
+                { "accountType", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestAccountType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAccountType = default; _explicitNullProperties?.Remove("accountType"); AdditionalData["accountType"] = unknown; } else { AccountType = parsed; AdditionalData.Remove("accountType"); } } },
                 { "bankCode", n => { BankCode = n.GetStringValue(); } },
                 { "branchCode", n => { BranchCode = n.GetStringValue(); } },
                 { "reference", n => { Reference = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
         /// <summary>
@@ -162,11 +148,11 @@ namespace Soenneker.Wise.OpenApiClient.Models
             writer.WriteStringValue("accountHolderName", AccountHolderName);
             writer.WriteStringValue("accountNumber", AccountNumber);
             writer.WriteObjectValue<global::Soenneker.Wise.OpenApiClient.Models.AccountOwnerDetails>("accountOwnerDetails", AccountOwnerDetails);
-            writer.WriteStringValue("accountType", AccountType);
+            writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestAccountType>("accountType", AccountType);
             writer.WriteStringValue("bankCode", BankCode);
             writer.WriteStringValue("branchCode", BranchCode);
             writer.WriteStringValue("reference", Reference);
-            writer.WriteStringValue("type", Type);
+            writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.InitialiseInstrumentRequestType>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

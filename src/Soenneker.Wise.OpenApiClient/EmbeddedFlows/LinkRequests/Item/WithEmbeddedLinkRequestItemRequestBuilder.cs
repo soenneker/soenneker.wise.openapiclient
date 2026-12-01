@@ -34,7 +34,7 @@ namespace Soenneker.Wise.OpenApiClient.EmbeddedFlows.LinkRequests.Item
         {
         }
         /// <summary>
-        /// Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.Embedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+        /// Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.Embedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Models.EmbeddedLinkRequestGet200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Wise.OpenApiClient.EmbeddedFlows.LinkRequests.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Wise.OpenApiClient.Models.EmbeddedLinkRequestGet200Response>(requestInfo, global::Soenneker.Wise.OpenApiClient.Models.EmbeddedLinkRequestGet200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.Embedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+        /// Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.Embedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

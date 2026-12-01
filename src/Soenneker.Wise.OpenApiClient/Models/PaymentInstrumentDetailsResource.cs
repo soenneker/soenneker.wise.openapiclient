@@ -39,7 +39,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
-        /// <summary>The accountNumber property</summary>
+        /// <summary>Bank account number for the payment instrument. For SEPA, this is the IBAN.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountNumber { get => _explicitNullValueAccountNumber; set { _explicitNullValueAccountNumber = value; AdditionalData?.Remove("accountNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountNumber"); else _explicitNullProperties?.Remove("accountNumber"); } }
@@ -61,7 +61,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The bankCode property</summary>
+        /// <summary>Bank identifier code. Required for ACH and EFT.- For ACH, provide the 9-digit ABA routing number.- For EFT, provide the 9-character routing number (institution + transit).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BankCode { get => _explicitNullValueBankCode; set { _explicitNullValueBankCode = value; AdditionalData?.Remove("bankCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bankCode"); else _explicitNullProperties?.Remove("bankCode"); } }
@@ -71,7 +71,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string BankCode { get => _explicitNullValueBankCode; set { _explicitNullValueBankCode = value; AdditionalData?.Remove("bankCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bankCode"); else _explicitNullProperties?.Remove("bankCode"); } }
         private string _explicitNullValueBankCode = default!;
 #endif
-        /// <summary>The bankName property</summary>
+        /// <summary>Name of the bank.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BankName { get => _explicitNullValueBankName; set { _explicitNullValueBankName = value; AdditionalData?.Remove("bankName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bankName"); else _explicitNullProperties?.Remove("bankName"); } }
@@ -81,7 +81,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string BankName { get => _explicitNullValueBankName; set { _explicitNullValueBankName = value; AdditionalData?.Remove("bankName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bankName"); else _explicitNullProperties?.Remove("bankName"); } }
         private string _explicitNullValueBankName = default!;
 #endif
-        /// <summary>The branchCode property</summary>
+        /// <summary>UK sort code (format `XX-XX-XX`). Required for BACS only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BranchCode { get => _explicitNullValueBranchCode; set { _explicitNullValueBranchCode = value; AdditionalData?.Remove("branchCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branchCode"); else _explicitNullProperties?.Remove("branchCode"); } }
@@ -91,20 +91,13 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string BranchCode { get => _explicitNullValueBranchCode; set { _explicitNullValueBranchCode = value; AdditionalData?.Remove("branchCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branchCode"); else _explicitNullProperties?.Remove("branchCode"); } }
         private string _explicitNullValueBranchCode = default!;
 #endif
-        /// <summary>The disconnectReason property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DisconnectReason { get => _explicitNullValueDisconnectReason; set { _explicitNullValueDisconnectReason = value; AdditionalData?.Remove("disconnectReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disconnectReason"); else _explicitNullProperties?.Remove("disconnectReason"); } }
-        private string? _explicitNullValueDisconnectReason = default!;
-#nullable restore
-#else
-        public string DisconnectReason { get => _explicitNullValueDisconnectReason; set { _explicitNullValueDisconnectReason = value; AdditionalData?.Remove("disconnectReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disconnectReason"); else _explicitNullProperties?.Remove("disconnectReason"); } }
-        private string _explicitNullValueDisconnectReason = default!;
-#endif
-        /// <summary>The id property</summary>
+        /// <summary>Reason for the payment instrument being in a disconnected state.</summary>
+        public global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceDisconnectReason? DisconnectReason { get => _explicitNullValueDisconnectReason; set { _explicitNullValueDisconnectReason = value; AdditionalData?.Remove("disconnectReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disconnectReason"); else _explicitNullProperties?.Remove("disconnectReason"); } }
+        private global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceDisconnectReason? _explicitNullValueDisconnectReason = default!;
+        /// <summary>Payment instrument ID. Save this value to use when [requesting a payin](/api-reference/payment-instruments/paymentinstrumentcreatepayin).</summary>
         public Guid? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private Guid? _explicitNullValueId = default!;
-        /// <summary>The reference property</summary>
+        /// <summary>The reference value you provided when creating the payment instrument.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reference { get => _explicitNullValueReference; set { _explicitNullValueReference = value; AdditionalData?.Remove("reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reference"); else _explicitNullProperties?.Remove("reference"); } }
@@ -114,17 +107,10 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string Reference { get => _explicitNullValueReference; set { _explicitNullValueReference = value; AdditionalData?.Remove("reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reference"); else _explicitNullProperties?.Remove("reference"); } }
         private string _explicitNullValueReference = default!;
 #endif
-        /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private string? _explicitNullValueStatus = default!;
-#nullable restore
-#else
-        public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private string _explicitNullValueStatus = default!;
-#endif
-        /// <summary>The type property</summary>
+        /// <summary>The status of the payment instrument.</summary>
+        public global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceStatus? _explicitNullValueStatus = default!;
+        /// <summary>The scheme type for the payment instrument, used to determine the payment method.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
@@ -164,10 +150,10 @@ namespace Soenneker.Wise.OpenApiClient.Models
                 { "bankCode", n => { BankCode = n.GetStringValue(); } },
                 { "bankName", n => { BankName = n.GetStringValue(); } },
                 { "branchCode", n => { BranchCode = n.GetStringValue(); } },
-                { "disconnectReason", n => { DisconnectReason = n.GetStringValue(); } },
+                { "disconnectReason", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceDisconnectReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDisconnectReason = default; _explicitNullProperties?.Remove("disconnectReason"); AdditionalData["disconnectReason"] = unknown; } else { DisconnectReason = parsed; AdditionalData.Remove("disconnectReason"); } } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "reference", n => { Reference = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
         }
@@ -183,10 +169,10 @@ namespace Soenneker.Wise.OpenApiClient.Models
             writer.WriteStringValue("bankCode", BankCode);
             writer.WriteStringValue("bankName", BankName);
             writer.WriteStringValue("branchCode", BranchCode);
-            writer.WriteStringValue("disconnectReason", DisconnectReason);
+            writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceDisconnectReason>("disconnectReason", DisconnectReason);
             writer.WriteGuidValue("id", Id);
             writer.WriteStringValue("reference", Reference);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentDetailsResourceStatus>("status", Status);
             writer.WriteStringValue("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

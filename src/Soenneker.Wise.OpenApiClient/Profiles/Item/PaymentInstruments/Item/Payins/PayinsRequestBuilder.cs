@@ -34,7 +34,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.Pay
         {
         }
         /// <summary>
-        /// Get all payins for a given payment instrument
+        /// Retrieves the most recent payins (up to 1000) for the specified payment instrument.{% admonition type=&quot;warning&quot; %}Pagination is not currently supported for this request.{% /admonition %}
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentGetAllPayins200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.Pay
             return await RequestAdapter.SendAsync<global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentGetAllPayins200Response>(requestInfo, global::Soenneker.Wise.OpenApiClient.Models.PaymentInstrumentGetAllPayins200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a payin for payment instrument
+        /// Request a payin for a transfer using a specific payment instrument.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Models.PayinSessionPayinInitiationResource"/></returns>
         /// <param name="body">The request body</param>
@@ -86,7 +86,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.Pay
             return await RequestAdapter.SendAsync<global::Soenneker.Wise.OpenApiClient.Models.PayinSessionPayinInitiationResource>(requestInfo, global::Soenneker.Wise.OpenApiClient.Models.PayinSessionPayinInitiationResource.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all payins for a given payment instrument
+        /// Retrieves the most recent payins (up to 1000) for the specified payment instrument.{% admonition type=&quot;warning&quot; %}Pagination is not currently supported for this request.{% /admonition %}
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.PaymentInstruments.Item.Pay
             return requestInfo;
         }
         /// <summary>
-        /// Create a payin for payment instrument
+        /// Request a payin for a transfer using a specific payment instrument.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
