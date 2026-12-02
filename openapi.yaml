@@ -42958,16 +42958,17 @@ components:
             Wise-generated reference that links this incoming transfer to a
             balance statement transaction.
 
-            The value matches the transaction's `referenceNumber` and uses the
-            format `TRANSFER-{number}`,
-
-            for example `TRANSFER-123456789`.
+            The value matches the transaction's `referenceNumber`.
 
 
-            Pass this value unchanged as the `reconciliationReference` query
-            parameter to the
+            Treat this value as an opaque string and preserve it unchanged for
+            reconciliation.
 
-            Get Incoming Transfers by Reconciliation Reference API.
+            Do not parse it, extract a numeric ID, or depend on a prefix or
+            format.
+
+            The format can change. `TRANSFER-123456789` is an example, not a
+            guaranteed format.
 
 
             The field is omitted when no reconciliation reference is available.
