@@ -39467,7 +39467,7 @@
           },
           "reconciliationReference": {
             "type": "string",
-            "description": "Wise-generated reference that links this incoming transfer to a balance statement transaction.\nThe value matches the transaction\u0027s \u0060referenceNumber\u0060 and uses the format \u0060TRANSFER-{number}\u0060,\nfor example \u0060TRANSFER-123456789\u0060.\n\nPass this value unchanged as the \u0060reconciliationReference\u0060 query parameter to the\nGet Incoming Transfers by Reconciliation Reference API.\n\nThe field is omitted when no reconciliation reference is available.",
+            "description": "Wise-generated reference that links this incoming transfer to a balance statement transaction.\nThe value matches the transaction\u0027s \u0060referenceNumber\u0060.\n\nTreat this value as an opaque string and preserve it unchanged for reconciliation.\nDo not parse it, extract a numeric ID, or depend on a prefix or format.\nThe format can change. \u0060TRANSFER-123456789\u0060 is an example, not a guaranteed format.\n\nThe field is omitted when no reconciliation reference is available.",
             "example": "TRANSFER-123456789"
           },
           "profileId": {
