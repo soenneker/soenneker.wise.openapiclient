@@ -34,7 +34,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("reference") is { } nullNodeReference && nullNodeReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reference = null;
         }
 
-        /// <summary>Payment originator account number</summary>
+        /// <summary>Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:- The originator account IBAN- If IBAN is not available, BBAN, or- If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)If payments don&apos;t originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountDetails { get => _explicitNullValueAccountDetails; set { _explicitNullValueAccountDetails = value; AdditionalData?.Remove("accountDetails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountDetails"); else _explicitNullProperties?.Remove("accountDetails"); } }
@@ -56,7 +56,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public global::Soenneker.Wise.OpenApiClient.Models.Address5 Address { get => _explicitNullValueAddress; set { _explicitNullValueAddress = value; AdditionalData?.Remove("address"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("address"); else _explicitNullProperties?.Remove("address"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.Address5 _explicitNullValueAddress = default!;
 #endif
-        /// <summary>Payment originator business registry number / incorporation number</summary>
+        /// <summary>Payment originator business registry number / incorporation number.Required for `BUSINESS` entities, where available, as of 1st July, 2026.Where the business entity type does not have an LEI (Legal Entity Identifier) or other applicable business registration code, such as a charity, send `null` for this field. Do not send an empty string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BusinessRegistrationCode { get => _explicitNullValueBusinessRegistrationCode; set { _explicitNullValueBusinessRegistrationCode = value; AdditionalData?.Remove("businessRegistrationCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessRegistrationCode"); else _explicitNullProperties?.Remove("businessRegistrationCode"); } }

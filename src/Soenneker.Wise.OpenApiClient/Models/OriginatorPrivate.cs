@@ -34,7 +34,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("reference") is { } nullNodeReference && nullNodeReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reference = null;
         }
 
-        /// <summary>Payment originator account number</summary>
+        /// <summary>Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:- The originator account IBAN- If IBAN is not available, BBAN, or- If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)If payments don&apos;t originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountDetails { get => _explicitNullValueAccountDetails; set { _explicitNullValueAccountDetails = value; AdditionalData?.Remove("accountDetails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountDetails"); else _explicitNullProperties?.Remove("accountDetails"); } }

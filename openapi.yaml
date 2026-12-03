@@ -25632,6 +25632,7 @@ paths:
                   originator:
                     legalEntityType: BUSINESS
                     reference: '78976'
+                    accountDetails: '23456789'
                     name:
                       fullName: Hot Air Balloon Services Ltd
                     businessRegistrationCode: AE-89780
@@ -41989,7 +41990,10 @@ components:
         city:
           type: string
           maxLength: 250
-          description: Payment originator address city
+          description: |-
+            Payment originator address city.
+
+            Required.
           example: Tallinn
         stateCode:
           type: string
@@ -42013,7 +42017,12 @@ components:
         postCode:
           type: string
           maxLength: 250
-          description: Originator address zip code
+          description: >-
+            Originator address postal code.
+
+
+            Required. May only be omitted when the originator's country does not
+            use postal codes.
           example: '12112'
       required:
         - countryCode
@@ -42055,7 +42064,21 @@ components:
           example: EE
         accountDetails:
           type: string
-          description: Payment originator account number
+          description: >-
+            Payment originator account details. Required unless your integration
+            has been specifically exempted by Wise. Provide:
+
+            - The originator account IBAN
+
+            - If IBAN is not available, BBAN, or
+
+            - If BBAN is not available, a payment account number (for example,
+            an account number uniquely identifying the customer)
+
+
+            If payments don't originate from an account the originator holds
+            with you, contact your Wise implementation team for guidance on this
+            field.
           example: '23456789'
         address:
           $ref: '#/components/schemas/Address-5'
@@ -42095,7 +42118,17 @@ components:
         businessRegistrationCode:
           type: string
           maxLength: 150
-          description: Payment originator business registry number / incorporation number
+          description: >-
+            Payment originator business registry number / incorporation number.
+
+
+            Required for `BUSINESS` entities, where available, as of 1st July,
+            2026.
+
+
+            Where the business entity type does not have an LEI (Legal Entity
+            Identifier) or other applicable business registration code, such as
+            a charity, send `null` for this field. Do not send an empty string.
           example: 83920-546
         businessRegistrationDate:
           type: string
@@ -42107,7 +42140,21 @@ components:
           x-temporal-constraint: pastOrPresent
         accountDetails:
           type: string
-          description: Payment originator account number
+          description: >-
+            Payment originator account details. Required unless your integration
+            has been specifically exempted by Wise. Provide:
+
+            - The originator account IBAN
+
+            - If IBAN is not available, BBAN, or
+
+            - If BBAN is not available, a payment account number (for example,
+            an account number uniquely identifying the customer)
+
+
+            If payments don't originate from an account the originator holds
+            with you, contact your Wise implementation team for guidance on this
+            field.
           example: '23456789'
         address:
           $ref: '#/components/schemas/Address-5'
