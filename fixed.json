@@ -61289,9 +61289,9 @@
             "deu",
             "esp"
           ],
-          "yearlyAnticipatedVolume": "0_2350",
+          "yearlyAnticipatedVolume": 2350,
           "mainSourceOfIncome": "SALARY",
-          "annualIncome": "0_11500"
+          "annualIncome": 11500
         }
       },
       "VerificationUploadEvidencesRequestBusinessProfile": {
@@ -61329,7 +61329,7 @@
             "deu",
             "esp"
           ],
-          "monthlyAnticipatedVolume": "0_1200",
+          "monthlyAnticipatedVolume": 1200,
           "mainSourceOfFunding": "BUSINESS_LOAN"
         }
       },
@@ -71314,11 +71314,11 @@
       },
       "VerificationUploadEvidencesRequestPersonalProfileYearlyAnticipatedVolume": {
         "enum": [
-          "0_2350",
-          "2351_6000",
-          "6001_11500",
-          "11501_60000",
-          "60001_175000",
+          2350,
+          23516000,
+          600111500,
+          1150160000,
+          60001175000,
           "175001_\u002B"
         ],
         "type": "string",
@@ -71327,26 +71327,6 @@
           "name": "VerificationUploadEvidencesRequestPersonalProfileYearlyAnticipatedVolume",
           "modelAsString": false,
           "values": [
-            {
-              "value": "0_2350",
-              "name": "Value02350"
-            },
-            {
-              "value": "2351_6000",
-              "name": "Value23516000"
-            },
-            {
-              "value": "6001_11500",
-              "name": "Value600111500"
-            },
-            {
-              "value": "11501_60000",
-              "name": "Value1150160000"
-            },
-            {
-              "value": "60001_175000",
-              "name": "Value60001175000"
-            },
             {
               "value": "175001_\u002B",
               "name": "Value175001Plus"
@@ -71398,11 +71378,11 @@
       },
       "VerificationUploadEvidencesRequestPersonalProfileAnnualIncome": {
         "enum": [
-          "0_11500",
-          "11501_19000",
-          "19001_28500",
-          "28501_47500",
-          "47501_75000",
+          11500,
+          1150119000,
+          1900128500,
+          2850147500,
+          4750175000,
           "75001_\u002B"
         ],
         "type": "string",
@@ -71411,26 +71391,6 @@
           "name": "VerificationUploadEvidencesRequestPersonalProfileAnnualIncome",
           "modelAsString": false,
           "values": [
-            {
-              "value": "0_11500",
-              "name": "Value011500"
-            },
-            {
-              "value": "11501_19000",
-              "name": "Value1150119000"
-            },
-            {
-              "value": "19001_28500",
-              "name": "Value1900128500"
-            },
-            {
-              "value": "28501_47500",
-              "name": "Value2850147500"
-            },
-            {
-              "value": "47501_75000",
-              "name": "Value4750175000"
-            },
             {
               "value": "75001_\u002B",
               "name": "Value75001Plus"
@@ -71558,16 +71518,16 @@
       },
       "VerificationUploadEvidencesRequestBusinessProfileMonthlyAnticipatedVolume": {
         "enum": [
-          "0_1200",
-          "1201_6000",
-          "6001_12000",
-          "12001_60000",
-          "60001_120000",
-          "120001_235000",
-          "235001_600000",
-          "600001_1200000",
-          "1200001_6000000",
-          "6000001_12000000",
+          1200,
+          12016000,
+          600112000,
+          1200160000,
+          60001120000,
+          120001235000,
+          235001600000,
+          6000011200000,
+          12000016000000,
+          600000112000000,
           "12000001_\u002B"
         ],
         "type": "string",
@@ -71576,46 +71536,6 @@
           "name": "VerificationUploadEvidencesRequestBusinessProfileMonthlyAnticipatedVolume",
           "modelAsString": false,
           "values": [
-            {
-              "value": "0_1200",
-              "name": "Value01200"
-            },
-            {
-              "value": "1201_6000",
-              "name": "Value12016000"
-            },
-            {
-              "value": "6001_12000",
-              "name": "Value600112000"
-            },
-            {
-              "value": "12001_60000",
-              "name": "Value1200160000"
-            },
-            {
-              "value": "60001_120000",
-              "name": "Value60001120000"
-            },
-            {
-              "value": "120001_235000",
-              "name": "Value120001235000"
-            },
-            {
-              "value": "235001_600000",
-              "name": "Value235001600000"
-            },
-            {
-              "value": "600001_1200000",
-              "name": "Value6000011200000"
-            },
-            {
-              "value": "1200001_6000000",
-              "name": "Value12000016000000"
-            },
-            {
-              "value": "6000001_12000000",
-              "name": "Value600000112000000"
-            },
             {
               "value": "12000001_\u002B",
               "name": "Value12000001Plus"

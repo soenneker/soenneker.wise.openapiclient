@@ -7,25 +7,25 @@ namespace Soenneker.Wise.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum VerificationUploadEvidencesRequestPersonalProfileAnnualIncome
     {
-        [EnumMember(Value = "0_11500")]
+        [EnumMember(Value = "11500")]
         #pragma warning disable CS1591
-        Value011500,
+        OneOneFiveZeroZero,
         #pragma warning restore CS1591
-        [EnumMember(Value = "11501_19000")]
+        [EnumMember(Value = "1150119000")]
         #pragma warning disable CS1591
-        Value1150119000,
+        OneOneFiveZeroOneOneNineZeroZeroZero,
         #pragma warning restore CS1591
-        [EnumMember(Value = "19001_28500")]
+        [EnumMember(Value = "1900128500")]
         #pragma warning disable CS1591
-        Value1900128500,
+        OneNineZeroZeroOneTwoEightFiveZeroZero,
         #pragma warning restore CS1591
-        [EnumMember(Value = "28501_47500")]
+        [EnumMember(Value = "2850147500")]
         #pragma warning disable CS1591
-        Value2850147500,
+        TwoEightFiveZeroOneFourSevenFiveZeroZero,
         #pragma warning restore CS1591
-        [EnumMember(Value = "47501_75000")]
+        [EnumMember(Value = "4750175000")]
         #pragma warning disable CS1591
-        Value4750175000,
+        FourSevenFiveZeroOneSevenFiveZeroZeroZero,
         #pragma warning restore CS1591
         [EnumMember(Value = "75001_+")]
         #pragma warning disable CS1591
