@@ -25,6 +25,8 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("guaranteedTargetAmount") is { } nullNodeGuaranteedTargetAmount && nullNodeGuaranteedTargetAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GuaranteedTargetAmount = null;
             if (parseNode.GetChildNode("guaranteedTargetAmountAllowed") is null) { _explicitNullValueGuaranteedTargetAmountAllowed = default!; _explicitNullProperties?.Remove("guaranteedTargetAmountAllowed"); }
             else if (parseNode.GetChildNode("guaranteedTargetAmountAllowed") is { } nullNodeGuaranteedTargetAmountAllowed && nullNodeGuaranteedTargetAmountAllowed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GuaranteedTargetAmountAllowed = null;
+            if (parseNode.GetChildNode("guaranteedTargetRateFluctuationBuffer") is null) { _explicitNullValueGuaranteedTargetRateFluctuationBuffer = default!; _explicitNullProperties?.Remove("guaranteedTargetRateFluctuationBuffer"); }
+            else if (parseNode.GetChildNode("guaranteedTargetRateFluctuationBuffer") is { } nullNodeGuaranteedTargetRateFluctuationBuffer && nullNodeGuaranteedTargetRateFluctuationBuffer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GuaranteedTargetRateFluctuationBuffer = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("notices") is null) { _explicitNullValueNotices = default!; _explicitNullProperties?.Remove("notices"); }
@@ -77,6 +79,9 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <summary>Indicates whether guaranteed target amount is allowed.</summary>
         public bool? GuaranteedTargetAmountAllowed { get => _explicitNullValueGuaranteedTargetAmountAllowed; set { _explicitNullValueGuaranteedTargetAmountAllowed = value; AdditionalData?.Remove("guaranteedTargetAmountAllowed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("guaranteedTargetAmountAllowed"); else _explicitNullProperties?.Remove("guaranteedTargetAmountAllowed"); } }
         private bool? _explicitNullValueGuaranteedTargetAmountAllowed = default!;
+        /// <summary>This field is present only when `guaranteedTargetAmount` is `true`.This value represents the amount in `sourceCurrency` that covers a potential drop inthe floating exchange rate so the recipient gets the specified `targetAmount`.For floating-rate quotes with a specified `targetAmount`, the buffer applies when thatamount is worth more than GBP 1,000,000 at the current exchange rate and the sourceand target currencies differ. Both currencies must be supported for this buffer.- Supported source currencies are `AUD`, `CAD`, `CHF`, `CZK`, `DKK`, `EUR`, `GBP`, `HUF`,  `JPY`, `MXN`, `NOK`, `NZD`, `PLN`, `SEK`, `SGD`, and `USD`.- Supported target currencies are `CAD`, `EUR`, `GBP`, and `USD`.Each payment option&apos;s `sourceAmount` already includes this buffer. Use the selectedpayment option&apos;s `sourceAmount` to fund the transfer. Wise refunds any unused portionof the buffer in `sourceCurrency` after conversion.</summary>
+        public double? GuaranteedTargetRateFluctuationBuffer { get => _explicitNullValueGuaranteedTargetRateFluctuationBuffer; set { _explicitNullValueGuaranteedTargetRateFluctuationBuffer = value; AdditionalData?.Remove("guaranteedTargetRateFluctuationBuffer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("guaranteedTargetRateFluctuationBuffer"); else _explicitNullProperties?.Remove("guaranteedTargetRateFluctuationBuffer"); } }
+        private double? _explicitNullValueGuaranteedTargetRateFluctuationBuffer = default!;
         /// <summary>ID of this quote (GUID format).</summary>
         public Guid? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private Guid? _explicitNullValueId = default!;
@@ -203,12 +208,13 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "createdTime", n => { CreatedTime = n.GetDateTimeOffsetValue(); } },
                 { "expirationTime", n => { ExpirationTime = n.GetDateTimeOffsetValue(); } },
                 { "guaranteedTargetAmount", n => { GuaranteedTargetAmount = n.GetBoolValue(); } },
                 { "guaranteedTargetAmountAllowed", n => { GuaranteedTargetAmountAllowed = n.GetBoolValue(); } },
+                { "guaranteedTargetRateFluctuationBuffer", n => { GuaranteedTargetRateFluctuationBuffer = n.GetDoubleValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "notices", n => { Notices = n.GetCollectionOfObjectValues<global::Soenneker.Wise.OpenApiClient.Models.QuoteNoticesItem>(global::Soenneker.Wise.OpenApiClient.Models.QuoteNoticesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "payOut", n => { PayOut = n.GetStringValue(); } },
@@ -240,6 +246,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("expirationTime", ExpirationTime);
             writer.WriteBoolValue("guaranteedTargetAmount", GuaranteedTargetAmount);
             writer.WriteBoolValue("guaranteedTargetAmountAllowed", GuaranteedTargetAmountAllowed);
+            writer.WriteDoubleValue("guaranteedTargetRateFluctuationBuffer", GuaranteedTargetRateFluctuationBuffer);
             writer.WriteGuidValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Wise.OpenApiClient.Models.QuoteNoticesItem>("notices", Notices);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Wise.OpenApiClient.Models.QuotePaymentOptionsItem>("paymentOptions", PaymentOptions);

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Wise.OpenApiClient.Models
 {
     /// <summary>
-    /// The request body depends on the requirement type being submitted. Select it from the list to see the `submissionData` fields and whether `files` are needed; the request sample updates to match.
+    /// The request body depends on the requirement type being submitted. Select one to see the `submissionData` fields and whether `files` are needed.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RequestBodyMember1 : IAdditionalDataHolder, IParsable

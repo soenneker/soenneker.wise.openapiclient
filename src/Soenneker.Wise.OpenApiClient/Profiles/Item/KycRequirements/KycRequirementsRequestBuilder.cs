@@ -16,7 +16,7 @@ namespace Soenneker.Wise.OpenApiClient.Profiles.Item.KycRequirements
     public partial class KycRequirementsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Wise.OpenApiClient.profiles.item.kycRequirements.item collection</summary>
-        /// <param name="position">The KYC requirement type to submit.To see the fields for a requirement type, select it in the request body dropdown below. For an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.</param>
+        /// <param name="position">The KYC requirement type to submit.To see the request body and errors of a requirement type, select it with the **Requirement type** selector. For an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.An unknown value is rejected with a `400` error: `invalid_value` on `requirementKey`, with the `detail` `Unknown requirement key: {requirementKey}`.</param>
         /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Profiles.Item.KycRequirements.Item.WithRequirementKeyItemRequestBuilder"/></returns>
         public global::Soenneker.Wise.OpenApiClient.Profiles.Item.KycRequirements.Item.WithRequirementKeyItemRequestBuilder this[string position]
         {

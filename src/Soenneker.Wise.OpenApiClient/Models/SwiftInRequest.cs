@@ -23,6 +23,8 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("beneficiaryAccount") is { } nullNodeBeneficiaryAccount && nullNodeBeneficiaryAccount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BeneficiaryAccount = null;
             if (parseNode.GetChildNode("beneficiaryAddress") is null) { _explicitNullValueBeneficiaryAddress = default!; _explicitNullProperties?.Remove("beneficiaryAddress"); }
             else if (parseNode.GetChildNode("beneficiaryAddress") is { } nullNodeBeneficiaryAddress && nullNodeBeneficiaryAddress.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BeneficiaryAddress = null;
+            if (parseNode.GetChildNode("beneficiaryBic") is null) { _explicitNullValueBeneficiaryBic = default!; _explicitNullProperties?.Remove("beneficiaryBic"); }
+            else if (parseNode.GetChildNode("beneficiaryBic") is { } nullNodeBeneficiaryBic && nullNodeBeneficiaryBic.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BeneficiaryBic = null;
             if (parseNode.GetChildNode("beneficiaryName") is null) { _explicitNullValueBeneficiaryName = default!; _explicitNullProperties?.Remove("beneficiaryName"); }
             else if (parseNode.GetChildNode("beneficiaryName") is { } nullNodeBeneficiaryName && nullNodeBeneficiaryName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BeneficiaryName = null;
             if (parseNode.GetChildNode("charges") is null) { _explicitNullValueCharges = default!; _explicitNullProperties?.Remove("charges"); }
@@ -54,7 +56,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <summary>Amount received by Wise after intermediary fees.</summary>
         public double? Amount { get => _explicitNullValueAmount; set { _explicitNullValueAmount = value; AdditionalData?.Remove("amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amount"); else _explicitNullProperties?.Remove("amount"); } }
         private double? _explicitNullValueAmount = default!;
-        /// <summary>Account number of the ultimate beneficiary. It can be either a local account number or an IBAN.*If the provided IBAN resolves to a BIC that does not match any connected test BICs, simulation is not allowed and an error is returned.*</summary>
+        /// <summary>Account number of the ultimate beneficiary. It can be either a local account number or an IBAN.Any BIC resolved from the IBAN must match a BIC connected to your sandbox profile, including when you provide `beneficiaryBic`.We return HTTP `422` if the resolved BIC doesn&apos;t match.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BeneficiaryAccount { get => _explicitNullValueBeneficiaryAccount; set { _explicitNullValueBeneficiaryAccount = value; AdditionalData?.Remove("beneficiaryAccount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("beneficiaryAccount"); else _explicitNullProperties?.Remove("beneficiaryAccount"); } }
@@ -73,6 +75,16 @@ namespace Soenneker.Wise.OpenApiClient.Models
 #else
         public global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestBeneficiaryAddress BeneficiaryAddress { get => _explicitNullValueBeneficiaryAddress; set { _explicitNullValueBeneficiaryAddress = value; AdditionalData?.Remove("beneficiaryAddress"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("beneficiaryAddress"); else _explicitNullProperties?.Remove("beneficiaryAddress"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestBeneficiaryAddress _explicitNullValueBeneficiaryAddress = default!;
+#endif
+        /// <summary>Optional BIC to use for the beneficiary&apos;s bank in the simulated payment. We use it as the creditor agent BIC in the generated `pacs.008` message. This is the BIC you see in incoming transfer details and in the recipient bank details of `swift-in#credit` webhooks, v3.0.0 and later.Provide an 8- or 11-character BIC in uppercase. We return HTTP `400` if the BIC format is invalid.The BIC must match a BIC connected to your sandbox profile. A connected 8-character BIC also matches its 11-character branch codes.We return HTTP `422` if the BIC doesn&apos;t match.If you omit `beneficiaryBic` or set it to `null`, the creditor agent BIC is the BIC resolved from the `beneficiaryAccount` IBAN, or the first BIC connected to your sandbox profile in alphabetical order if no BIC resolves.The example is illustrative. Replace it with a BIC connected to your sandbox profile.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BeneficiaryBic { get => _explicitNullValueBeneficiaryBic; set { _explicitNullValueBeneficiaryBic = value; AdditionalData?.Remove("beneficiaryBic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("beneficiaryBic"); else _explicitNullProperties?.Remove("beneficiaryBic"); } }
+        private string? _explicitNullValueBeneficiaryBic = default!;
+#nullable restore
+#else
+        public string BeneficiaryBic { get => _explicitNullValueBeneficiaryBic; set { _explicitNullValueBeneficiaryBic = value; AdditionalData?.Remove("beneficiaryBic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("beneficiaryBic"); else _explicitNullProperties?.Remove("beneficiaryBic"); } }
+        private string _explicitNullValueBeneficiaryBic = default!;
 #endif
         /// <summary>Name of the ultimate beneficiary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -210,11 +222,12 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "beneficiaryAccount", n => { BeneficiaryAccount = n.GetStringValue(); } },
                 { "beneficiaryAddress", n => { BeneficiaryAddress = n.GetObjectValue<global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestBeneficiaryAddress>(global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestBeneficiaryAddress.CreateFromDiscriminatorValue); } },
+                { "beneficiaryBic", n => { BeneficiaryBic = n.GetStringValue(); } },
                 { "beneficiaryName", n => { BeneficiaryName = n.GetStringValue(); } },
                 { "charges", n => { Charges = n.GetCollectionOfObjectValues<global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestChargesItem>(global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestChargesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "currencyCode", n => { CurrencyCode = n.GetStringValue(); } },
@@ -239,6 +252,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteStringValue("beneficiaryAccount", BeneficiaryAccount);
             writer.WriteObjectValue<global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestBeneficiaryAddress>("beneficiaryAddress", BeneficiaryAddress);
+            writer.WriteStringValue("beneficiaryBic", BeneficiaryBic);
             writer.WriteStringValue("beneficiaryName", BeneficiaryName);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Wise.OpenApiClient.Models.SwiftInRequestChargesItem>("charges", Charges);
             writer.WriteStringValue("currencyCode", CurrencyCode);
