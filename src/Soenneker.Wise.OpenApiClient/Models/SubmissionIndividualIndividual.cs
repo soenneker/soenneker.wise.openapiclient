@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -29,7 +30,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ISO 3166-1 alpha-3 country code for country of residence.REQUIRED for RECIPIENT and REFERENCE sanction hit submissions.</summary>
+        /// <summary>ISO 3166-1 alpha-3 country code for country of residence.REQUIRED for RECIPIENT and REFERENCE sanction hit submissions.Optional for DEPOSIT sanction hit submissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CountryOfResidenceIso3 { get => _explicitNullValueCountryOfResidenceIso3; set { _explicitNullValueCountryOfResidenceIso3 = value; AdditionalData?.Remove("countryOfResidenceIso3"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("countryOfResidenceIso3"); else _explicitNullProperties?.Remove("countryOfResidenceIso3"); } }
@@ -39,16 +40,9 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string CountryOfResidenceIso3 { get => _explicitNullValueCountryOfResidenceIso3; set { _explicitNullValueCountryOfResidenceIso3 = value; AdditionalData?.Remove("countryOfResidenceIso3"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("countryOfResidenceIso3"); else _explicitNullProperties?.Remove("countryOfResidenceIso3"); } }
         private string _explicitNullValueCountryOfResidenceIso3 = default!;
 #endif
-        /// <summary>Date of birth.Accepted formats: DD/MM/YYYY or YYYY-MM-DD</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Dob { get => _explicitNullValueDob; set { _explicitNullValueDob = value; AdditionalData?.Remove("dob"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dob"); else _explicitNullProperties?.Remove("dob"); } }
-        private string? _explicitNullValueDob = default!;
-#nullable restore
-#else
-        public string Dob { get => _explicitNullValueDob; set { _explicitNullValueDob = value; AdditionalData?.Remove("dob"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dob"); else _explicitNullProperties?.Remove("dob"); } }
-        private string _explicitNullValueDob = default!;
-#endif
+        /// <summary>Date of birth in `YYYY-MM-DD` format (ISO 8601).Other formats, such as `DD/MM/YYYY`, are rejected.</summary>
+        public Date? Dob { get => _explicitNullValueDob; set { _explicitNullValueDob = value; AdditionalData?.Remove("dob"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dob"); else _explicitNullProperties?.Remove("dob"); } }
+        private Date? _explicitNullValueDob = default!;
         /// <summary>Full name of the individual.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,7 +89,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "countryOfResidenceIso3", n => { CountryOfResidenceIso3 = n.GetStringValue(); } },
-                { "dob", n => { Dob = n.GetStringValue(); } },
+                { "dob", n => { Dob = n.GetDateValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nationality", n => { Nationality = n.GetStringValue(); } },
             };
@@ -108,7 +102,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("countryOfResidenceIso3", CountryOfResidenceIso3);
-            writer.WriteStringValue("dob", Dob);
+            writer.WriteDateValue("dob", Dob);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nationality", Nationality);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

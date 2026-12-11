@@ -34,7 +34,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("ultimateBeneficiary") is { } nullNodeUltimateBeneficiary && nullNodeUltimateBeneficiary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UltimateBeneficiary = null;
         }
 
-        /// <summary>Recipient full name.</summary>
+        /// <summary>Recipient full name.Rules:   - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.  - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `&quot;A&quot;` is not permitted but `&quot;A 1&quot;` or `&quot;A1&quot;` is permitted).  - Special characters `_()&apos;*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()&apos;*,.\s]`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountHolderName { get => _explicitNullValueAccountHolderName; set { _explicitNullValueAccountHolderName = value; AdditionalData?.Remove("accountHolderName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountHolderName"); else _explicitNullProperties?.Remove("accountHolderName"); } }

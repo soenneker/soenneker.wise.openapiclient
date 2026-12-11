@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Wise.OpenApiClient.Models
 {
     /// <summary>
-    /// Submission data for sanction hit cases. Used for:- DEPOSIT_SANCTION_HIT_SUBMISSION- REFERENCE_SANCTION_HIT_SUBMISSION- RECIPIENT_SANCTION_HIT_SUBMISSION**Important**: Only ONE of the entity types should be provided per submission.### Validation Rules by Submission Type:**DEPOSIT_SANCTION_HIT_SUBMISSION**:- Must contain either `individual` OR `organisation` (exactly one)**RECIPIENT_SANCTION_HIT_SUBMISSION**:- Must contain either `individual` OR `organisation` (exactly one)- If `individual`, `countryOfResidenceIso3` is REQUIRED**REFERENCE_SANCTION_HIT_SUBMISSION**:- Must contain exactly one of: `individual`, `organisation`, `multiple`, `vessel`, or `other`- If `individual`, `countryOfResidenceIso3` is REQUIRED
+    /// Submission data for sanction hit cases. Used for:- DEPOSIT_SANCTION_HIT_SUBMISSION- REFERENCE_SANCTION_HIT_SUBMISSION- RECIPIENT_SANCTION_HIT_SUBMISSION**Important**: Only ONE of the entity types should be provided per submission.### Validation Rules by Submission Type:**DEPOSIT_SANCTION_HIT_SUBMISSION**:- Must contain either `individual` OR `organisation` (exactly one)- If `individual`, `countryOfResidenceIso3` is optional**RECIPIENT_SANCTION_HIT_SUBMISSION**:- Must contain either `individual` OR `organisation` (exactly one)- If `individual`, `countryOfResidenceIso3` is REQUIRED**REFERENCE_SANCTION_HIT_SUBMISSION**:- Must contain exactly one of: `individual`, `organisation`, `multiple`, `vessel`, or `other`- If `individual`, `countryOfResidenceIso3` is REQUIRED
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SubmissionDataSanctionHit : IAdditionalDataHolder, IParsable

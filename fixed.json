@@ -13640,7 +13640,7 @@
                                   "type": "String",
                                   "required": true
                                 },
-                                "referenceDescription": {
+                                "referenceExplanation": {
                                   "type": "String",
                                   "required": true
                                 }
@@ -13657,10 +13657,10 @@
                           "content": {
                             "submissionData": {
                               "other": {
-                                "relatedToLocation": "Payment reference mentions a supplier in Belarus.",
+                                "relatedToLocation": "YES",
                                 "paymentExplanation": "Payment for agricultural equipment parts.",
                                 "location": "Minsk, Belarus",
-                                "referenceDescription": "Invoice INV-2026-001 for tractor parts."
+                                "referenceExplanation": "Invoice INV-2026-001 for tractor parts."
                               }
                             }
                           },
@@ -13735,7 +13735,7 @@
                           "content": {
                             "submissionData": {
                               "other": {
-                                "relatedToLocation": "Recipient has a branch office in the flagged location.",
+                                "relatedToLocation": "YES",
                                 "paymentExplanation": "Payment for software development services.",
                                 "location": "Moscow, Russia",
                                 "businessWebsite": "https://www.techcorp-global.com"
@@ -14058,7 +14058,7 @@
                     "submissionData": {
                       "individual": {
                         "name": "Maria Garcia Rodriguez",
-                        "dob": "12/05/1988",
+                        "dob": "1988-05-12",
                         "nationality": "Spanish"
                       }
                     }
@@ -14091,7 +14091,7 @@
                       "individual": {
                         "name": "Li Wei Chen",
                         "countryOfResidenceIso3": "SGP",
-                        "dob": "03/11/1982",
+                        "dob": "1982-11-03",
                         "nationality": "Singaporean"
                       }
                     }
@@ -14123,7 +14123,7 @@
                       "individual": {
                         "name": "Robert Downy Jr",
                         "countryOfResidenceIso3": "EGY",
-                        "dob": "22/08/1975",
+                        "dob": "1975-08-22",
                         "nationality": "Egyptian"
                       }
                     }
@@ -14190,10 +14190,10 @@
                     "type": "REFERENCE_LOCATION_HIT_SUBMISSION",
                     "submissionData": {
                       "other": {
-                        "relatedToLocation": "The payment reference mentions Crimea due to historical business operations that were fully wound down in 2014.",
+                        "relatedToLocation": "NO",
                         "paymentExplanation": "Current payment is for consulting services rendered in London, UK.",
                         "location": "Crimea, Ukraine",
-                        "referenceDescription": "Invoice CRM-2026-0042 - Consulting services for Q2 2026."
+                        "referenceExplanation": "Invoice CRM-2026-0042 - Consulting services for Q2 2026."
                       }
                     }
                   }
@@ -14205,7 +14205,7 @@
                     "type": "RECIPIENT_LOCATION_HIT_SUBMISSION",
                     "submissionData": {
                       "other": {
-                        "relatedToLocation": "Recipient company has a branch registration in the flagged jurisdiction for administrative purposes only.",
+                        "relatedToLocation": "YES",
                         "paymentExplanation": "Payment for software licenses delivered electronically.",
                         "location": "Minsk, Belarus",
                         "businessWebsite": "https://www.recipient-software.ie"
@@ -14260,7 +14260,7 @@
                         "submissionData": {
                           "individual": {
                             "name": "John Doe",
-                            "dob": "15/03/1985",
+                            "dob": "1985-03-15",
                             "nationality": "British"
                           }
                         }
@@ -14706,7 +14706,7 @@
                         "submissionData": {
                           "individual": {
                             "name": "John Doe",
-                            "dob": "15/03/1985",
+                            "dob": "1985-03-15",
                             "nationality": "British"
                           }
                         }
@@ -20401,7 +20401,7 @@
           "recipient"
         ],
         "summary": "Create a recipient account",
-        "description": "Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment.\n\nRecipient data includes:\n- The personal details of an individual or basic information about a business.\n- Bank details like account numbers, routing numbers, and other region-specific information.\n- Address details like country and street address.\n\n{% admonition type=\u0022info\u0022 %}\nCertain fields shown in the schema are conditionally required depending on \u0060currency\u0060, \u0060type\u0060, \u0060legalType\u0060, and \u0060country\u0060.\n\nThe reference uses a GBP example for illustration purposes.\nAs such, some fields are \u0060null\u0060 in the provided examples. To determine which fields are required for a currency corridor, use the\n**[Retrieve recipient account requirements](/api-reference/recipient/recipientaccountrequirementsget)** endpoint.\n{% /admonition %}\n\n#### Bank account details\n\nThere are many variations of required bank account details, depending on recipient target currency. For example:\n\n- **GBP** requires sort code and account number.\n- **BGN, CHF, DKK, EUR, GEL, GBP, NOK, PKR, PLN, RON, SEK** require IBAN.\n- **USD** requires routing number, account number, and account type\n- **INR** requires IFSC code and account number.\n\n#### Address details\n\nRecipient address data is required if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**. If target currency is **CHF**, city and country are always required, and the other address fields are optional unless the source currency is **USD or AUD**.\n\nAddress fields can include:\n- Country\n- State (required for US, Canada, Brazil)\n- City\n- Address line\n- Zip code\n\n#### accountHolderName rules\n\n- **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.\n- **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, \u0060\u0022A\u0022\u0060 is not permitted but \u0060\u0022A 1\u0022\u0060 or \u0060\u0022A1\u0022\u0060 is permitted).\n- Special characters \u0060_()\u0027*,.\u0060 are allowed for personal and business names. In general, the following regex describes permitted characters: \u0060[0-9A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF-_()\u0027*,.\\s]\u0060.\n\n\n#### Creating a refund recipient account\n\nSometimes we may need to refund the transfer back to the sender. The _refund recipient_ is the person or institution who we refund the transfer money back to. \n\nIt is not always mandatory to create a refund recipient. \n\n- If the funds are sent over a fast local payment network, we can usually infer the refund recipient from the bank transaction that funded the transfer. Please discuss this with your Wise implementation team if you are unsure if the refund recipient is needed.\n- If funds are sent using a slow domestic payment network, or you are using a bulk settlement model, we may require you to share the bank details of the source bank account.\n\nTo indicate a recipient account is a _refund recipient_, include the query parameter \u0060refund=true\u0060 in the request.\n\nThen, use the account ID returned in the response as \u0060sourceAccount\u0060 when [creating transfers](/guides/product/send-money/transfers).\n\n#### Creating an email recipient account\n\n{% admonition type=\u0022warning\u0022 %}\nContact us before attempting to use email recipients as it is only recommended for certain use cases.\n{% /admonition %}\n\nIf you don\u0027t know recipient bank account details, you can set up an _email recipient_. Wise then collects bank details directly from the recipient.\n\nWise will email your recipient with a link to collect their bank account details securely. After the bank account details have been provided, Wise completes the transfer.\n\nConfirm this recipient type is available for your transaction by checking if the \u0060\u0022type\u0022: \u0022email\u0022\u0060 class is present in the response of the [retrieve recipient account requirements endpoint](/api-reference/recipient/recipientaccountrequirementsget).\n\nIf planning to send multiple currencies to a single recipient, you must create a separate email recipient resource for the beneficiary, for every currency you intend to send them.\n\nBe aware of the following:\n\n- Testing of transfers to email recipients in sandbox is not currently possible.\n- Recipients are required to enter bank details **every time a payment is made**.\n- We highly encourage you to provide the \u0060profileId\u0060 if your recipient is receiving a payment from your business account, especially if you have multiple businesses or have multiple users administrating your business account.\n- Refer to our **[help page](https://wise.com/help/articles/2932105/can-i-send-money-to-someone-with-only-their-email-address)** for more details about how this works and any additional constraints not mentioned here.\n",
+        "description": "Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment. The \u0060id\u0060 returned in the response is used as the \u0060targetAccount\u0060 value for [authenticated quote](/api-reference/quote/quotecreate) and [transfer](/api-reference/transfer) requests.\n\nRecipient data includes:\n- The personal details of an individual or basic information about a business.\n- Bank details like account numbers, routing numbers, and other region-specific information.\n- Address details like country and street address.\n\n{% admonition type=\u0022info\u0022 %}\nCertain fields shown in the schema are conditionally required depending on \u0060currency\u0060, \u0060type\u0060, \u0060legalType\u0060, and \u0060country\u0060.\n\nThe reference uses a GBP example for illustration purposes.\nAs such, some fields are \u0060null\u0060 in the provided examples. To determine which fields are required for a currency corridor, use the\n**[Retrieve recipient account requirements](/api-reference/recipient/recipientaccountrequirementsget)** endpoint.\n{% /admonition %}\n\n#### Bank account details\n\nThere are many variations of required bank account details, depending on recipient target currency. For example:\n\n- **GBP** requires sort code and account number.\n- **BGN, CHF, DKK, EUR, GEL, GBP, NOK, PKR, PLN, RON, SEK** require IBAN.\n- **USD** requires routing number, account number, and account type\n- **INR** requires IFSC code and account number.\n\n#### Address details\n\nRecipient address data is required in the \u0060details.address\u0060 object if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**. If target currency is **CHF**, city and country are always required, and the other address fields are optional unless the source currency is **USD or AUD**.\n\nAddress fields can include:\n- Country\n- State (required for US, Canada, Brazil)\n- City\n- Address line\n- Zip code\n\n#### Creating a refund recipient account\n\nSometimes we may need to refund the transfer back to the sender. The _refund recipient_ is the person or institution who we refund the transfer money back to. \n\nIt is not always mandatory to create a refund recipient. \n\n- If the funds are sent over a fast local payment network, we can usually infer the refund recipient from the bank transaction that funded the transfer. Please discuss this with your Wise implementation team if you are unsure if the refund recipient is needed.\n- If funds are sent using a slow domestic payment network, or you are using a bulk settlement model, we may require you to share the bank details of the source bank account.\n\nTo indicate a recipient account is a _refund recipient_, include the query parameter \u0060refund=true\u0060 in the request.\n\nThen, use the account ID returned in the response as \u0060sourceAccount\u0060 when [creating transfers](/guides/product/send-money/transfers).\n\n#### Creating an email recipient account\n\n{% admonition type=\u0022warning\u0022 %}\nContact us before attempting to use email recipients as it is only recommended for certain use cases.\n{% /admonition %}\n\nIf you don\u0027t know recipient bank account details, you can set up an _email recipient_. Wise then collects bank details directly from the recipient.\n\nWise will email your recipient with a link to collect their bank account details securely. After the bank account details have been provided, Wise completes the transfer.\n\nConfirm this recipient type is available for your transaction by checking if the \u0060\u0022type\u0022: \u0022email\u0022\u0060 class is present in the response of the [retrieve recipient account requirements endpoint](/api-reference/recipient/recipientaccountrequirementsget).\n\nIf planning to send multiple currencies to a single recipient, you must create a separate email recipient resource for the beneficiary, for every currency you intend to send them.\n\nBe aware of the following:\n\n- Testing of transfers to email recipients in sandbox is not currently possible.\n- Recipients are required to enter bank details **every time a payment is made**.\n- We highly encourage you to provide the \u0060profileId\u0060 if your recipient is receiving a payment from your business account, especially if you have multiple businesses or have multiple users administrating your business account.\n- Refer to our **[help page](https://wise.com/help/articles/2932105/can-i-send-money-to-someone-with-only-their-email-address)** for more details about how this works and any additional constraints not mentioned here.\n",
         "operationId": "RecipientCreate",
         "parameters": [
           {
@@ -34666,12 +34666,12 @@
             "$ref": "#/components/schemas/SubmissionIndividualIndividual"
           }
         },
-        "description": "Submission data for an individual entity.\n\n**Validation Rules:**\n- \u0060name\u0060 is REQUIRED for all individual submissions\n- \u0060countryOfResidenceIso3\u0060 is REQUIRED for:\n  - RECIPIENT_SANCTION_HIT_SUBMISSION\n  - REFERENCE_SANCTION_HIT_SUBMISSION\n",
+        "description": "Submission data for an individual entity.\n\n**Validation Rules:**\n- \u0060name\u0060 is REQUIRED for all individual submissions\n- \u0060countryOfResidenceIso3\u0060 is REQUIRED for:\n  - RECIPIENT_SANCTION_HIT_SUBMISSION\n  - REFERENCE_SANCTION_HIT_SUBMISSION\n- \u0060countryOfResidenceIso3\u0060 is optional for DEPOSIT_SANCTION_HIT_SUBMISSION\n",
         "example": {
           "individual": {
             "name": "John Doe",
             "countryOfResidenceIso3": "GBR",
-            "dob": "15/03/1985",
+            "dob": "1985-03-15",
             "nationality": "British"
           }
         }
@@ -34773,7 +34773,7 @@
             "$ref": "#/components/schemas/SubmissionOther"
           }
         ],
-        "description": "Submission data for sanction hit cases. Used for:\n- DEPOSIT_SANCTION_HIT_SUBMISSION\n- REFERENCE_SANCTION_HIT_SUBMISSION\n- RECIPIENT_SANCTION_HIT_SUBMISSION\n\n**Important**: Only ONE of the entity types should be provided per submission.\n\n### Validation Rules by Submission Type:\n\n**DEPOSIT_SANCTION_HIT_SUBMISSION**:\n- Must contain either \u0060individual\u0060 OR \u0060organisation\u0060 (exactly one)\n\n**RECIPIENT_SANCTION_HIT_SUBMISSION**:\n- Must contain either \u0060individual\u0060 OR \u0060organisation\u0060 (exactly one)\n- If \u0060individual\u0060, \u0060countryOfResidenceIso3\u0060 is REQUIRED\n\n**REFERENCE_SANCTION_HIT_SUBMISSION**:\n- Must contain exactly one of: \u0060individual\u0060, \u0060organisation\u0060, \u0060multiple\u0060, \u0060vessel\u0060, or \u0060other\u0060\n- If \u0060individual\u0060, \u0060countryOfResidenceIso3\u0060 is REQUIRED\n"
+        "description": "Submission data for sanction hit cases. Used for:\n- DEPOSIT_SANCTION_HIT_SUBMISSION\n- REFERENCE_SANCTION_HIT_SUBMISSION\n- RECIPIENT_SANCTION_HIT_SUBMISSION\n\n**Important**: Only ONE of the entity types should be provided per submission.\n\n### Validation Rules by Submission Type:\n\n**DEPOSIT_SANCTION_HIT_SUBMISSION**:\n- Must contain either \u0060individual\u0060 OR \u0060organisation\u0060 (exactly one)\n- If \u0060individual\u0060, \u0060countryOfResidenceIso3\u0060 is optional\n\n**RECIPIENT_SANCTION_HIT_SUBMISSION**:\n- Must contain either \u0060individual\u0060 OR \u0060organisation\u0060 (exactly one)\n- If \u0060individual\u0060, \u0060countryOfResidenceIso3\u0060 is REQUIRED\n\n**REFERENCE_SANCTION_HIT_SUBMISSION**:\n- Must contain exactly one of: \u0060individual\u0060, \u0060organisation\u0060, \u0060multiple\u0060, \u0060vessel\u0060, or \u0060other\u0060\n- If \u0060individual\u0060, \u0060countryOfResidenceIso3\u0060 is REQUIRED\n"
       },
       "SubmissionReferenceLocation": {
         "title": "Reference Location Hit Submission",
@@ -34786,13 +34786,13 @@
             "$ref": "#/components/schemas/SubmissionReferenceLocationOther"
           }
         },
-        "description": "Submission data for REFERENCE_LOCATION_HIT_SUBMISSION.\nUsed when a payment reference triggers a location-based compliance check.\n\n**Validation Rules:**\n- All fields in \u0060other\u0060 are REQUIRED\n- All required fields must be non-blank strings\n",
+        "description": "Submission data for REFERENCE_LOCATION_HIT_SUBMISSION.\nUsed when a payment reference triggers a location-based compliance check.\n\n**Validation Rules:**\n- All fields in \u0060other\u0060 are REQUIRED\n- \u0060relatedToLocation\u0060 must be one of \u0060YES\u0060, \u0060NO\u0060, or \u0060NOT_SURE\u0060\n- All other fields must be non-blank strings\n",
         "example": {
           "other": {
-            "relatedToLocation": "Payment reference mentions a supplier in Belarus.",
+            "relatedToLocation": "YES",
             "paymentExplanation": "Payment for agricultural equipment parts from authorised supplier.",
             "location": "Minsk, Belarus",
-            "referenceDescription": "Invoice INV-2026-001 for tractor parts shipped from Minsk warehouse."
+            "referenceExplanation": "Invoice INV-2026-001 for tractor parts shipped from Minsk warehouse."
           }
         }
       },
@@ -34807,10 +34807,10 @@
             "$ref": "#/components/schemas/SubmissionRecipientLocationOther"
           }
         },
-        "description": "Submission data for RECIPIENT_LOCATION_HIT_SUBMISSION.\nUsed when a recipient\u0027s location triggers a compliance check.\n\n**Validation Rules:**\n- \u0060relatedToLocation\u0060, \u0060paymentExplanation\u0060, and \u0060location\u0060 are REQUIRED\n- \u0060businessWebsite\u0060 is optional\n- All required fields must be non-blank strings\n",
+        "description": "Submission data for RECIPIENT_LOCATION_HIT_SUBMISSION.\nUsed when a recipient\u0027s location triggers a compliance check.\n\n**Validation Rules:**\n- \u0060relatedToLocation\u0060, \u0060paymentExplanation\u0060, and \u0060location\u0060 are REQUIRED\n- \u0060businessWebsite\u0060 is optional\n- \u0060relatedToLocation\u0060 must be one of \u0060YES\u0060, \u0060NO\u0060, or \u0060NOT_SURE\u0060\n- All other required fields must be non-blank strings\n",
         "example": {
           "other": {
-            "relatedToLocation": "Recipient has a registered branch office in the flagged location.",
+            "relatedToLocation": "YES",
             "paymentExplanation": "Payment for software development services rendered under contract.",
             "location": "Suspicous City, Country",
             "businessWebsite": "https://www.techcorp-global.com"
@@ -36388,7 +36388,7 @@
         "properties": {
           "id": {
             "type": "integer",
-            "description": "ID of the recipient. Use the returned id as \u0060sourceAccount\u0060 to specify the refund recipient when creating transfers.",
+            "description": "Unique identifier of the recipient account resource. Save the recipient ID to use in quote and transfer requests.\n\n- Use the recipient ID as the \u0060targetAccount\u0060 value for [authenticated quote](/api-reference/quote/quotecreate) and [transfer](/api-reference/transfer) requests.\n- For refund recipients, use the recipient ID as the \u0060sourceAccount\u0060 value when creating a transfer.\n\nOnce the recipient account is created, reuse the recipient ID for future transfers to the same recipient when the currency, account type, and account details are unchanged (note that the same beneficiary with different currency/account type/account details requires a separate recipient account). \nThis approach avoids redundant verification checks and reduces potential requests for information (RFIs).\n",
             "format": "int64",
             "example": 40000000
           },
@@ -36514,7 +36514,7 @@
           },
           "accountHolderName": {
             "type": "string",
-            "description": "Recipient full name.",
+            "description": "Recipient full name.\n\nRules: \n  - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.\n  - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, \u0060\u0022A\u0022\u0060 is not permitted but \u0060\u0022A 1\u0022\u0060 or \u0060\u0022A1\u0022\u0060 is permitted).\n  - Special characters \u0060_()\u0027*,.\u0060 are allowed for personal and business names. In general, the following regex describes permitted characters: \u0060[0-9A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF-_()\u0027*,.\\s]\u0060.\n",
             "example": "John Doe"
           },
           "ownedByCustomer": {
@@ -36564,7 +36564,7 @@
             "description": "Array of confirmation outcomes. Currently, it is safe to assume there is only one element in the outcomes array."
           }
         },
-        "description": "Contains verification results for the recipient\u0027s details. Only populated for currencies with recipient verification enabled (CNY, KRW, INR, IDR, EUR). \n\nSee the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.\n"
+        "description": "Contains verification results for the recipient\u0027s details. Only populated for currencies with recipient verification enabled. \n\nSee the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.\n"
       },
       "SettlementAllocationRequest": {
         "required": [
@@ -42958,14 +42958,14 @@
             "maxLength": 3,
             "minLength": 3,
             "type": "string",
-            "description": "ISO 3166-1 alpha-3 country code for country of residence.\nREQUIRED for RECIPIENT and REFERENCE sanction hit submissions.\n",
+            "description": "ISO 3166-1 alpha-3 country code for country of residence.\nREQUIRED for RECIPIENT and REFERENCE sanction hit submissions.\nOptional for DEPOSIT sanction hit submissions.\n",
             "example": "GBR"
           },
           "dob": {
-            "maxLength": 10,
             "type": "string",
-            "description": "Date of birth.\nAccepted formats: DD/MM/YYYY or YYYY-MM-DD\n",
-            "example": "15/03/1985"
+            "description": "Date of birth in \u0060YYYY-MM-DD\u0060 format (ISO 8601).\nOther formats, such as \u0060DD/MM/YYYY\u0060, are rejected.\n",
+            "format": "date",
+            "example": "1985-03-15"
           },
           "nationality": {
             "maxLength": 100,
@@ -43085,16 +43085,12 @@
           "relatedToLocation",
           "paymentExplanation",
           "location",
-          "referenceDescription"
+          "referenceExplanation"
         ],
         "type": "object",
         "properties": {
           "relatedToLocation": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": "string",
-            "description": "Explanation of how the reference is related to the flagged location.",
-            "example": "Payment reference mentions a supplier in Belarus."
+            "$ref": "#/components/schemas/SubmissionReferenceLocationOtherRelatedToLocation"
           },
           "paymentExplanation": {
             "maxLength": 2000,
@@ -43110,11 +43106,11 @@
             "description": "The specific location being addressed.",
             "example": "Minsk, Belarus"
           },
-          "referenceDescription": {
+          "referenceExplanation": {
             "maxLength": 2000,
             "minLength": 1,
             "type": "string",
-            "description": "Description of the payment reference that triggered the location hit.",
+            "description": "Explanation of the payment reference that triggered the location hit.",
             "example": "Invoice INV-2026-001 for tractor parts shipped from Minsk warehouse."
           }
         }
@@ -43128,11 +43124,7 @@
         "type": "object",
         "properties": {
           "relatedToLocation": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": "string",
-            "description": "Explanation of how the recipient is related to the flagged location.",
-            "example": "Recipient has a registered business address in the location."
+            "$ref": "#/components/schemas/SubmissionRecipientLocationOtherRelatedToLocation"
           },
           "paymentExplanation": {
             "maxLength": 2000,
@@ -43427,7 +43419,7 @@
             "example": "ad245621b974efa3ef870895c3wer419a3f01af18a8a5790b47645dba6304194"
           }
         },
-        "description": "Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (e.g., sort code, IBAN, SWIFT, email)."
+        "description": "Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (sort code, IBAN, SWIFT, email, etc.)."
       },
       "RecipientDisplayFieldsItem": {
         "type": "object",
@@ -43524,7 +43516,7 @@
             "description": "Array of confirmation outcomes. Currently, it is safe to assume there is only one element in the outcomes array."
           }
         },
-        "description": "Contains verification results for the recipient\u0027s details. Only populated for currencies with recipient verification enabled (CNY, KRW, INR, IDR, EUR). \n\nSee the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.\n"
+        "description": "Contains verification results for the recipient\u0027s details. Only populated for currencies with recipient verification enabled. \n\nSee the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.\n"
       },
       "RecipientCreateRequestDetails": {
         "type": "object",
@@ -67303,6 +67295,62 @@
             {
               "value": "TRANSFER",
               "name": "Transfer"
+            }
+          ]
+        }
+      },
+      "SubmissionReferenceLocationOtherRelatedToLocation": {
+        "enum": [
+          "YES",
+          "NO",
+          "NOT_SURE"
+        ],
+        "type": "string",
+        "description": "Whether the payment reference is related to the flagged location.",
+        "example": "YES",
+        "x-ms-enum": {
+          "name": "SubmissionReferenceLocationOtherRelatedToLocation",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "YES",
+              "name": "Yes"
+            },
+            {
+              "value": "NO",
+              "name": "No"
+            },
+            {
+              "value": "NOT_SURE",
+              "name": "NotSure"
+            }
+          ]
+        }
+      },
+      "SubmissionRecipientLocationOtherRelatedToLocation": {
+        "enum": [
+          "YES",
+          "NO",
+          "NOT_SURE"
+        ],
+        "type": "string",
+        "description": "Whether the recipient is related to the flagged location.",
+        "example": "YES",
+        "x-ms-enum": {
+          "name": "SubmissionRecipientLocationOtherRelatedToLocation",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "YES",
+              "name": "Yes"
+            },
+            {
+              "value": "NO",
+              "name": "No"
+            },
+            {
+              "value": "NOT_SURE",
+              "name": "NotSure"
             }
           ]
         }

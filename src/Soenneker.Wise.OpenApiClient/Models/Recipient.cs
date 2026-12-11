@@ -82,7 +82,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public global::Soenneker.Wise.OpenApiClient.Models.RecipientCommonFieldMapProperty CommonFieldMap { get => _explicitNullValueCommonFieldMap; set { _explicitNullValueCommonFieldMap = value; AdditionalData?.Remove("commonFieldMap"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commonFieldMap"); else _explicitNullProperties?.Remove("commonFieldMap"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.RecipientCommonFieldMapProperty _explicitNullValueCommonFieldMap = default!;
 #endif
-        /// <summary>Contains verification results for the recipient&apos;s details. Only populated for currencies with recipient verification enabled (CNY, KRW, INR, IDR, EUR). See the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.</summary>
+        /// <summary>Contains verification results for the recipient&apos;s details. Only populated for currencies with recipient verification enabled. See the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Wise.OpenApiClient.Models.RecipientConfirmations? Confirmations { get => _explicitNullValueConfirmations; set { _explicitNullValueConfirmations = value; AdditionalData?.Remove("confirmations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confirmations"); else _explicitNullProperties?.Remove("confirmations"); } }
@@ -115,7 +115,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string Currency { get => _explicitNullValueCurrency; set { _explicitNullValueCurrency = value; AdditionalData?.Remove("currency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currency"); else _explicitNullProperties?.Remove("currency"); } }
         private string _explicitNullValueCurrency = default!;
 #endif
-        /// <summary>Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (e.g., sort code, IBAN, SWIFT, email).</summary>
+        /// <summary>Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (sort code, IBAN, SWIFT, email, etc.).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Wise.OpenApiClient.Models.RecipientDetails? Details { get => _explicitNullValueDetails; set { _explicitNullValueDetails = value; AdditionalData?.Remove("details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details"); else _explicitNullProperties?.Remove("details"); } }
@@ -145,7 +145,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string Hash { get => _explicitNullValueHash; set { _explicitNullValueHash = value; AdditionalData?.Remove("hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hash"); else _explicitNullProperties?.Remove("hash"); } }
         private string _explicitNullValueHash = default!;
 #endif
-        /// <summary>ID of the recipient. Use the returned id as `sourceAccount` to specify the refund recipient when creating transfers.</summary>
+        /// <summary>Unique identifier of the recipient account resource. Save the recipient ID to use in quote and transfer requests.- Use the recipient ID as the `targetAccount` value for [authenticated quote](/api-reference/quote/quotecreate) and [transfer](/api-reference/transfer) requests.- For refund recipients, use the recipient ID as the `sourceAccount` value when creating a transfer.Once the recipient account is created, reuse the recipient ID for future transfers to the same recipient when the currency, account type, and account details are unchanged (note that the same beneficiary with different currency/account type/account details requires a separate recipient account). This approach avoids redundant verification checks and reduces potential requests for information (RFIs).</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
         /// <summary>Indicates whether recipient is internal.</summary>

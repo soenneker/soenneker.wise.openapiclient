@@ -21,8 +21,8 @@ namespace Soenneker.Wise.OpenApiClient.Models
             else if (parseNode.GetChildNode("location") is { } nullNodeLocation && nullNodeLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Location = null;
             if (parseNode.GetChildNode("paymentExplanation") is null) { _explicitNullValuePaymentExplanation = default!; _explicitNullProperties?.Remove("paymentExplanation"); }
             else if (parseNode.GetChildNode("paymentExplanation") is { } nullNodePaymentExplanation && nullNodePaymentExplanation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PaymentExplanation = null;
-            if (parseNode.GetChildNode("referenceDescription") is null) { _explicitNullValueReferenceDescription = default!; _explicitNullProperties?.Remove("referenceDescription"); }
-            else if (parseNode.GetChildNode("referenceDescription") is { } nullNodeReferenceDescription && nullNodeReferenceDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReferenceDescription = null;
+            if (parseNode.GetChildNode("referenceExplanation") is null) { _explicitNullValueReferenceExplanation = default!; _explicitNullProperties?.Remove("referenceExplanation"); }
+            else if (parseNode.GetChildNode("referenceExplanation") is { } nullNodeReferenceExplanation && nullNodeReferenceExplanation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReferenceExplanation = null;
             if (parseNode.GetChildNode("relatedToLocation") is null) { _explicitNullValueRelatedToLocation = default!; _explicitNullProperties?.Remove("relatedToLocation"); }
             else if (parseNode.GetChildNode("relatedToLocation") is { } nullNodeRelatedToLocation && nullNodeRelatedToLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RelatedToLocation = null;
         }
@@ -49,26 +49,19 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public string PaymentExplanation { get => _explicitNullValuePaymentExplanation; set { _explicitNullValuePaymentExplanation = value; AdditionalData?.Remove("paymentExplanation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("paymentExplanation"); else _explicitNullProperties?.Remove("paymentExplanation"); } }
         private string _explicitNullValuePaymentExplanation = default!;
 #endif
-        /// <summary>Description of the payment reference that triggered the location hit.</summary>
+        /// <summary>Explanation of the payment reference that triggered the location hit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ReferenceDescription { get => _explicitNullValueReferenceDescription; set { _explicitNullValueReferenceDescription = value; AdditionalData?.Remove("referenceDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceDescription"); else _explicitNullProperties?.Remove("referenceDescription"); } }
-        private string? _explicitNullValueReferenceDescription = default!;
+        public string? ReferenceExplanation { get => _explicitNullValueReferenceExplanation; set { _explicitNullValueReferenceExplanation = value; AdditionalData?.Remove("referenceExplanation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceExplanation"); else _explicitNullProperties?.Remove("referenceExplanation"); } }
+        private string? _explicitNullValueReferenceExplanation = default!;
 #nullable restore
 #else
-        public string ReferenceDescription { get => _explicitNullValueReferenceDescription; set { _explicitNullValueReferenceDescription = value; AdditionalData?.Remove("referenceDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceDescription"); else _explicitNullProperties?.Remove("referenceDescription"); } }
-        private string _explicitNullValueReferenceDescription = default!;
+        public string ReferenceExplanation { get => _explicitNullValueReferenceExplanation; set { _explicitNullValueReferenceExplanation = value; AdditionalData?.Remove("referenceExplanation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceExplanation"); else _explicitNullProperties?.Remove("referenceExplanation"); } }
+        private string _explicitNullValueReferenceExplanation = default!;
 #endif
-        /// <summary>Explanation of how the reference is related to the flagged location.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RelatedToLocation { get => _explicitNullValueRelatedToLocation; set { _explicitNullValueRelatedToLocation = value; AdditionalData?.Remove("relatedToLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relatedToLocation"); else _explicitNullProperties?.Remove("relatedToLocation"); } }
-        private string? _explicitNullValueRelatedToLocation = default!;
-#nullable restore
-#else
-        public string RelatedToLocation { get => _explicitNullValueRelatedToLocation; set { _explicitNullValueRelatedToLocation = value; AdditionalData?.Remove("relatedToLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relatedToLocation"); else _explicitNullProperties?.Remove("relatedToLocation"); } }
-        private string _explicitNullValueRelatedToLocation = default!;
-#endif
+        /// <summary>Whether the payment reference is related to the flagged location.</summary>
+        public global::Soenneker.Wise.OpenApiClient.Models.SubmissionReferenceLocationOtherRelatedToLocation? RelatedToLocation { get => _explicitNullValueRelatedToLocation; set { _explicitNullValueRelatedToLocation = value; AdditionalData?.Remove("relatedToLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relatedToLocation"); else _explicitNullProperties?.Remove("relatedToLocation"); } }
+        private global::Soenneker.Wise.OpenApiClient.Models.SubmissionReferenceLocationOtherRelatedToLocation? _explicitNullValueRelatedToLocation = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Wise.OpenApiClient.Models.SubmissionReferenceLocationOther"/> and sets the default values.
         /// </summary>
@@ -96,8 +89,8 @@ namespace Soenneker.Wise.OpenApiClient.Models
             {
                 { "location", n => { Location = n.GetStringValue(); } },
                 { "paymentExplanation", n => { PaymentExplanation = n.GetStringValue(); } },
-                { "referenceDescription", n => { ReferenceDescription = n.GetStringValue(); } },
-                { "relatedToLocation", n => { RelatedToLocation = n.GetStringValue(); } },
+                { "referenceExplanation", n => { ReferenceExplanation = n.GetStringValue(); } },
+                { "relatedToLocation", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.SubmissionReferenceLocationOtherRelatedToLocation>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRelatedToLocation = default; _explicitNullProperties?.Remove("relatedToLocation"); AdditionalData["relatedToLocation"] = unknown; } else { RelatedToLocation = parsed; AdditionalData.Remove("relatedToLocation"); } } },
             };
         }
         /// <summary>
@@ -109,8 +102,8 @@ namespace Soenneker.Wise.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("location", Location);
             writer.WriteStringValue("paymentExplanation", PaymentExplanation);
-            writer.WriteStringValue("referenceDescription", ReferenceDescription);
-            writer.WriteStringValue("relatedToLocation", RelatedToLocation);
+            writer.WriteStringValue("referenceExplanation", ReferenceExplanation);
+            writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.SubmissionReferenceLocationOtherRelatedToLocation>("relatedToLocation", RelatedToLocation);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
