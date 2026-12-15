@@ -1251,7 +1251,7 @@ tags:
       transfer, along with the recipient account that is receiving the funds.
 
 
-      ### Types of quotes
+      **Types of quotes**
 
 
       With the Wise API you can create either **unauthenticated** or
@@ -1795,8 +1795,7 @@ paths:
               example:
                 cursor: WyJQUklPUklUWSIsMTAwMDAxNjY5NzA4MjI0MDAwMDE2MDk5OV0=
                 activities:
-                  - id: >-
-                      TU9ORVRBUllfQUNUSVZJVFk6OjE0NTU4OTk4OjpDQVJEX1RSQU5TQUNUSU9OOjozNDMwNDk=
+                  - id: TU9ORVRBUllfQUNUSVZJVFk6OjE0NTU4OTk4OjpDQVJEX1RSQU5TQUNUSU9OOjozNDMwNDk=
                     type: CARD_PAYMENT
                     resource:
                       type: CARD_TRANSACTION
@@ -1856,9 +1855,9 @@ paths:
                     intendedCountries:
                       - deu
                       - esp
-                    yearlyAnticipatedVolume: 0_2350
+                    yearlyAnticipatedVolume: '0_2350'
                     mainSourceOfIncome: SALARY
-                    annualIncome: 0_11500
+                    annualIncome: '0_11500'
                   properties:
                     accountPurpose:
                       type: string
@@ -1890,11 +1889,11 @@ paths:
                       type: string
                       description: Expected yearly transaction volume in Euros.
                       enum:
-                        - 0_2350
-                        - 2351_6000
-                        - 6001_11500
-                        - 11501_60000
-                        - 60001_175000
+                        - '0_2350'
+                        - '2351_6000'
+                        - '6001_11500'
+                        - '11501_60000'
+                        - '60001_175000'
                         - 175001_+
                     mainSourceOfIncome:
                       type: string
@@ -1914,11 +1913,11 @@ paths:
                         Expected annual income in Euros. Must be submitted with
                         mainSourceOfIncome.
                       enum:
-                        - 0_11500
-                        - 11501_19000
-                        - 19001_28500
-                        - 28501_47500
-                        - 47501_75000
+                        - '0_11500'
+                        - '11501_19000'
+                        - '19001_28500'
+                        - '28501_47500'
+                        - '47501_75000'
                         - 75001_+
                     incomeExplanation:
                       type: string
@@ -1935,7 +1934,7 @@ paths:
                     intendedCountries:
                       - deu
                       - esp
-                    monthlyAnticipatedVolume: 0_1200
+                    monthlyAnticipatedVolume: '0_1200'
                     mainSourceOfFunding: BUSINESS_LOAN
                   properties:
                     businessUseCase:
@@ -1980,16 +1979,16 @@ paths:
                       type: string
                       description: Expected monthly transaction volume in Euros.
                       enum:
-                        - 0_1200
-                        - 1201_6000
-                        - 6001_12000
-                        - 12001_60000
-                        - 60001_120000
-                        - 120001_235000
-                        - 235001_600000
-                        - 600001_1200000
-                        - 1200001_6000000
-                        - 6000001_12000000
+                        - '0_1200'
+                        - '1201_6000'
+                        - '6001_12000'
+                        - '12001_60000'
+                        - '60001_120000'
+                        - '120001_235000'
+                        - '235001_600000'
+                        - '600001_1200000'
+                        - '1200001_6000000'
+                        - '6000001_12000000'
                         - 12000001_+
       responses:
         '207':
@@ -3398,8 +3397,7 @@ paths:
                     type: string
                     description: The uri that triggered the error
                     examples:
-                      - >-
-                        /v1/profiles/{profileId}/balances/hold-limit-breach?state=INVALID_STATE
+                      - /v1/profiles/{profileId}/balances/hold-limit-breach?state=INVALID_STATE
                   errors:
                     type: array
                     description: A list of specific validation failures.
@@ -3557,8 +3555,7 @@ paths:
                     type: string
                     description: The uri that triggered the error
                     examples:
-                      - >-
-                        /v1/profiles/{profileId}/balances/hold-limit-breach?state=INVALID_STATE
+                      - /v1/profiles/{profileId}/balances/hold-limit-breach?state=INVALID_STATE
                   errors:
                     type: array
                     description: A list of specific validation failures.
@@ -3614,8 +3611,7 @@ paths:
                     type: string
                     description: The uri that triggered the error
                     examples:
-                      - >-
-                        /v1/profiles/{profileId}/balances/hold-limit-breach/{holdLimitBreachId}
+                      - /v1/profiles/{profileId}/balances/hold-limit-breach/{holdLimitBreachId}
                   detail:
                     type: string
                     description: Detail of the error
@@ -3658,8 +3654,7 @@ paths:
                     type: string
                     description: The uri that triggered the error
                     examples:
-                      - >-
-                        /v1/profiles/{profileId}/balances/hold-limit-breach/{holdLimitBreachId}
+                      - /v1/profiles/{profileId}/balances/hold-limit-breach/{holdLimitBreachId}
                   detail:
                     type: string
                     description: Detail of the error
@@ -5062,8 +5057,7 @@ paths:
                     transferPurposeSubTransferPurpose:
                       type: string
                       description: Sub-purpose code for the transfer.
-                      example: >-
-                        verification.sub.transfers.purpose.pay.interpretation.service
+                      example: verification.sub.transfers.purpose.pay.interpretation.service
                     sourceOfFunds:
                       type: string
                       description: Source of funds code.
@@ -7587,8 +7581,7 @@ paths:
                     format: uri-reference
                     description: The URI that triggered the validation error
                     examples:
-                      - >-
-                        /public/v4/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/transactions
+                      - /public/v4/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/transactions
                   errors:
                     type: array
                     description: A list of specific validation failures
@@ -7652,8 +7645,7 @@ paths:
                     format: uri-reference
                     description: The URI that triggered the error
                     examples:
-                      - >-
-                        /public/v4/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/transactions
+                      - /public/v4/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/transactions
                   code:
                     type: string
                     description: Error code of the request
@@ -7893,23 +7885,16 @@ paths:
                     name: Wise
                     logos:
                       normal:
-                        svgUrl: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo.svg
-                        pngUrl: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo.png
+                        svgUrl: https://wise.com/public-resources/assets/logos/wise-personal/logo.svg
+                        pngUrl: https://wise.com/public-resources/assets/logos/wise-personal/logo.png
                       inverse:
-                        svgUrl: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.svg
-                        pngUrl: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.png
+                        svgUrl: https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.svg
+                        pngUrl: https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.png
                       white:
-                        svgUrl: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_white.svg
-                        pngUrl: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_white.png
+                        svgUrl: https://wise.com/public-resources/assets/logos/wise-personal/logo_white.svg
+                        pngUrl: https://wise.com/public-resources/assets/logos/wise-personal/logo_white.png
                       circle:
-                        svgUrl: >-
-                          https://dq8dwmysp7hk1.cloudfront.net/logos/wise-mark.svg
+                        svgUrl: https://dq8dwmysp7hk1.cloudfront.net/logos/wise-mark.svg
                         pngUrl: null
                       altText: Wise
                     type: moneyTransferProvider
@@ -7934,21 +7919,16 @@ paths:
                     name: Barclays
                     logos:
                       normal:
-                        svgUrl: >-
-                          https://dq8dwmysp7hk1.cloudfront.net/logos/barclays.svg
-                        pngUrl: >-
-                          https://dq8dwmysp7hk1.cloudfront.net/logos/barclays.png
+                        svgUrl: https://dq8dwmysp7hk1.cloudfront.net/logos/barclays.svg
+                        pngUrl: https://dq8dwmysp7hk1.cloudfront.net/logos/barclays.png
                       inverse:
                         svgUrl: null
                         pngUrl: null
                       white:
-                        svgUrl: >-
-                          https://dq8dwmysp7hk1.cloudfront.net/logos/barclays--white.svg
-                        pngUrl: >-
-                          https://dq8dwmysp7hk1.cloudfront.net/logos/barclays--white.png
+                        svgUrl: https://dq8dwmysp7hk1.cloudfront.net/logos/barclays--white.svg
+                        pngUrl: https://dq8dwmysp7hk1.cloudfront.net/logos/barclays--white.png
                       circle:
-                        svgUrl: >-
-                          https://dq8dwmysp7hk1.cloudfront.net/logos/barclays-mark.svg
+                        svgUrl: https://dq8dwmysp7hk1.cloudfront.net/logos/barclays-mark.svg
                         pngUrl: null
                       altText: Barclays
                     type: bank
@@ -8592,8 +8572,7 @@ paths:
                 layout:
                   - width: md
                     components:
-                      - url: >-
-                          https://wise.com/web-art/assets/illustrations/email-success-large%402x.png
+                      - url: https://wise.com/web-art/assets/illustrations/email-success-large%402x.png
                         type: image
                     type: box
                   - margin: lg
@@ -9044,8 +9023,7 @@ paths:
                 version: 1
                 keyMaterial:
                   algorithm: ES512
-                  keyMaterial: >-
-                    MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBYAwVICxD0Paq7MOuO34omujHxSrQXZtiTQ/VMteqAeUfM4wE+vTSpbYCqb1pNhhcQpF+FJd2H8jB1H1zil7qLLcBw+yl4PrnLza1pmNLr+kqQVoVXVyVx/xxMK2WObLn8tHxXtW4k+bm1/ySF+0RQ265IZcw2i8YYX2FY59JkwE2Fac=
+                  keyMaterial: MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBYAwVICxD0Paq7MOuO34omujHxSrQXZtiTQ/VMteqAeUfM4wE+vTSpbYCqb1pNhhcQpF+FJd2H8jB1H1zil7qLLcBw+yl4PrnLza1pmNLr+kqQVoVXVyVx/xxMK2WObLn8tHxXtW4k+bm1/ySF+0RQ265IZcw2i8YYX2FY59JkwE2Fac=
                 scope: PAYLOAD_SIGNING
           headers:
             X-External-Correlation-Id:
@@ -9130,8 +9108,7 @@ paths:
               validTill: '2024-04-01 00:00:00'
               publicKeyMaterial:
                 algorithm: ES512
-                keyMaterial: >-
-                  MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBYAwVICxD0Paq7MOuO34omujHxSrQXZtiTQ/VMteqAeUfM4wE+vTSpbYCqb1pNhhcQpF+FJd2H8jB1H1zil7qLLcBw+yl4PrnLza1pmNLr+kqQVoVXVyVx/xxMK2WObLn8tHxXtW4k+bm1/ySF+0RQ265IZcw2i8YYX2FY59JkwE2Fac=
+                keyMaterial: MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBYAwVICxD0Paq7MOuO34omujHxSrQXZtiTQ/VMteqAeUfM4wE+vTSpbYCqb1pNhhcQpF+FJd2H8jB1H1zil7qLLcBw+yl4PrnLza1pmNLr+kqQVoVXVyVx/xxMK2WObLn8tHxXtW4k+bm1/ySF+0RQ265IZcw2i8YYX2FY59JkwE2Fac=
       responses:
         '201':
           description: Public key created successfully.
@@ -9195,8 +9172,7 @@ paths:
                 validTill: '2024-04-01 00:00:00'
                 publicKeyMaterial:
                   algorithm: ES512
-                  keyMaterial: >-
-                    MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBYAwVICxD0Paq7MOuO34omujHxSrQXZtiTQ/VMteqAeUfM4wE+vTSpbYCqb1pNhhcQpF+FJd2H8jB1H1zil7qLLcBw+yl4PrnLza1pmNLr+kqQVoVXVyVx/xxMK2WObLn8tHxXtW4k+bm1/ySF+0RQ265IZcw2i8YYX2FY59JkwE2Fac=
+                  keyMaterial: MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBYAwVICxD0Paq7MOuO34omujHxSrQXZtiTQ/VMteqAeUfM4wE+vTSpbYCqb1pNhhcQpF+FJd2H8jB1H1zil7qLLcBw+yl4PrnLza1pmNLr+kqQVoVXVyVx/xxMK2WObLn8tHxXtW4k+bm1/ySF+0RQ265IZcw2i8YYX2FY59JkwE2Fac=
                 deactivationTimestamp: null
           headers:
             X-External-Correlation-Id:
@@ -9276,8 +9252,7 @@ paths:
                 eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCIsInVybCI6Ii92MS9hdXRoL2pvc2UvcGxheWdyb3VuZC9qd3MifQ.eyJtZXNzYWdlIjoiVGhpcyBpcyBhbiBleGFtcGxlIGZyb20gZG9jcy53aXNlLmNvbSJ9.AS9QHdkWvUEn0LxQEMPRBzlceN78J-Le-Qm1XIkkSBpsGdc0WM0MZTIGFEAJEcWeUR2M-abtd5DRdar4hLzs9apPAQ-GT70SIDV6pX9-4UKfIfzJ4g305zCoHflTfn-ijvI7XrVR_yr7xO9GJo86bfBqAX_m5uuxyU7Jy9gM1epd8HcC
 
                 ```
-            example: >-
-              eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCIsInVybCI6Ii92MS9hdXRoL2pvc2UvcGxheWdyb3VuZC9qd3MifQ.eyJtZXNzYWdlIjoiVGhpcyBpcyBhbiBleGFtcGxlIGZyb20gZG9jcy53aXNlLmNvbSJ9.AS9QHdkWvUEn0LxQEMPRBzlceN78J-Le-Qm1XIkkSBpsGdc0WM0MZTIGFEAJEcWeUR2M-abtd5DRdar4hLzs9apPAQ-GT70SIDV6pX9-4UKfIfzJ4g305zCoHflTfn-ijvI7XrVR_yr7xO9GJo86bfBqAX_m5uuxyU7Jy9gM1epd8HcC
+            example: eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCIsInVybCI6Ii92MS9hdXRoL2pvc2UvcGxheWdyb3VuZC9qd3MifQ.eyJtZXNzYWdlIjoiVGhpcyBpcyBhbiBleGFtcGxlIGZyb20gZG9jcy53aXNlLmNvbSJ9.AS9QHdkWvUEn0LxQEMPRBzlceN78J-Le-Qm1XIkkSBpsGdc0WM0MZTIGFEAJEcWeUR2M-abtd5DRdar4hLzs9apPAQ-GT70SIDV6pX9-4UKfIfzJ4g305zCoHflTfn-ijvI7XrVR_yr7xO9GJo86bfBqAX_m5uuxyU7Jy9gM1epd8HcC
       responses:
         '200':
           description: Signed response.
@@ -9306,8 +9281,7 @@ paths:
                   }
 
                   ```
-              example: >-
-                eyJ2ZXJzaW9uIjoxLCJhbGciOiJFUzUxMiJ9.eyJtZXNzYWdlIjoiam9zZS1wbGF5Z3JvdW5kLXJlc3BvbnNlLVRoaXMgaXMgYW4gZXhhbXBsZSBmcm9tIGRvY3Mud2lzZS5jb20iLCJtZXRob2QiOiJQT1NUIn0.APYfoUySW_dPdBBVST3tJdaCBCMQZm0UR6g0vBqxjjX4WWkOdt6h045EXZKMT1m0JEMI5b7KpN14Mib9BxS7VWpLAPwYhTU5pJcQrtiK4fwaBMTT_DwipZk6ASXVevrMK_Tn9YSSkKDsv6X9qyBsnIXKy304Ex5QIHKmSGQT6wNSJ7Ye02
+              example: eyJ2ZXJzaW9uIjoxLCJhbGciOiJFUzUxMiJ9.eyJtZXNzYWdlIjoiam9zZS1wbGF5Z3JvdW5kLXJlc3BvbnNlLVRoaXMgaXMgYW4gZXhhbXBsZSBmcm9tIGRvY3Mud2lzZS5jb20iLCJtZXRob2QiOiJQT1NUIn0.APYfoUySW_dPdBBVST3tJdaCBCMQZm0UR6g0vBqxjjX4WWkOdt6h045EXZKMT1m0JEMI5b7KpN14Mib9BxS7VWpLAPwYhTU5pJcQrtiK4fwaBMTT_DwipZk6ASXVevrMK_Tn9YSSkKDsv6X9qyBsnIXKy304Ex5QIHKmSGQT6wNSJ7Ye02
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -9378,8 +9352,7 @@ paths:
                   }
 
                   ```
-              example: >-
-                eyJraWQiOiI2ZGE0OTQ5NS0xNjMyLTQzY2QtOWEwMy1kZDMyNDYwM2VjZDciLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.UC5mC6XSGZZuQzUALpM2QfDWyi-lcl4Wv3v8-9L04BFmqYTyiQMO-YMxiwzOdVbF-L01CaFcr_iuoM36fKp01onJAtsrvuGcnrHeh23kMwZ5k29ycGTckE0YYLe-WV9WtXguudfFC3Hri9v4FTPEE1_BbkrHACVufuhw_xWUWgYAekfm7dnmTI_3SmtExWZ_P-Xn6rkGXhsJ0Kq9LB-F3mnuvz_iglvZsW76RdLV_I4es-TfTnQgVOGO-N38SSS4wCF1qw2TWOkpNAe9kyAg6a8tWw8ZkpOxJlmGdp4jLuG_GDWlmtDrv9ntgeCLDRiTp4SLYL2MGYdmNXigZI5xrg.P_h3CuIiKxEzndER.Zf0wahZEHQSMcb4olkeT1NNzh3Alj34XbXVdREiqQH9CKDa-GnKvh1lXXYuvTO99vtBmNRM.iTzGQ3FNRIybDT_lJcnaeQ03
+              example: eyJraWQiOiI2ZGE0OTQ5NS0xNjMyLTQzY2QtOWEwMy1kZDMyNDYwM2VjZDciLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.UC5mC6XSGZZuQzUALpM2QfDWyi-lcl4Wv3v8-9L04BFmqYTyiQMO-YMxiwzOdVbF-L01CaFcr_iuoM36fKp01onJAtsrvuGcnrHeh23kMwZ5k29ycGTckE0YYLe-WV9WtXguudfFC3Hri9v4FTPEE1_BbkrHACVufuhw_xWUWgYAekfm7dnmTI_3SmtExWZ_P-Xn6rkGXhsJ0Kq9LB-F3mnuvz_iglvZsW76RdLV_I4es-TfTnQgVOGO-N38SSS4wCF1qw2TWOkpNAe9kyAg6a8tWw8ZkpOxJlmGdp4jLuG_GDWlmtDrv9ntgeCLDRiTp4SLYL2MGYdmNXigZI5xrg.P_h3CuIiKxEzndER.Zf0wahZEHQSMcb4olkeT1NNzh3Alj34XbXVdREiqQH9CKDa-GnKvh1lXXYuvTO99vtBmNRM.iTzGQ3FNRIybDT_lJcnaeQ03
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -9455,8 +9428,7 @@ paths:
                 eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.W_WPBDXclMryaywqAB-_yC1hUYukKmZxByhE9d1G8hClc2HpewkryILGJW4uVTUeRdo1oVWd68TPIqi7bqMGUsrT-3MI4ggVSjC1rf8Lf1xTZ8-GHjSPso8tFBXnydOKzggi6fnfk98BIW76Rnxkn6sW79LH5NgN1spTOoh8-tI3i_wbHdqJOxTReaUNMYZobm7wxedZcRxhsaSrVqx2qdELeqkfwgvB1DRbHTF_PTe4W0ibMbcJivHjiDf6oAV9vXgVhYb66rhB43pgdFDv4nY1mkQC45R5T6CBdzv80EdAVOj1G4bktHyJWaJzHVsGozpxsNj3bt1AopyvDO8tsw.WLOO5WH4ZpBPi-8B.0g3eUpQPvRIaTbgUi6sH0WejsJ1nLWDGnDKTktZrkquLQlCMmIguj0I5UCyqXEo.URtTniRvfGxrKRLK63trug
 
                 ```
-            example: >-
-              eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.W_WPBDXclMryaywqAB-_yC1hUYukKmZxByhE9d1G8hClc2HpewkryILGJW4uVTUeRdo1oVWd68TPIqi7bqMGUsrT-3MI4ggVSjC1rf8Lf1xTZ8-GHjSPso8tFBXnydOKzggi6fnfk98BIW76Rnxkn6sW79LH5NgN1spTOoh8-tI3i_wbHdqJOxTReaUNMYZobm7wxedZcRxhsaSrVqx2qdELeqkfwgvB1DRbHTF_PTe4W0ibMbcJivHjiDf6oAV9vXgVhYb66rhB43pgdFDv4nY1mkQC45R5T6CBdzv80EdAVOj1G4bktHyJWaJzHVsGozpxsNj3bt1AopyvDO8tsw.WLOO5WH4ZpBPi-8B.0g3eUpQPvRIaTbgUi6sH0WejsJ1nLWDGnDKTktZrkquLQlCMmIguj0I5UCyqXEo.URtTniRvfGxrKRLK63trug
+            example: eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.W_WPBDXclMryaywqAB-_yC1hUYukKmZxByhE9d1G8hClc2HpewkryILGJW4uVTUeRdo1oVWd68TPIqi7bqMGUsrT-3MI4ggVSjC1rf8Lf1xTZ8-GHjSPso8tFBXnydOKzggi6fnfk98BIW76Rnxkn6sW79LH5NgN1spTOoh8-tI3i_wbHdqJOxTReaUNMYZobm7wxedZcRxhsaSrVqx2qdELeqkfwgvB1DRbHTF_PTe4W0ibMbcJivHjiDf6oAV9vXgVhYb66rhB43pgdFDv4nY1mkQC45R5T6CBdzv80EdAVOj1G4bktHyJWaJzHVsGozpxsNj3bt1AopyvDO8tsw.WLOO5WH4ZpBPi-8B.0g3eUpQPvRIaTbgUi6sH0WejsJ1nLWDGnDKTktZrkquLQlCMmIguj0I5UCyqXEo.URtTniRvfGxrKRLK63trug
       responses:
         '200':
           description: Encrypted response.
@@ -9485,8 +9457,7 @@ paths:
                   }
 
                   ```
-              example: >-
-                eyJraWQiOiI2ZGE0OTQ5NS0xNjMyLTQzY2QtOWEwMy1kZDMyNDYwM2VjZDciLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.qwMqgFXRI84THQdCHhxNe5yvKOuKp2rAMH62xQ1OioPatnLfxqPHJUX0as13B3g3JKaqGgF0qMi7r3QbJ_cXNFBIg1yenCwWv4192J73-kEkCSyS-FflDCNfih1z1mm95ftAE7FhHJVG5tcSm_B0-bPU3SbjB3SDhR3QlLX5o_sQmYkQay8PKSssyBS5tCjuKdz-9QNvZtNADPujKrJGe5hE5r7ShcNwVUS2vpMXANiQTzZnQ2L3j_m07Rru-PgMxHTD2uR621B87YfTHonWDJe4XogA_pMWD_hzHVQKT7Il--2YOtv8PTnLge-uVvRTgqUiYUdvq85nPyDKsOQMnQ.zprknKK9W4iAX7YA.LJWA6oRcYj0LruM3GLPtZ0CtVNpI0Zs9WFrARDd464kKxSlu15LBiFFCFwOHbeKoRudfp8Br7MfRIlaTLHxPEE1xoBB8jZN8fakAcApU.OlMATtfF9XMtYJtTsGuBGQ02
+              example: eyJraWQiOiI2ZGE0OTQ5NS0xNjMyLTQzY2QtOWEwMy1kZDMyNDYwM2VjZDciLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.qwMqgFXRI84THQdCHhxNe5yvKOuKp2rAMH62xQ1OioPatnLfxqPHJUX0as13B3g3JKaqGgF0qMi7r3QbJ_cXNFBIg1yenCwWv4192J73-kEkCSyS-FflDCNfih1z1mm95ftAE7FhHJVG5tcSm_B0-bPU3SbjB3SDhR3QlLX5o_sQmYkQay8PKSssyBS5tCjuKdz-9QNvZtNADPujKrJGe5hE5r7ShcNwVUS2vpMXANiQTzZnQ2L3j_m07Rru-PgMxHTD2uR621B87YfTHonWDJe4XogA_pMWD_hzHVQKT7Il--2YOtv8PTnLge-uVvRTgqUiYUdvq85nPyDKsOQMnQ.zprknKK9W4iAX7YA.LJWA6oRcYj0LruM3GLPtZ0CtVNpI0Zs9WFrARDd464kKxSlu15LBiFFCFwOHbeKoRudfp8Br7MfRIlaTLHxPEE1xoBB8jZN8fakAcApU.OlMATtfF9XMtYJtTsGuBGQ02
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -9564,8 +9535,7 @@ paths:
                 eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.rVqOhX92u637hqwrw96rqA48e7NhMZVeWvUZwA4OAwOa_sBVcpXecd6qivPfZ-CuhRaD4gNKUlUJnTedBwOh5hcDZELRWThtwNiTZKaDS_ZNDjJf1r0VQPj65nT2ikfPAP-S6cYCy6JbWXivf7Jwq6lus-QydmxoLlVRvAuROFe-HzlH0-JhlwOdhPwbwl1AGx64qEir7oOn5VezJvpx3sscipm3w30mfoFc7pLlscMijMNFUwngXCLmgpno1rC_ZDzRcEycVbwvgKW75jO25UyEJif25MdE0UJUx4IT6MDviHqtBXO4OQpwhd_W6jVk-PlZ1WkZyOZqpi8HLKGo8Q.eFHqPV-mcBC82Ga2.W9o2BT7Q-vEUA2u3n4gaSdfQY_4svVj0-jwjcXmlBraZEKmtTW_A1ygvr8b9iHfS9fkxL8H_6S_oEcqzFqTKmNTzwe2V0cRY-kvzsKI.lO2gETmo2WocPZoTpU-pkQ
 
                 ```
-            example: >-
-              eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.rVqOhX92u637hqwrw96rqA48e7NhMZVeWvUZwA4OAwOa_sBVcpXecd6qivPfZ-CuhRaD4gNKUlUJnTedBwOh5hcDZELRWThtwNiTZKaDS_ZNDjJf1r0VQPj65nT2ikfPAP-S6cYCy6JbWXivf7Jwq6lus-QydmxoLlVRvAuROFe-HzlH0-JhlwOdhPwbwl1AGx64qEir7oOn5VezJvpx3sscipm3w30mfoFc7pLlscMijMNFUwngXCLmgpno1rC_ZDzRcEycVbwvgKW75jO25UyEJif25MdE0UJUx4IT6MDviHqtBXO4OQpwhd_W6jVk-PlZ1WkZyOZqpi8HLKGo8Q.eFHqPV-mcBC82Ga2.W9o2BT7Q-vEUA2u3n4gaSdfQY_4svVj0-jwjcXmlBraZEKmtTW_A1ygvr8b9iHfS9fkxL8H_6S_oEcqzFqTKmNTzwe2V0cRY-kvzsKI.lO2gETmo2WocPZoTpU-pkQ
+            example: eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.rVqOhX92u637hqwrw96rqA48e7NhMZVeWvUZwA4OAwOa_sBVcpXecd6qivPfZ-CuhRaD4gNKUlUJnTedBwOh5hcDZELRWThtwNiTZKaDS_ZNDjJf1r0VQPj65nT2ikfPAP-S6cYCy6JbWXivf7Jwq6lus-QydmxoLlVRvAuROFe-HzlH0-JhlwOdhPwbwl1AGx64qEir7oOn5VezJvpx3sscipm3w30mfoFc7pLlscMijMNFUwngXCLmgpno1rC_ZDzRcEycVbwvgKW75jO25UyEJif25MdE0UJUx4IT6MDviHqtBXO4OQpwhd_W6jVk-PlZ1WkZyOZqpi8HLKGo8Q.eFHqPV-mcBC82Ga2.W9o2BT7Q-vEUA2u3n4gaSdfQY_4svVj0-jwjcXmlBraZEKmtTW_A1ygvr8b9iHfS9fkxL8H_6S_oEcqzFqTKmNTzwe2V0cRY-kvzsKI.lO2gETmo2WocPZoTpU-pkQ
       responses:
         '200':
           description: Encrypted response using direct encryption.
@@ -9608,8 +9578,7 @@ paths:
                   }
 
                   ```
-              example: >-
-                eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiZGlyIn0..gTnxA4uYrCTWVNp1.jQ3dDidM2Z8RuYkgQt1ydJ6xYy5uG3CH72-pioHlZPqucxPWeN1pWwmceQKgpGulJmw3nYLRNkgCa9yQHMofpFIlV5HQJS6mQDxZP4G2kj3bFKvByckRYQQ3v3W7TkjfVL4NAVlrDqxx3G29-qblRwbyneMP.mVY_uctEfEAleVVbHjcqdA04
+              example: eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiZGlyIn0..gTnxA4uYrCTWVNp1.jQ3dDidM2Z8RuYkgQt1ydJ6xYy5uG3CH72-pioHlZPqucxPWeN1pWwmceQKgpGulJmw3nYLRNkgCa9yQHMofpFIlV5HQJS6mQDxZP4G2kj3bFKvByckRYQQ3v3W7TkjfVL4NAVlrDqxx3G29-qblRwbyneMP.mVY_uctEfEAleVVbHjcqdA04
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -9712,8 +9681,7 @@ paths:
                   }
 
                   ```
-              example: >-
-                eyJraWQiOiJiMzc0ODE1MC0xNGQ0LTRlMDAtYjM5NC03YWUwYzkzYmUyNDUiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.VGhpcyBpcyB0aGUgZW5jcnlwdGVkIENFSw.aXZfdmFsdWU.ZW5jcnlwdGVkX3BheWxvYWQ.YXV0aF90YWc
+              example: eyJraWQiOiJiMzc0ODE1MC0xNGQ0LTRlMDAtYjM5NC03YWUwYzkzYmUyNDUiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.VGhpcyBpcyB0aGUgZW5jcnlwdGVkIENFSw.aXZfdmFsdWU.ZW5jcnlwdGVkX3BheWxvYWQ.YXV0aF90YWc
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -9851,8 +9819,7 @@ paths:
                 eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.W0fuxaZOoyaBcxWwgtjEPkOnLdVNyH9ncZi5Y9xQbjD4sYJn8vEQmxKHDw5s14sWhdexSNAPTVMSyzwJaA-LRL0tZTEuQ.ohD4LLjImiKOV4Tu.Rgp9mc2JD6m9Zm5htSqrejwWYy0_hIylYdLD39ZCR-VnQ2VX-Tot8kKGeNncnv7hJ_ApANWiJpKJbiM.5hNt-uaxuOkOraGGZSmsig
 
                 ```
-            example: >-
-              eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.W0fuxaZOoyaBcxWwgtjEPkOnLdVNyH9ncZi5Y9xQbjD4sYJn8vEQmxKHDw5s14sWhdexSNAPTVMSyzwJaA-LRL0tZTEuQ.ohD4LLjImiKOV4Tu.Rgp9mc2JD6m9Zm5htSqrejwWYy0_hIylYdLD39ZCR-VnQ2VX-Tot8kKGeNncnv7hJ_ApANWiJpKJbiM.5hNt-uaxuOkOraGGZSmsig
+            example: eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.W0fuxaZOoyaBcxWwgtjEPkOnLdVNyH9ncZi5Y9xQbjD4sYJn8vEQmxKHDw5s14sWhdexSNAPTVMSyzwJaA-LRL0tZTEuQ.ohD4LLjImiKOV4Tu.Rgp9mc2JD6m9Zm5htSqrejwWYy0_hIylYdLD39ZCR-VnQ2VX-Tot8kKGeNncnv7hJ_ApANWiJpKJbiM.5hNt-uaxuOkOraGGZSmsig
       responses:
         '200':
           description: Signed and encrypted response.
@@ -9882,8 +9849,7 @@ paths:
                   }
 
                   ```
-              example: >-
-                eyJraWQiOiJiMzc0ODE1MC0xNGQ0LTRlMDAtYjM5NC03YWUwYzkzYmUyNDUiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.VGhpcyBpcyB0aGUgZW5jcnlwdGVkIENFSw.aXZfdmFsdWU.ZW5jcnlwdGVkX3BheWxvYWQ.YXV0aF90YWc
+              example: eyJraWQiOiJiMzc0ODE1MC0xNGQ0LTRlMDAtYjM5NC03YWUwYzkzYmUyNDUiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.VGhpcyBpcyB0aGUgZW5jcnlwdGVkIENFSw.aXZfdmFsdWU.ZW5jcnlwdGVkX3BheWxvYWQ.YXV0aF90YWc
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -10508,8 +10474,7 @@ paths:
                 business-income-classification--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-10'
                 business-income-classification--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-10
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-10'
                 business-income-classification--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-10'
                 business-income-classification--no-files-or-submission-data:
@@ -10521,8 +10486,7 @@ paths:
                 business-incorporation-date--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-11'
                 business-incorporation-date--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-11
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-11'
                 business-incorporation-date--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-11'
                 business-incorporation-date--no-files-or-submission-data:
@@ -10534,8 +10498,7 @@ paths:
                 business-monthly-volume--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-12'
                 business-monthly-volume--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-12
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-12'
                 business-monthly-volume--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-12'
                 business-monthly-volume--no-files-or-submission-data:
@@ -10549,8 +10512,7 @@ paths:
                 business-ownership-attestation--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-13'
                 business-ownership-attestation--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-13
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-13'
                 business-ownership-attestation--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-13'
                 business-ownership-attestation--no-files-or-submission-data:
@@ -10560,8 +10522,7 @@ paths:
                 business-registration-docs--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-14'
                 business-registration-docs--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-14
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-14'
                 business-registration-docs--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-14'
                 business-registration-docs--no-files-or-submission-data:
@@ -10573,8 +10534,7 @@ paths:
                 business-shareholder-contact-details--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-15'
                 business-shareholder-contact-details--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-15
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-15'
                 business-shareholder-contact-details--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-15'
                 business-shareholder-contact-details--no-files-or-submission-data:
@@ -10584,8 +10544,7 @@ paths:
                 business-shareholders-check--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-16'
                 business-shareholders-check--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-16
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-16'
                 business-shareholders-check--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-16'
                 business-shareholders-check--no-files-or-submission-data:
@@ -10599,8 +10558,7 @@ paths:
                 business-source-of-wealth--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-17'
                 business-source-of-wealth--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-17
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-17'
                 business-source-of-wealth--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-17'
                 business-source-of-wealth--no-files-or-submission-data:
@@ -10618,8 +10576,7 @@ paths:
                 business-source-of-wealth-info--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-18'
                 business-source-of-wealth-info--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-18
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-18'
                 business-source-of-wealth-info--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-18'
                 business-source-of-wealth-info--no-files-or-submission-data:
@@ -10637,8 +10594,7 @@ paths:
                 business-source-of-wealth-proof--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-19'
                 business-source-of-wealth-proof--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-19
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-19'
                 business-source-of-wealth-proof--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-19'
                 business-source-of-wealth-proof--no-files-or-submission-data:
@@ -10648,8 +10604,7 @@ paths:
                 business-ultimate-beneficial-owner-id--no-ubo-id-needed-for-the-shareholder:
                   $ref: '#/components/examples/no-ubo-id-needed-for-the-shareholder'
                 business-ultimate-beneficial-owner-id--document-type-not-accepted-for-the-shareholder:
-                  $ref: >-
-                    #/components/examples/document-type-not-accepted-for-the-shareholder
+                  $ref: '#/components/examples/document-type-not-accepted-for-the-shareholder'
                 business-ultimate-beneficial-owner-id--file-not-found:
                   $ref: '#/components/examples/file-not-found'
                 business-ultimate-beneficial-owner-id--missing-submission-data:
@@ -10659,8 +10614,7 @@ paths:
                 business-ultimate-beneficial-owner-id--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-20'
                 business-ultimate-beneficial-owner-id--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-20
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-20'
                 business-ultimate-beneficial-owner-id--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-20'
                 business-ultimate-beneficial-owner-id--no-files-or-submission-data:
@@ -10676,8 +10630,7 @@ paths:
                 business-use-case--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-21'
                 business-use-case--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-21
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-21'
                 business-use-case--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-21'
                 business-use-case--no-files-or-submission-data:
@@ -10697,8 +10650,7 @@ paths:
                 id-document--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-22'
                 id-document--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-22
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-22'
                 id-document--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-22'
                 id-document--no-files-or-submission-data:
@@ -10710,8 +10662,7 @@ paths:
                 income--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-23'
                 income--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-23
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-23'
                 income--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-23'
                 income--no-files-or-submission-data:
@@ -10743,8 +10694,7 @@ paths:
                 india-transfer-purpose--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-24'
                 india-transfer-purpose--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-24
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-24'
                 india-transfer-purpose--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-24'
                 india-transfer-purpose--no-files-or-submission-data:
@@ -10754,8 +10704,7 @@ paths:
                 jpn-business-cert--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-25'
                 jpn-business-cert--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-25
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-25'
                 jpn-business-cert--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-25'
                 jpn-business-cert--no-files-or-submission-data:
@@ -10769,8 +10718,7 @@ paths:
                 jpn-personal-mynumber--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-26'
                 jpn-personal-mynumber--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-26
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-26'
                 jpn-personal-mynumber--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-26'
                 jpn-personal-mynumber--no-files-or-submission-data:
@@ -10782,8 +10730,7 @@ paths:
                 legal-entity-shareholder--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-27'
                 legal-entity-shareholder--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-27
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-27'
                 legal-entity-shareholder--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-27'
                 legal-entity-shareholder--no-files-or-submission-data:
@@ -10793,8 +10740,7 @@ paths:
                 personal-proof-of-address--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-28'
                 personal-proof-of-address--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-28
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-28'
                 personal-proof-of-address--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-28'
                 personal-proof-of-address--no-files-or-submission-data:
@@ -10806,8 +10752,7 @@ paths:
                 proof-of-trading-address--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-29'
                 proof-of-trading-address--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-29
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-29'
                 proof-of-trading-address--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-29'
                 proof-of-trading-address--no-files-or-submission-data:
@@ -10819,8 +10764,7 @@ paths:
                 source-of-funds--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-30'
                 source-of-funds--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-30
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-30'
                 source-of-funds--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-30'
                 source-of-funds--no-files-or-submission-data:
@@ -10830,8 +10774,7 @@ paths:
                 source-of-wealth--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-31'
                 source-of-wealth--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-31
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-31'
                 source-of-wealth--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-31'
                 source-of-wealth--no-files-or-submission-data:
@@ -10843,8 +10786,7 @@ paths:
                 source-of-wealth-info--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-32'
                 source-of-wealth-info--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-32
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-32'
                 source-of-wealth-info--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-32'
                 source-of-wealth-info--no-files-or-submission-data:
@@ -10858,8 +10800,7 @@ paths:
                 source-of-wealth-proof--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-33'
                 source-of-wealth-proof--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-33
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-33'
                 source-of-wealth-proof--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-33'
                 source-of-wealth-proof--no-files-or-submission-data:
@@ -10877,8 +10818,7 @@ paths:
                 ssn-declaration--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-34'
                 ssn-declaration--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-34
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-34'
                 ssn-declaration--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-34'
                 ssn-declaration--no-files-or-submission-data:
@@ -10892,8 +10832,7 @@ paths:
                 tax-residency--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-35'
                 tax-residency--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-35
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-35'
                 tax-residency--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-35'
                 tax-residency--no-files-or-submission-data:
@@ -10909,8 +10848,7 @@ paths:
                 use-case-countries--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-36'
                 use-case-countries--kyc-review-not-accepting-submissions:
-                  $ref: >-
-                    #/components/examples/kyc-review-not-accepting-submissions-36
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-36'
                 use-case-countries--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-36'
                 use-case-countries--no-files-or-submission-data:
@@ -11018,16 +10956,14 @@ paths:
                     type: string
                     format: uri
                     description: Short-lived URL to start the embedded dispute flow.
-                    example: >-
-                      https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                    example: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                   expiresAt:
                     type: string
                     format: date-time
                     description: Timestamp when the returned flow URL expires.
                     example: '2026-06-15T13:23:20.265Z'
               example:
-                url: >-
-                  https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                url: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                 expiresAt: '2026-06-15T13:23:20.265Z'
           headers:
             X-External-Correlation-Id:
@@ -11131,16 +11067,14 @@ paths:
                     type: string
                     format: uri
                     description: Unique URL to open or embed for the user.
-                    example: >-
-                      https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                    example: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                   expiresAt:
                     type: string
                     format: date-time
                     description: Timestamp when the returned flow URL expires.
                     example: '2026-06-15T13:23:20.265Z'
               example:
-                url: >-
-                  https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                url: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                 expiresAt: '2026-06-15T13:23:20.265Z'
           headers:
             X-External-Correlation-Id:
@@ -11246,16 +11180,14 @@ paths:
                     type: string
                     format: uri
                     description: Unique URL to open or embed for the user.
-                    example: >-
-                      https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                    example: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                   expiresAt:
                     type: string
                     format: date-time
                     description: Timestamp when the returned flow URL expires.
                     example: '2026-06-15T13:23:20.265Z'
               example:
-                url: >-
-                  https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                url: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                 expiresAt: '2026-06-15T13:23:20.265Z'
           headers:
             X-External-Correlation-Id:
@@ -11356,16 +11288,14 @@ paths:
                     type: string
                     format: uri
                     description: Unique URL to open or embed for the user.
-                    example: >-
-                      https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                    example: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                   expiresAt:
                     type: string
                     format: date-time
                     description: Timestamp when the returned flow URL expires.
                     example: '2026-06-15T13:23:20.265Z'
               example:
-                url: >-
-                  https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
+                url: https://wise-sandbox.com/embedded-flows?embeddedLinkRequestId=9f5f5812-2609-4e48-8418-b64437c0c7cd#token=0d0bdc88-bcf4-43dd-85be-7ca65441db20
                 expiresAt: '2026-06-15T13:23:20.265Z'
           headers:
             X-External-Correlation-Id:
@@ -14290,8 +14220,7 @@ paths:
                     description: >-
                       An encoded QR image in base64 format, which can be decoded
                       and displayed directly to the end user.
-                    example: >-
-                      iVBORw0KGgoAAAANSUhEUgAAAXUAAAF1CAIAAACYn+2fAAB2CUlEQVR4Xux9B2BU15k1cYxAdJCQhB...
+                    example: iVBORw0KGgoAAAANSUhEUgAAAXUAAAF1CAIAAACYn+2fAAB2CUlEQVR4Xux9B2BU15k1cYxAdJCQhB...
                   details:
                     type: object
                     description: >-
@@ -14358,8 +14287,7 @@ paths:
                     type: string
                     description: The uri the triggered a validation error
                     examples:
-                      - >-
-                        /v1/profiles/12345678/payin-sessions/74a3fe63-f37e-49ff-f744-8ef020efabcde/paynow
+                      - /v1/profiles/12345678/payin-sessions/74a3fe63-f37e-49ff-f744-8ef020efabcde/paynow
                   errors:
                     type: array
                     description: A list of specific validation failures.
@@ -14411,8 +14339,7 @@ paths:
                     type: string
                     description: The uri that triggered the error
                     examples:
-                      - >-
-                        /v1/profiles/12345678/payin-sessions/74a3fe63-f37e-49ff-f744-8ef020efabcde/paynow
+                      - /v1/profiles/12345678/payin-sessions/74a3fe63-f37e-49ff-f744-8ef020efabcde/paynow
                   code:
                     type: string
                     description: Error code of the request
@@ -18264,8 +18191,7 @@ paths:
                     type: string
                     description: The uri the triggered a validation error
                     examples:
-                      - >-
-                        /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
+                      - /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
                   errors:
                     type: array
                     description: A list of specific validation failures.
@@ -18323,8 +18249,7 @@ paths:
                     type: string
                     description: The uri the triggered a validation error
                     examples:
-                      - >-
-                        /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
+                      - /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
                   code:
                     type: string
                     description: A specific application-level code
@@ -18366,8 +18291,7 @@ paths:
                     type: string
                     description: The uri the triggered a validation error
                     examples:
-                      - >-
-                        /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
+                      - /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
                   code:
                     type: string
                     description: A specific application-level code
@@ -18411,8 +18335,7 @@ paths:
                     type: string
                     description: The uri the triggered a validation error
                     examples:
-                      - >-
-                        /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
+                      - /public/v3/spend/profiles/2/cards/f47da127-7b8c-4312-8f10-dd2d70e6912b/payment-tokens/DNI234089950342/activation
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -18725,8 +18648,7 @@ paths:
                       Encrypted authentication data following card scheme and
                       wallet provider specifications. The response is encoded in
                       Base64.
-                    example: >-
-                      443232323637393045DDE321469537FE461E824AA55BA67BF645454330A32433610DE1D1461475BEB6D815F31764DDC20298BD779FBE37EE5AB3CBDA9F9825E1
+                    example: 443232323637393045DDE321469537FE461E824AA55BA67BF645454330A32433610DE1D1461475BEB6D815F31764DDC20298BD779FBE37EE5AB3CBDA9F9825E1
                   activationData:
                     type: string
                     description: >-
@@ -19666,13 +19588,11 @@ paths:
                       reference: null
                       sortCode: '040075'
                       accountNumber: '37778842'
-                      hashedByLooseHashAlgorithm: >-
-                        ad245621b974efa3ef870895c3wer419a3f01af18a8a5790b47645dba6304194
+                      hashedByLooseHashAlgorithm: ad245621b974efa3ef870895c3wer419a3f01af18a8a5790b47645dba6304194
                     commonFieldMap:
                       accountNumberField: accountNumber
                       bankCodeField: sortCode
-                    hash: >-
-                      666ef880f8aa6113fa112ba6531d3ed2c26dd9fgbd7de5136bfb827a6e800479
+                    hash: 666ef880f8aa6113fa112ba6531d3ed2c26dd9fgbd7de5136bfb827a6e800479
                     accountSummary: (04-00-75) 37778842
                     longAccountSummary: GBP account ending in 8842
                     displayFields:
@@ -20647,8 +20567,7 @@ paths:
           description: Unique identifier of the settlement allocation.
           schema:
             type: string
-            pattern: >-
-              ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
             description: Unique identifier of the settlement allocation.
             example: f47ac10b-58cc-4372-a567-0e02b2c3d479
           required: true
@@ -20747,8 +20666,7 @@ paths:
           description: Unique identifier of the settlement allocation.
           schema:
             type: string
-            pattern: >-
-              ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
             description: Unique identifier of the settlement allocation.
             example: f47ac10b-58cc-4372-a567-0e02b2c3d479
           required: true
@@ -20757,8 +20675,7 @@ paths:
           description: Unique identifier of the payment intent.
           schema:
             type: string
-            pattern: >-
-              ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
             description: Unique identifier of the payment intent.
             example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
           required: true
@@ -21430,8 +21347,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: >-
-                #/components/schemas/SimulateSettlementAllocationsFundsRequestContent
+              $ref: '#/components/schemas/SimulateSettlementAllocationsFundsRequestContent'
             examples:
               simulate-settlement-allocations-funds:
                 summary: Simulate settlement allocation funds received
@@ -23823,8 +23739,7 @@ paths:
                 type: /errors/types/validation
                 title: Validation error
                 status: 422
-                instance: >-
-                  /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                 errors:
                   - code: invalid_value
                     ref: businessProfileId
@@ -23977,8 +23892,7 @@ paths:
                     type: /errors/types/validation
                     title: Validation Error
                     status: 400
-                    instance: >-
-                      /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                    instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                     errors:
                       - code: parameter_missing
                         ref: aggregateWindow.daily.value
@@ -23989,8 +23903,7 @@ paths:
                     type: /errors/types/validation
                     title: Validation Error
                     status: 400
-                    instance: >-
-                      /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                    instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                     errors:
                       - code: parameter_invalid
                         ref: aggregateWindow.configured
@@ -24001,8 +23914,7 @@ paths:
                     type: /errors/types/validation
                     title: Request Parameter Type Mismatch
                     status: 400
-                    instance: >-
-                      /v4/spend/profiles/asdq/card-holder-profiles/67890/spend-limits
+                    instance: /v4/spend/profiles/asdq/card-holder-profiles/67890/spend-limits
                     errors:
                       - code: parameter_invalid_type_mismatch
                         ref: businessProfileId
@@ -24013,8 +23925,7 @@ paths:
                     type: /errors/types/validation
                     title: Request Message Not Readable
                     status: 400
-                    instance: >-
-                      /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                    instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                     description: >-
                       The request body could not be parsed. Please check that
                       the request is valid JSON/XML and matches the expected
@@ -24064,8 +23975,7 @@ paths:
                     type: /errors/types/validation
                     title: Validation error
                     status: 422
-                    instance: >-
-                      /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                    instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                     errors:
                       - code: invalid_value
                         ref: type
@@ -24081,8 +23991,7 @@ paths:
                     type: /errors/types/validation
                     title: Validation error
                     status: 422
-                    instance: >-
-                      /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                    instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                     errors:
                       - code: invalid_value
                         ref: aggregateWindow
@@ -24099,8 +24008,7 @@ paths:
                     type: /errors/types/validation
                     title: Validation error
                     status: 422
-                    instance: >-
-                      /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                    instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                     errors:
                       - code: invalid_value
                         ref: businessProfileId
@@ -24200,8 +24108,7 @@ paths:
                 type: /errors/types/validation
                 title: Validation error
                 status: 422
-                instance: >-
-                  /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
+                instance: /v4/spend/profiles/12345/card-holder-profiles/67890/spend-limits
                 errors:
                   - code: invalid_value
                     ref: businessProfileId
@@ -26151,35 +26058,21 @@ paths:
                 deliveryMode: SWIFT
                 bankingPartnerReference: ABCD1234
                 bankingPartnerName: Global Bank Corp.
-                mt103: >
+                mt103: |
                   {1:F01XXXXGBXXAXXX0000000000}{2:I103XXXXGBXXXXXXN}{3:{108:1234567}{111:001}{121:00000000-0000-0000-0000-000000000000}}{4:
-
                   :20:1234567
-
                   :23B:CRED
-
                   :32A:221212USD12345,
-
                   :33B:USD12345,
-
                   :50K:/11111111
-
                   SOME COMPANY INC.
-
                   1 SOME STREET MIAMI 33132 US
-
                   :59:/GB00000000000000
-
                   COMPANY NAME LTD
-
                   UK LONDON 1234 GB
-
                   :70:REFERENCE
-
                   :71A:OUR
-
                   :71G:USD11,
-
                   -}
           headers:
             X-External-Correlation-Id:
@@ -28367,9 +28260,11 @@ webhooks:
               discriminator:
                 propertyName: schema_version
                 mapping:
+                  4.1.0: '#/components/schemas/v4.1.0-2'
                   4.0.0: '#/components/schemas/v4.0.0-16'
                   2.0.0: '#/components/schemas/v2.0.0-15'
               oneOf:
+                - $ref: '#/components/schemas/v4.1.0-2'
                 - $ref: '#/components/schemas/v4.0.0-16'
                 - $ref: '#/components/schemas/v2.0.0-15'
       responses:
@@ -28955,13 +28850,13 @@ webhooks:
                 mapping:
                   4.3.0: '#/components/schemas/v4.3.0'
                   4.2.0: '#/components/schemas/v4.2.0'
-                  4.1.0: '#/components/schemas/v4.1.0-2'
+                  4.1.0: '#/components/schemas/v4.1.0-3'
                   4.0.0: '#/components/schemas/v4.0.0-25'
                   3.0.0: '#/components/schemas/v3.0.0-2'
               oneOf:
                 - $ref: '#/components/schemas/v4.3.0'
                 - $ref: '#/components/schemas/v4.2.0'
-                - $ref: '#/components/schemas/v4.1.0-2'
+                - $ref: '#/components/schemas/v4.1.0-3'
                 - $ref: '#/components/schemas/v4.0.0-25'
                 - $ref: '#/components/schemas/v3.0.0-2'
       responses:
@@ -29583,8 +29478,7 @@ components:
         id:
           type: string
           description: Activity id.
-          example: >-
-            TU9ORVRBUllfQUNUSVZJVFk6OjE0NTU4OTk4OjpDQVJEX1RSQU5TQUNUSU9OOjozNDMwNDk=
+          example: TU9ORVRBUllfQUNUSVZJVFk6OjE0NTU4OTk4OjpDQVJEX1RSQU5TQUNUSU9OOjozNDMwNDk=
         type:
           $ref: '#/components/schemas/ActivityType'
         resource:
@@ -31406,8 +31300,7 @@ components:
                 - string
                 - 'null'
               description: The URL to track the card delivery.
-              example: >-
-                https://www.dhl.com/gb-en/home/tracking/tracking-express.html?submit=1&tracking-id=1999473803
+              example: https://www.dhl.com/gb-en/home/tracking/tracking-express.html?submit=1&tracking-id=1999473803
             trackingNumber:
               type:
                 - string
@@ -31906,14 +31799,12 @@ components:
                         type:
                           - string
                           - 'null'
-                        example: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo.svg
+                        example: https://wise.com/public-resources/assets/logos/wise-personal/logo.svg
                       pngUrl:
                         type:
                           - string
                           - 'null'
-                        example: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo.png
+                        example: https://wise.com/public-resources/assets/logos/wise-personal/logo.png
                   inverse:
                     type: object
                     properties:
@@ -31921,14 +31812,12 @@ components:
                         type:
                           - string
                           - 'null'
-                        example: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.svg
+                        example: https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.svg
                       pngUrl:
                         type:
                           - string
                           - 'null'
-                        example: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.png
+                        example: https://wise.com/public-resources/assets/logos/wise-personal/logo_inverse.png
                   white:
                     type: object
                     properties:
@@ -31936,14 +31825,12 @@ components:
                         type:
                           - string
                           - 'null'
-                        example: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_white.svg
+                        example: https://wise.com/public-resources/assets/logos/wise-personal/logo_white.svg
                       pngUrl:
                         type:
                           - string
                           - 'null'
-                        example: >-
-                          https://wise.com/public-resources/assets/logos/wise-personal/logo_white.png
+                        example: https://wise.com/public-resources/assets/logos/wise-personal/logo_white.png
                   circle:
                     type: object
                     properties:
@@ -31951,8 +31838,7 @@ components:
                         type:
                           - string
                           - 'null'
-                        example: >-
-                          https://dq8dwmysp7hk1.cloudfront.net/logos/wise-mark.svg
+                        example: https://dq8dwmysp7hk1.cloudfront.net/logos/wise-mark.svg
                       pngUrl:
                         type:
                           - string
@@ -32759,8 +32645,7 @@ components:
               description: >-
                 The URL that the end customer needs to be directed to in order
                 to go through the Hosted KYC flow.
-              example: >-
-                https://wise-sandbox.com/embedded-flows/verification?token=d7332edb-25bf-41af-a4e9-09f5efe39ded&checkId=3120073
+              example: https://wise-sandbox.com/embedded-flows/verification?token=d7332edb-25bf-41af-a4e9-09f5efe39ded&checkId=3120073
             expiresAt:
               type: string
               format: date-time
@@ -32944,39 +32829,27 @@ components:
                       enum:
                         - CONTRIBUTING_TO_PERSONAL_SAVINGS
                         - GENERAL_MONTHLY_LIVING_EXPENSES
-                        - >-
-                          INVESTING_IN_FUNDS_STOCKS_BONDS_OPTIONS_FUTURES_OR_OTHER
+                        - INVESTING_IN_FUNDS_STOCKS_BONDS_OPTIONS_FUTURES_OR_OTHER
                         - PAYING_FOR_GOODS_OR_SERVICES_ABROAD
                         - PAYING_RENT_MORTGAGE_BANK_LOAN_INSURANCE_CREDIT
                         - PAYING_RENT_UTILITIES_OR_PROPERTY_CHARGES
                         - RECEIVE_SALARY_IN_DIFFERENT_CURRENCY
                         - RECEIVE_PENSION_IN_DIFFERENT_CURRENCY
                         - SENDING_MONEY_REGULARLY_TO_FAMILY
-                        - >-
-                          SENDING_MONEY_TO_MY_OWN_ACCOUNT_TO_BENEFIT_FROM_EXHCANGE_RATE
-                        - >-
-                          EDD_BORDERLESS_PERSONAL_RECEIVING_SALARY_IN_DIFFERENT_CURRENCY
-                        - >-
-                          EDD_BORDERLESS_PERSONAL_RECEIVING_FINANCIAL_SUPPORT_FROM_FAMILY
-                        - >-
-                          EDD_BORDERLESS_PERSONAL_RECEIVING_MONEY_FOR_FREELANCE_OR_CONTRACTOR_SERVICES
-                        - >-
-                          EDD_BORDERLESS_PERSONAL_STORING_MONEY_TO_MANAGE_RATE_FLUCTUATION_RISK
-                        - >-
-                          EDD_BORDERLESS_PERSONAL_USING_AS_LOCAL_BANK_ACCOUNT_IN_FOREIGN_COUNTRY
-                        - >-
-                          EDD_BORDERLESS_PERSONAL_PAYING_FOR_RENT_MORTGAGE_BANK_LOAN_INSURANCE_CREDIT_CARD
+                        - SENDING_MONEY_TO_MY_OWN_ACCOUNT_TO_BENEFIT_FROM_EXHCANGE_RATE
+                        - EDD_BORDERLESS_PERSONAL_RECEIVING_SALARY_IN_DIFFERENT_CURRENCY
+                        - EDD_BORDERLESS_PERSONAL_RECEIVING_FINANCIAL_SUPPORT_FROM_FAMILY
+                        - EDD_BORDERLESS_PERSONAL_RECEIVING_MONEY_FOR_FREELANCE_OR_CONTRACTOR_SERVICES
+                        - EDD_BORDERLESS_PERSONAL_STORING_MONEY_TO_MANAGE_RATE_FLUCTUATION_RISK
+                        - EDD_BORDERLESS_PERSONAL_USING_AS_LOCAL_BANK_ACCOUNT_IN_FOREIGN_COUNTRY
+                        - EDD_BORDERLESS_PERSONAL_PAYING_FOR_RENT_MORTGAGE_BANK_LOAN_INSURANCE_CREDIT_CARD
                     - title: Business profiles
                       type: string
                       enum:
-                        - >-
-                          EDD_BORDERLESS_BUSINESS_PAYING_SUPPLIERS_CONTRACTORS_EMPLOYEES
-                        - >-
-                          EDD_BORDERLESS_BUSINESS_PAYING_SUPPLIERS_CONTRACTORS_EMPLOYEES_AND_RECEIVING_MONEY_FOR_SERVICES
-                        - >-
-                          PAYING_SUPPLIERS_CONTRACTORS_EMPLOYEES_AND_RECEIVING_MONEY_FOR_SERVICES
-                        - >-
-                          INVESTING_IN_FUNDS_STOCKS_BONDS_OPTIONS_FUTURES_OR_OTHER
+                        - EDD_BORDERLESS_BUSINESS_PAYING_SUPPLIERS_CONTRACTORS_EMPLOYEES
+                        - EDD_BORDERLESS_BUSINESS_PAYING_SUPPLIERS_CONTRACTORS_EMPLOYEES_AND_RECEIVING_MONEY_FOR_SERVICES
+                        - PAYING_SUPPLIERS_CONTRACTORS_EMPLOYEES_AND_RECEIVING_MONEY_FOR_SERVICES
+                        - INVESTING_IN_FUNDS_STOCKS_BONDS_OPTIONS_FUTURES_OR_OTHER
                         - DISTRIBUTING_COMPANY_PROFITS_OR_PAYING_DIVIDENDS
                         - PAYING_RENT_MORTGAGE_BANK_LOAN_INSURANCE_CREDIT
                         - PAYING_FOR_GOODS_SERVICES_ABROAD
@@ -43776,8 +43649,7 @@ components:
         instance:
           type: string
           description: The API path associated with the error.
-          example: >-
-            /public/v4/spend/profiles/14974487/card-holder-profiles/14974487/spend-limits
+          example: /public/v4/spend/profiles/14974487/card-holder-profiles/14974487/spend-limits
         errors:
           type: array
           description: The individual validation errors.
@@ -49734,6 +49606,141 @@ components:
                   format: decimal
                   description: Percentage of overdraft limit used
                   example: 85
+    v4.1.0-2:
+      title: Schema version 4.1.0
+      type: object
+      properties:
+        schema_version:
+          type: string
+          description: >-
+            Version of the event schema. Determined by the `schema_version` on
+            your [webhook subscription](/api-reference/webhook).
+          enum:
+            - 4.1.0
+          example: 4.1.0
+        subscription_id:
+          type: string
+          format: uuid
+          description: ID of the webhook subscription that triggered this event.
+          example: f5b51f77-e14a-433b-9f7c-fc2834ffcff5
+        event_type:
+          type: string
+          description: Event type identifier
+          example: profiles#state-change
+        sent_at:
+          type: string
+          format: date-time
+          description: Timestamp when the event was sent.
+          example: '2020-01-01T12:34:56.123Z'
+        data:
+          type: object
+          properties:
+            resource:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  format: int64
+                  description: ID of the profile.
+                  example: 1234
+                type:
+                  type: string
+                  description: Resource type (always `profile`).
+                  example: profile
+            current_state:
+              type: string
+              description: >
+                The current state of the profile. Possible values:
+
+                - `ACTIVE`: The profile is active.
+
+                - `WITHDRAW_ONLY`: The profile has 90 calendar days to remove
+                their money from their balance before Wise fully deactivates
+                their account. This can be done through sending from their
+                balance to themselves and others or spending with their card.
+                They cannot receive money to their balances and fund transfers
+                from external bank accounts. They can still order new cards,
+                convert between balances, open and close balances, and download
+                balance statements. After 90 calendar days, the profile moves
+                into a `DEACTIVATED` state.
+
+                - `VIEW_ONLY`: The profile can access and view balances and
+                account activities such as transfer history and balance
+                statements. However, they can no longer perform actions such as
+                moving money with Wise in any way. All transfers sent to an
+                account in `VIEW_ONLY` mode bounce back to the sender. Cards are
+                also suspended.
+
+                - `DEACTIVATED`: The profile's account is deactivated and no
+                actions can be performed on the account. The end-user tokens are
+                revoked and you receive a `401 Unauthorized` response for any
+                requests. This isn't always a final state. If Wise reactivates
+                the profile, you receive another event with `current_state` set
+                to `ACTIVE`.
+              example: DEACTIVATED
+            occurred_at:
+              type: string
+              format: date-time
+              description: When the profile state change occurred.
+              example: '2020-01-01T12:34:56.789Z'
+            deactivation_category:
+              type: string
+              description: >
+                Category for why Wise restricted the profile. Included when
+                `current_state` is `WITHDRAW_ONLY`, `VIEW_ONLY`, or
+                `DEACTIVATED`. Not included when `current_state` is `ACTIVE`.
+
+
+                Possible values:
+
+                - `CUSTOMER_REQUEST`: The customer asked Wise to close their
+                account or delete their data, directly or through support.
+
+                - `DUPLICATE_ACCOUNT`: The customer has another Wise account.
+
+                - `INFORMATION_NOT_PROVIDED`: The customer didn't reply to a
+                request from Wise for information, such as an updated ID
+                document.
+
+                - `UNPAID_BALANCE`: The customer has a negative balance or
+                chargeback debt that they haven't repaid.
+
+                - `OTHER`: Any other reason.
+              enum:
+                - CUSTOMER_REQUEST
+                - DUPLICATE_ACCOUNT
+                - INFORMATION_NOT_PROVIDED
+                - UNPAID_BALANCE
+                - OTHER
+              example: INFORMATION_NOT_PROVIDED
+            appeal_eligibility:
+              type: string
+              description: >
+                Whether the customer can ask Wise to review the restriction.
+                This doesn't mean the review will succeed. Included when
+                `current_state` is `WITHDRAW_ONLY`, `VIEW_ONLY`, or
+                `DEACTIVATED`. Not included when `current_state` is `ACTIVE`.
+
+
+                It considers every reason the profile is restricted, including
+                reasons that `deactivation_category` doesn't name.
+
+
+                Possible values:
+
+                - `APPEALABLE`: The customer can ask Wise to review the
+                restriction.
+
+                - `NOT_APPEALABLE`: At least one reason for the restriction
+                can't be appealed.
+
+                - `UNKNOWN`: Wise can't tell whether the restriction can be
+                appealed.
+              enum:
+                - APPEALABLE
+                - NOT_APPEALABLE
+                - UNKNOWN
+              example: APPEALABLE
     v4.0.0-16:
       title: Schema version 4.0.0
       type: object
@@ -52650,7 +52657,7 @@ components:
 
                 Format: `YYYY`-`MM`-`DD`T`HH`:`MM`:`SS`.`mmm`Z
               example: '2023-08-21T12:34:56.789Z'
-    v4.1.0-2:
+    v4.1.0-3:
       title: Schema version 4.1.0
       type: object
       properties:
@@ -54958,8 +54965,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
         errors:
           - code: invalid_value
             ref: submissionData
@@ -54970,8 +54976,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
         errors:
           - code: invalid_value
             ref: submissionData.kycReviewId
@@ -54982,8 +54987,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
         errors:
           - code: invalid_value
             ref: kycReview.status
@@ -54996,8 +55000,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
         errors:
           - code: invalid_value
             ref: requirementKey
@@ -55009,8 +55012,7 @@ components:
         title: Validation Error
         status: 400
         detail: No files or submissionData is submitted
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_AUTHORISATION_LETTER
         errors: []
     missing-submission-data-8:
       summary: 'BUSINESS_CONTROLLING_PERSON: Missing submission data'
@@ -55139,8 +55141,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
         errors:
           - code: invalid_value
             ref: submissionData
@@ -55151,8 +55152,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
         errors:
           - code: invalid_request
             ref: submissionData
@@ -55163,8 +55163,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
         errors:
           - code: invalid_value
             ref: submissionData.kycReviewId
@@ -55175,8 +55174,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
         errors:
           - code: invalid_value
             ref: kycReview.status
@@ -55189,8 +55187,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
         errors:
           - code: invalid_value
             ref: requirementKey
@@ -55202,8 +55199,7 @@ components:
         title: Validation Error
         status: 400
         detail: No files or submissionData is submitted
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_INCOME_CLASSIFICATION
         errors: []
     missing-submission-data-11:
       summary: 'BUSINESS_INCORPORATION_DATE: Missing submission data'
@@ -55352,8 +55348,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
         errors:
           - code: invalid_value
             ref: submissionData
@@ -55364,8 +55359,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
         errors:
           - code: invalid_request
             ref: submissionData
@@ -55376,8 +55370,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
         errors:
           - code: invalid_value
             ref: submissionData.kycReviewId
@@ -55388,8 +55381,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
         errors:
           - code: invalid_value
             ref: kycReview.status
@@ -55402,8 +55394,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
         errors:
           - code: invalid_value
             ref: requirementKey
@@ -55415,8 +55406,7 @@ components:
         title: Validation Error
         status: 400
         detail: No files or submissionData is submitted
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_OWNERSHIP_ATTESTATION
         errors: []
     missing-submission-data-14:
       summary: 'BUSINESS_REGISTRATION_DOCS: Missing submission data'
@@ -55479,8 +55469,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
         errors:
           - code: invalid_value
             ref: submissionData
@@ -55491,8 +55480,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
         errors:
           - code: invalid_request
             ref: submissionData
@@ -55503,8 +55491,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
         errors:
           - code: invalid_value
             ref: submissionData.kycReviewId
@@ -55517,8 +55504,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
         errors:
           - code: invalid_value
             ref: kycReview.status
@@ -55531,8 +55517,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
         errors:
           - code: invalid_value
             ref: requirementKey
@@ -55544,8 +55529,7 @@ components:
         title: Validation Error
         status: 400
         detail: No files or submissionData is submitted
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SHAREHOLDER_CONTACT_DETAILS
         errors: []
     missing-submission-data-16:
       summary: 'BUSINESS_SHAREHOLDERS_CHECK: Missing submission data'
@@ -55696,8 +55680,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: missing_value
             ref: sourceOfWealthList
@@ -55708,8 +55691,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: missing_value
             ref: sourceOfWealthList.businessSourceOfWealthInfo
@@ -55720,8 +55702,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: invalid_value
             ref: businessSourceOfWealthInfo
@@ -55743,8 +55724,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: invalid_value
             ref: submissionData
@@ -55755,8 +55735,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: invalid_request
             ref: submissionData
@@ -55767,8 +55746,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: invalid_value
             ref: submissionData.kycReviewId
@@ -55779,8 +55757,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: invalid_value
             ref: kycReview.status
@@ -55793,8 +55770,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors:
           - code: invalid_value
             ref: requirementKey
@@ -55806,8 +55782,7 @@ components:
         title: Validation Error
         status: 400
         detail: No files or submissionData is submitted
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_INFO
         errors: []
     invalid-source-of-wealth-type-2:
       summary: 'BUSINESS_SOURCE_OF_WEALTH_PROOF: Invalid source of wealth type'
@@ -55815,8 +55790,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: invalid_value
             ref: sourceOfWealthType
@@ -55838,8 +55812,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: invalid_value
             ref: documentType
@@ -55850,8 +55823,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: missing_value
             ref: files
@@ -55862,8 +55834,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: invalid_value
             ref: submissionData
@@ -55874,8 +55845,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: invalid_request
             ref: submissionData
@@ -55886,8 +55856,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: invalid_value
             ref: submissionData.kycReviewId
@@ -55898,8 +55867,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: invalid_value
             ref: kycReview.status
@@ -55912,8 +55880,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors:
           - code: invalid_value
             ref: requirementKey
@@ -55925,8 +55892,7 @@ components:
         title: Validation Error
         status: 400
         detail: No files or submissionData is submitted
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_SOURCE_OF_WEALTH_PROOF
         errors: []
     no-ubo-id-needed-for-the-profile:
       summary: 'BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID: No UBO ID needed for the profile'
@@ -55934,8 +55900,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: profileId
@@ -55950,8 +55915,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: shareholderId
@@ -55966,8 +55930,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: documentType
@@ -55985,8 +55948,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: file
@@ -55997,8 +55959,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: submissionData
@@ -56009,8 +55970,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_request
             ref: submissionData
@@ -56021,8 +55981,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: submissionData.kycReviewId
@@ -56035,8 +55994,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: kycReview.status
@@ -56049,8 +56007,7 @@ components:
         type: /errors/types/validation
         title: Validation Error
         status: 400
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors:
           - code: invalid_value
             ref: requirementKey
@@ -56062,8 +56019,7 @@ components:
         title: Validation Error
         status: 400
         detail: No files or submissionData is submitted
-        instance: >-
-          /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
+        instance: /v2/profiles/{profileId}/kyc-requirements/BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID
         errors: []
     missing-use-cases:
       summary: 'BUSINESS_USE_CASE: Missing use cases'

@@ -45264,6 +45264,31 @@
           }
         }
       },
+      "V4102Data": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/V4102DataResource"
+          },
+          "current_state": {
+            "type": "string",
+            "description": "The current state of the profile. Possible values:\n- \u0060ACTIVE\u0060: The profile is active.\n- \u0060WITHDRAW_ONLY\u0060: The profile has 90 calendar days to remove their money from their balance before Wise fully deactivates their account. This can be done through sending from their balance to themselves and others or spending with their card. They cannot receive money to their balances and fund transfers from external bank accounts. They can still order new cards, convert between balances, open and close balances, and download balance statements. After 90 calendar days, the profile moves into a \u0060DEACTIVATED\u0060 state.\n- \u0060VIEW_ONLY\u0060: The profile can access and view balances and account activities such as transfer history and balance statements. However, they can no longer perform actions such as moving money with Wise in any way. All transfers sent to an account in \u0060VIEW_ONLY\u0060 mode bounce back to the sender. Cards are also suspended.\n- \u0060DEACTIVATED\u0060: The profile\u0027s account is deactivated and no actions can be performed on the account. The end-user tokens are revoked and you receive a \u0060401 Unauthorized\u0060 response for any requests. This isn\u0027t always a final state. If Wise reactivates the profile, you receive another event with \u0060current_state\u0060 set to \u0060ACTIVE\u0060.\n",
+            "example": "DEACTIVATED"
+          },
+          "occurred_at": {
+            "type": "string",
+            "description": "When the profile state change occurred.",
+            "format": "date-time",
+            "example": "2020-01-01T12:34:56.789Z"
+          },
+          "deactivation_category": {
+            "$ref": "#/components/schemas/V4102DataDeactivationCategory"
+          },
+          "appeal_eligibility": {
+            "$ref": "#/components/schemas/V4102DataAppealEligibility"
+          }
+        }
+      },
       "V40016Data": {
         "type": "object",
         "properties": {
@@ -45800,7 +45825,7 @@
           }
         }
       },
-      "V4102Data": {
+      "V4103Data": {
         "required": [
           "action",
           "resource",
@@ -45809,10 +45834,10 @@
         "type": "object",
         "properties": {
           "action": {
-            "$ref": "#/components/schemas/V4102DataAction"
+            "$ref": "#/components/schemas/V4103DataAction"
           },
           "resource": {
-            "$ref": "#/components/schemas/V4102DataResource"
+            "$ref": "#/components/schemas/V4103DataResource"
           },
           "occurred_at": {
             "type": "string",
@@ -49293,6 +49318,22 @@
           }
         }
       },
+      "V4102DataResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "ID of the profile.",
+            "format": "int64",
+            "example": 1234
+          },
+          "type": {
+            "type": "string",
+            "description": "Resource type (always \u0060profile\u0060).",
+            "example": "profile"
+          }
+        }
+      },
       "V40016DataResource": {
         "type": "object",
         "properties": {
@@ -50174,7 +50215,7 @@
           }
         }
       },
-      "V4102DataAction": {
+      "V4103DataAction": {
         "required": [
           "type",
           "id",
@@ -50208,7 +50249,7 @@
           }
         }
       },
-      "V4102DataResource": {
+      "V4103DataResource": {
         "required": [
           "id",
           "uetr",
@@ -50237,10 +50278,10 @@
             "example": "/RFB/BET072"
           },
           "recipient": {
-            "$ref": "#/components/schemas/V4102DataResourceRecipient"
+            "$ref": "#/components/schemas/V4103DataResourceRecipient"
           },
           "sender": {
-            "$ref": "#/components/schemas/V4102DataResourceSender"
+            "$ref": "#/components/schemas/V4103DataResourceSender"
           },
           "exchange_rate": {
             "type": "number",
@@ -50249,13 +50290,13 @@
             "example": 0.8
           },
           "instructed_amount": {
-            "$ref": "#/components/schemas/V4102DataResourceInstructedAmount"
+            "$ref": "#/components/schemas/V4103DataResourceInstructedAmount"
           },
           "settled_amount": {
-            "$ref": "#/components/schemas/V4102DataResourceSettledAmount"
+            "$ref": "#/components/schemas/V4103DataResourceSettledAmount"
           },
           "fee": {
-            "$ref": "#/components/schemas/V4102DataResourceFee"
+            "$ref": "#/components/schemas/V4103DataResourceFee"
           },
           "transaction_time": {
             "type": "string",
@@ -50266,7 +50307,7 @@
           "previous_instructing_agents": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/V4102DataResourcePreviousInstructingAgentsItem"
+              "$ref": "#/components/schemas/V4103DataResourcePreviousInstructingAgentsItem"
             },
             "description": "List of previous instructing agents in the payment chain, ordered from first to last."
           }
@@ -52265,7 +52306,7 @@
           }
         }
       },
-      "V4102DataResourceRecipient": {
+      "V4103DataResourceRecipient": {
         "type": "object",
         "properties": {
           "name": {
@@ -52276,7 +52317,7 @@
             "example": "JOHN SMITH"
           },
           "address": {
-            "$ref": "#/components/schemas/V4102DataResourceRecipientAddress"
+            "$ref": "#/components/schemas/V4103DataResourceRecipientAddress"
           },
           "account": {
             "maxLength": 36,
@@ -52286,11 +52327,11 @@
             "example": "BE1234567891234"
           },
           "bank_details": {
-            "$ref": "#/components/schemas/V4102DataResourceRecipientBankDetails"
+            "$ref": "#/components/schemas/V4103DataResourceRecipientBankDetails"
           }
         }
       },
-      "V4102DataResourceSender": {
+      "V4103DataResourceSender": {
         "type": "object",
         "properties": {
           "name": {
@@ -52301,7 +52342,7 @@
             "example": "GEORGE SMITH"
           },
           "address": {
-            "$ref": "#/components/schemas/V4102DataResourceSenderAddress"
+            "$ref": "#/components/schemas/V4103DataResourceSenderAddress"
           },
           "account": {
             "maxLength": 36,
@@ -52311,11 +52352,11 @@
             "example": "EE947700771111111111"
           },
           "bank_details": {
-            "$ref": "#/components/schemas/V4102DataResourceSenderBankDetails"
+            "$ref": "#/components/schemas/V4103DataResourceSenderBankDetails"
           }
         }
       },
-      "V4102DataResourceInstructedAmount": {
+      "V4103DataResourceInstructedAmount": {
         "required": [
           "value",
           "currency"
@@ -52336,7 +52377,7 @@
         },
         "description": "Amount originally instructed by the ultimate sender."
       },
-      "V4102DataResourceSettledAmount": {
+      "V4103DataResourceSettledAmount": {
         "required": [
           "value",
           "currency"
@@ -52356,26 +52397,26 @@
           }
         }
       },
-      "V4102DataResourceFee": {
+      "V4103DataResourceFee": {
         "type": "object",
         "properties": {
           "wise": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/V4102DataResourceFeeWiseItem"
+              "$ref": "#/components/schemas/V4103DataResourceFeeWiseItem"
             },
             "description": "List of fees applied by Wise (for example, conversion fees). If this list is empty, no fees were applied by Wise."
           },
           "correspondent": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/V4102DataResourceFeeCorrespondentItem"
+              "$ref": "#/components/schemas/V4103DataResourceFeeCorrespondentItem"
             },
             "description": "List of fees declared by correspondents (for example, handling fees). If this list is empty, no fees were declared by correspondents."
           }
         }
       },
-      "V4102DataResourcePreviousInstructingAgentsItem": {
+      "V4103DataResourcePreviousInstructingAgentsItem": {
         "type": "object",
         "properties": {
           "bic": {
@@ -52389,7 +52430,7 @@
             "example": "SAMPLE BANK USA"
           },
           "address": {
-            "$ref": "#/components/schemas/V4102DataResourcePreviousInstructingAgentsItemAddress"
+            "$ref": "#/components/schemas/V4103DataResourcePreviousInstructingAgentsItemAddress"
           }
         }
       },
@@ -53166,7 +53207,7 @@
         },
         "description": "Previous instructing agent bank address (same structure as \u0060recipient.address\u0060)."
       },
-      "V4102DataResourceRecipientAddress": {
+      "V4103DataResourceRecipientAddress": {
         "type": "object",
         "properties": {
           "first_line": {
@@ -53217,7 +53258,7 @@
         },
         "description": "Structured address of the ultimate recipient."
       },
-      "V4102DataResourceRecipientBankDetails": {
+      "V4103DataResourceRecipientBankDetails": {
         "type": "object",
         "properties": {
           "bic": {
@@ -53231,12 +53272,12 @@
             "example": "EXAMPLE BANK BELGIUM"
           },
           "address": {
-            "$ref": "#/components/schemas/V4102DataResourceRecipientBankDetailsAddress"
+            "$ref": "#/components/schemas/V4103DataResourceRecipientBankDetailsAddress"
           }
         },
         "description": "Recipient bank details."
       },
-      "V4102DataResourceSenderAddress": {
+      "V4103DataResourceSenderAddress": {
         "type": "object",
         "properties": {
           "first_line": {
@@ -53287,7 +53328,7 @@
         },
         "description": "Structured address of the ultimate sender."
       },
-      "V4102DataResourceSenderBankDetails": {
+      "V4103DataResourceSenderBankDetails": {
         "type": "object",
         "properties": {
           "bic": {
@@ -53301,12 +53342,12 @@
             "example": "TEST BANK AG"
           },
           "address": {
-            "$ref": "#/components/schemas/V4102DataResourceSenderBankDetailsAddress"
+            "$ref": "#/components/schemas/V4103DataResourceSenderBankDetailsAddress"
           }
         },
         "description": "Sender bank details."
       },
-      "V4102DataResourceFeeWiseItem": {
+      "V4103DataResourceFeeWiseItem": {
         "required": [
           "type",
           "value",
@@ -53332,7 +53373,7 @@
           }
         }
       },
-      "V4102DataResourceFeeCorrespondentItem": {
+      "V4103DataResourceFeeCorrespondentItem": {
         "required": [
           "value",
           "currency"
@@ -53352,7 +53393,7 @@
           }
         }
       },
-      "V4102DataResourcePreviousInstructingAgentsItemAddress": {
+      "V4103DataResourcePreviousInstructingAgentsItemAddress": {
         "type": "object",
         "properties": {
           "first_line": {
@@ -53852,7 +53893,7 @@
         },
         "description": "Sender bank address (same structure as \u0060sender.address\u0060)."
       },
-      "V4102DataResourceRecipientBankDetailsAddress": {
+      "V4103DataResourceRecipientBankDetailsAddress": {
         "type": "object",
         "properties": {
           "first_line": {
@@ -53903,7 +53944,7 @@
         },
         "description": "Recipient bank address (same structure as \u0060recipient.address\u0060)."
       },
-      "V4102DataResourceSenderBankDetailsAddress": {
+      "V4103DataResourceSenderBankDetailsAddress": {
         "type": "object",
         "properties": {
           "first_line": {
@@ -59320,6 +59361,7 @@
         "x-client-original-discriminator": {
           "propertyName": "schema_version",
           "mapping": {
+            "4.1.0": "#/components/schemas/V4102",
             "4.0.0": "#/components/schemas/V40016",
             "2.0.0": "#/components/schemas/V20015"
           }
@@ -59327,8 +59369,9 @@
         "discriminator": {
           "propertyName": "schema_version",
           "mapping": {
-            "4.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf1Variant",
-            "2.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf2Variant"
+            "4.1.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf1Variant",
+            "4.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf2Variant",
+            "2.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf3Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -59339,11 +59382,15 @@
             },
             {
               "$ref": "#/components/schemas/EventProfilesStateChangeRequestOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/EventProfilesStateChangeRequestOneOf3"
             }
           ],
           "x-client-original-discriminator": {
             "propertyName": "schema_version",
             "mapping": {
+              "4.1.0": "#/components/schemas/V4102",
               "4.0.0": "#/components/schemas/V40016",
               "2.0.0": "#/components/schemas/V20015"
             }
@@ -59351,8 +59398,9 @@
           "discriminator": {
             "propertyName": "schema_version",
             "mapping": {
-              "4.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf1",
-              "2.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf2"
+              "4.1.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf1",
+              "4.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf2",
+              "2.0.0": "#/components/schemas/EventProfilesStateChangeRequestOneOf3"
             }
           }
         },
@@ -59897,7 +59945,7 @@
           "mapping": {
             "4.3.0": "#/components/schemas/V430",
             "4.2.0": "#/components/schemas/V420",
-            "4.1.0": "#/components/schemas/V4102",
+            "4.1.0": "#/components/schemas/V4103",
             "4.0.0": "#/components/schemas/V40025",
             "3.0.0": "#/components/schemas/V3002"
           }
@@ -61341,9 +61389,9 @@
             "deu",
             "esp"
           ],
-          "yearlyAnticipatedVolume": 2350,
+          "yearlyAnticipatedVolume": "0_2350",
           "mainSourceOfIncome": "SALARY",
-          "annualIncome": 11500
+          "annualIncome": "0_11500"
         }
       },
       "VerificationUploadEvidencesRequestBusinessProfile": {
@@ -61381,7 +61429,7 @@
             "deu",
             "esp"
           ],
-          "monthlyAnticipatedVolume": 1200,
+          "monthlyAnticipatedVolume": "0_1200",
           "mainSourceOfFunding": "BUSINESS_LOAN"
         }
       },
@@ -68028,6 +68076,72 @@
           }
         ]
       },
+      "V4102DataDeactivationCategory": {
+        "enum": [
+          "CUSTOMER_REQUEST",
+          "DUPLICATE_ACCOUNT",
+          "INFORMATION_NOT_PROVIDED",
+          "UNPAID_BALANCE",
+          "OTHER"
+        ],
+        "type": "string",
+        "description": "Category for why Wise restricted the profile. Included when \u0060current_state\u0060 is \u0060WITHDRAW_ONLY\u0060, \u0060VIEW_ONLY\u0060, or \u0060DEACTIVATED\u0060. Not included when \u0060current_state\u0060 is \u0060ACTIVE\u0060.\n\nPossible values:\n- \u0060CUSTOMER_REQUEST\u0060: The customer asked Wise to close their account or delete their data, directly or through support.\n- \u0060DUPLICATE_ACCOUNT\u0060: The customer has another Wise account.\n- \u0060INFORMATION_NOT_PROVIDED\u0060: The customer didn\u0027t reply to a request from Wise for information, such as an updated ID document.\n- \u0060UNPAID_BALANCE\u0060: The customer has a negative balance or chargeback debt that they haven\u0027t repaid.\n- \u0060OTHER\u0060: Any other reason.\n",
+        "example": "INFORMATION_NOT_PROVIDED",
+        "x-ms-enum": {
+          "name": "V4102DataDeactivationCategory",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "CUSTOMER_REQUEST",
+              "name": "CustomerRequest"
+            },
+            {
+              "value": "DUPLICATE_ACCOUNT",
+              "name": "DuplicateAccount"
+            },
+            {
+              "value": "INFORMATION_NOT_PROVIDED",
+              "name": "InformationNotProvided"
+            },
+            {
+              "value": "UNPAID_BALANCE",
+              "name": "UnpaidBalance"
+            },
+            {
+              "value": "OTHER",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "V4102DataAppealEligibility": {
+        "enum": [
+          "APPEALABLE",
+          "NOT_APPEALABLE",
+          "UNKNOWN"
+        ],
+        "type": "string",
+        "description": "Whether the customer can ask Wise to review the restriction. This doesn\u0027t mean the review will succeed. Included when \u0060current_state\u0060 is \u0060WITHDRAW_ONLY\u0060, \u0060VIEW_ONLY\u0060, or \u0060DEACTIVATED\u0060. Not included when \u0060current_state\u0060 is \u0060ACTIVE\u0060.\n\nIt considers every reason the profile is restricted, including reasons that \u0060deactivation_category\u0060 doesn\u0027t name.\n\nPossible values:\n- \u0060APPEALABLE\u0060: The customer can ask Wise to review the restriction.\n- \u0060NOT_APPEALABLE\u0060: At least one reason for the restriction can\u0027t be appealed.\n- \u0060UNKNOWN\u0060: Wise can\u0027t tell whether the restriction can be appealed.\n",
+        "example": "APPEALABLE",
+        "x-ms-enum": {
+          "name": "V4102DataAppealEligibility",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "APPEALABLE",
+              "name": "Appealable"
+            },
+            {
+              "value": "NOT_APPEALABLE",
+              "name": "NotAppealable"
+            },
+            {
+              "value": "UNKNOWN",
+              "name": "Unknown"
+            }
+          ]
+        }
+      },
       "V40017DataCurrentState": {
         "enum": [
           "verified",
@@ -71402,11 +71516,11 @@
       },
       "VerificationUploadEvidencesRequestPersonalProfileYearlyAnticipatedVolume": {
         "enum": [
-          2350,
-          23516000,
-          600111500,
-          1150160000,
-          60001175000,
+          "0_2350",
+          "2351_6000",
+          "6001_11500",
+          "11501_60000",
+          "60001_175000",
           "175001_\u002B"
         ],
         "type": "string",
@@ -71415,6 +71529,26 @@
           "name": "VerificationUploadEvidencesRequestPersonalProfileYearlyAnticipatedVolume",
           "modelAsString": false,
           "values": [
+            {
+              "value": "0_2350",
+              "name": "Value02350"
+            },
+            {
+              "value": "2351_6000",
+              "name": "Value23516000"
+            },
+            {
+              "value": "6001_11500",
+              "name": "Value600111500"
+            },
+            {
+              "value": "11501_60000",
+              "name": "Value1150160000"
+            },
+            {
+              "value": "60001_175000",
+              "name": "Value60001175000"
+            },
             {
               "value": "175001_\u002B",
               "name": "Value175001Plus"
@@ -71466,11 +71600,11 @@
       },
       "VerificationUploadEvidencesRequestPersonalProfileAnnualIncome": {
         "enum": [
-          11500,
-          1150119000,
-          1900128500,
-          2850147500,
-          4750175000,
+          "0_11500",
+          "11501_19000",
+          "19001_28500",
+          "28501_47500",
+          "47501_75000",
           "75001_\u002B"
         ],
         "type": "string",
@@ -71479,6 +71613,26 @@
           "name": "VerificationUploadEvidencesRequestPersonalProfileAnnualIncome",
           "modelAsString": false,
           "values": [
+            {
+              "value": "0_11500",
+              "name": "Value011500"
+            },
+            {
+              "value": "11501_19000",
+              "name": "Value1150119000"
+            },
+            {
+              "value": "19001_28500",
+              "name": "Value1900128500"
+            },
+            {
+              "value": "28501_47500",
+              "name": "Value2850147500"
+            },
+            {
+              "value": "47501_75000",
+              "name": "Value4750175000"
+            },
             {
               "value": "75001_\u002B",
               "name": "Value75001Plus"
@@ -71606,16 +71760,16 @@
       },
       "VerificationUploadEvidencesRequestBusinessProfileMonthlyAnticipatedVolume": {
         "enum": [
-          1200,
-          12016000,
-          600112000,
-          1200160000,
-          60001120000,
-          120001235000,
-          235001600000,
-          6000011200000,
-          12000016000000,
-          600000112000000,
+          "0_1200",
+          "1201_6000",
+          "6001_12000",
+          "12001_60000",
+          "60001_120000",
+          "120001_235000",
+          "235001_600000",
+          "600001_1200000",
+          "1200001_6000000",
+          "6000001_12000000",
           "12000001_\u002B"
         ],
         "type": "string",
@@ -71624,6 +71778,46 @@
           "name": "VerificationUploadEvidencesRequestBusinessProfileMonthlyAnticipatedVolume",
           "modelAsString": false,
           "values": [
+            {
+              "value": "0_1200",
+              "name": "Value01200"
+            },
+            {
+              "value": "1201_6000",
+              "name": "Value12016000"
+            },
+            {
+              "value": "6001_12000",
+              "name": "Value600112000"
+            },
+            {
+              "value": "12001_60000",
+              "name": "Value1200160000"
+            },
+            {
+              "value": "60001_120000",
+              "name": "Value60001120000"
+            },
+            {
+              "value": "120001_235000",
+              "name": "Value120001235000"
+            },
+            {
+              "value": "235001_600000",
+              "name": "Value235001600000"
+            },
+            {
+              "value": "600001_1200000",
+              "name": "Value6000011200000"
+            },
+            {
+              "value": "1200001_6000000",
+              "name": "Value12000016000000"
+            },
+            {
+              "value": "6000001_12000000",
+              "name": "Value600000112000000"
+            },
             {
               "value": "12000001_\u002B",
               "name": "Value12000001Plus"
@@ -73292,7 +73486,7 @@
             "example": "2023-08-21T12:34:58.123Z"
           },
           "data": {
-            "$ref": "#/components/schemas/V4102Data"
+            "$ref": "#/components/schemas/V4103Data"
           }
         },
         "required": [
@@ -75821,6 +76015,59 @@
             "properties": {
               "schema_version": {
                 "enum": [
+                  "4.1.0"
+                ],
+                "type": "string",
+                "description": "Version of the event schema. Determined by the \u0060schema_version\u0060 on your [webhook subscription](/api-reference/webhook).",
+                "example": "4.1.0",
+                "x-ms-enum": {
+                  "name": "SchemaVersion",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "4.1.0",
+                      "name": "Value410"
+                    }
+                  ]
+                }
+              },
+              "subscription_id": {
+                "type": "string",
+                "description": "ID of the webhook subscription that triggered this event.",
+                "format": "uuid",
+                "example": "f5b51f77-e14a-433b-9f7c-fc2834ffcff5"
+              },
+              "event_type": {
+                "type": "string",
+                "description": "Event type identifier",
+                "example": "profiles#state-change"
+              },
+              "sent_at": {
+                "type": "string",
+                "description": "Timestamp when the event was sent.",
+                "format": "date-time",
+                "example": "2020-01-01T12:34:56.123Z"
+              },
+              "data": {
+                "$ref": "#/components/schemas/V4102Data"
+              }
+            },
+            "required": [
+              "schema_version"
+            ]
+          }
+        ]
+      },
+      "EventProfilesStateChangeRequestOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EventProfilesStateChangeRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "schema_version": {
+                "enum": [
                   "4.0.0"
                 ],
                 "type": "string",
@@ -75864,7 +76111,7 @@
           }
         ]
       },
-      "EventProfilesStateChangeRequestOneOf2Variant": {
+      "EventProfilesStateChangeRequestOneOf3Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/EventProfilesStateChangeRequest"
@@ -81370,7 +81617,7 @@
     },
     {
       "name": "quote",
-      "description": "The quote resource defines the currencies involved in a transfer, the amount to send, and the profile sending the money.\n\nThe quote resource is one of the resources required when creating a transfer, along with the recipient account that is receiving the funds.\n\n### Types of quotes\n\nWith the Wise API you can create either **unauthenticated** or **authenticated** quotes.\n\n**Unauthenticated quotes** are for illustrative purposes only. Use this option to display example rates before a user has created or linked an account. This endpoint does not require an auth token and the response has no ID, so it cannot be used to create a transfer.\n\n**Authenticated quotes** require an auth token and provide a quote ID in the response, which you then use when creating a transfer. \n\nUpon creating an authenticated quote, the current mid-market exchange rate is locked and will be used for the transfer created from the quote. The rate is locked for 30 minutes to give a user time to submit the transfer.\n\nThe quote response contains details like the exchange rate, the estimated delivery time, applicable fees, methods for the user to pay for the transfer, and quote expiration time. _Not all fields are applicable to all use cases_.\n",
+      "description": "The quote resource defines the currencies involved in a transfer, the amount to send, and the profile sending the money.\n\nThe quote resource is one of the resources required when creating a transfer, along with the recipient account that is receiving the funds.\n\n**Types of quotes**\n\nWith the Wise API you can create either **unauthenticated** or **authenticated** quotes.\n\n**Unauthenticated quotes** are for illustrative purposes only. Use this option to display example rates before a user has created or linked an account. This endpoint does not require an auth token and the response has no ID, so it cannot be used to create a transfer.\n\n**Authenticated quotes** require an auth token and provide a quote ID in the response, which you then use when creating a transfer. \n\nUpon creating an authenticated quote, the current mid-market exchange rate is locked and will be used for the transfer created from the quote. The rate is locked for 30 minutes to give a user time to submit the transfer.\n\nThe quote response contains details like the exchange rate, the estimated delivery time, applicable fees, methods for the user to pay for the transfer, and quote expiration time. _Not all fields are applicable to all use cases_.\n",
       "x-displayName": "Quotes"
     },
     {
@@ -86028,6 +86275,35 @@
         }
       }
     },
+    "V4102": {
+      "title": "Schema version 4.1.0",
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "#/components/schemas/Value410SchemaVersion"
+        },
+        "subscription_id": {
+          "type": "string",
+          "description": "ID of the webhook subscription that triggered this event.",
+          "format": "uuid",
+          "example": "f5b51f77-e14a-433b-9f7c-fc2834ffcff5"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "Event type identifier",
+          "example": "profiles#state-change"
+        },
+        "sent_at": {
+          "type": "string",
+          "description": "Timestamp when the event was sent.",
+          "format": "date-time",
+          "example": "2020-01-01T12:34:56.123Z"
+        },
+        "data": {
+          "$ref": "#/components/schemas/V4102Data"
+        }
+      }
+    },
     "V40016": {
       "title": "Schema version 4.0.0",
       "type": "object",
@@ -86861,7 +87137,7 @@
         }
       }
     },
-    "V4102": {
+    "V4103": {
       "title": "Schema version 4.1.0",
       "type": "object",
       "properties": {
@@ -86886,7 +87162,7 @@
           "example": "2023-08-21T12:34:58.123Z"
         },
         "data": {
-          "$ref": "#/components/schemas/V4102Data"
+          "$ref": "#/components/schemas/V4103Data"
         }
       }
     },
@@ -97100,6 +97376,52 @@
       "properties": {
         "schema_version": {
           "enum": [
+            "4.1.0"
+          ],
+          "type": "string",
+          "description": "Version of the event schema. Determined by the \u0060schema_version\u0060 on your [webhook subscription](/api-reference/webhook).",
+          "example": "4.1.0",
+          "x-ms-enum": {
+            "name": "SchemaVersion",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "4.1.0",
+                "name": "Value410"
+              }
+            ]
+          }
+        },
+        "subscription_id": {
+          "type": "string",
+          "description": "ID of the webhook subscription that triggered this event.",
+          "format": "uuid",
+          "example": "f5b51f77-e14a-433b-9f7c-fc2834ffcff5"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "Event type identifier",
+          "example": "profiles#state-change"
+        },
+        "sent_at": {
+          "type": "string",
+          "description": "Timestamp when the event was sent.",
+          "format": "date-time",
+          "example": "2020-01-01T12:34:56.123Z"
+        },
+        "data": {
+          "$ref": "#/components/schemas/V4102Data"
+        }
+      },
+      "required": [
+        "schema_version"
+      ]
+    },
+    "EventProfilesStateChangeRequestOneOf2": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "enum": [
             "4.0.0"
           ],
           "type": "string",
@@ -97141,7 +97463,7 @@
         "schema_version"
       ]
     },
-    "EventProfilesStateChangeRequestOneOf2": {
+    "EventProfilesStateChangeRequestOneOf3": {
       "type": "object",
       "properties": {
         "schema_version": {

@@ -7,45 +7,45 @@ namespace Soenneker.Wise.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum VerificationUploadEvidencesRequestBusinessProfileMonthlyAnticipatedVolume
     {
-        [EnumMember(Value = "1200")]
+        [EnumMember(Value = "0_1200")]
         #pragma warning disable CS1591
-        OneTwoZeroZero,
+        Value01200,
         #pragma warning restore CS1591
-        [EnumMember(Value = "12016000")]
+        [EnumMember(Value = "1201_6000")]
         #pragma warning disable CS1591
-        OneTwoZeroOneSixZeroZeroZero,
+        Value12016000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "600112000")]
+        [EnumMember(Value = "6001_12000")]
         #pragma warning disable CS1591
-        SixZeroZeroOneOneTwoZeroZeroZero,
+        Value600112000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "1200160000")]
+        [EnumMember(Value = "12001_60000")]
         #pragma warning disable CS1591
-        OneTwoZeroZeroOneSixZeroZeroZeroZero,
+        Value1200160000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "60001120000")]
+        [EnumMember(Value = "60001_120000")]
         #pragma warning disable CS1591
-        SixZeroZeroZeroOneOneTwoZeroZeroZeroZero,
+        Value60001120000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "120001235000")]
+        [EnumMember(Value = "120001_235000")]
         #pragma warning disable CS1591
-        OneTwoZeroZeroZeroOneTwoThreeFiveZeroZeroZero,
+        Value120001235000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "235001600000")]
+        [EnumMember(Value = "235001_600000")]
         #pragma warning disable CS1591
-        TwoThreeFiveZeroZeroOneSixZeroZeroZeroZeroZero,
+        Value235001600000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "6000011200000")]
+        [EnumMember(Value = "600001_1200000")]
         #pragma warning disable CS1591
-        SixZeroZeroZeroZeroOneOneTwoZeroZeroZeroZeroZero,
+        Value6000011200000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "12000016000000")]
+        [EnumMember(Value = "1200001_6000000")]
         #pragma warning disable CS1591
-        OneTwoZeroZeroZeroZeroOneSixZeroZeroZeroZeroZeroZero,
+        Value12000016000000,
         #pragma warning restore CS1591
-        [EnumMember(Value = "600000112000000")]
+        [EnumMember(Value = "6000001_12000000")]
         #pragma warning disable CS1591
-        SixZeroZeroZeroZeroZeroOneOneTwoZeroZeroZeroZeroZeroZero,
+        Value600000112000000,
         #pragma warning restore CS1591
         [EnumMember(Value = "12000001_+")]
         #pragma warning disable CS1591

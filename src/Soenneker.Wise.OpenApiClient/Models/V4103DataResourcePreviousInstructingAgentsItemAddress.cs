@@ -8,10 +8,10 @@ using System;
 namespace Soenneker.Wise.OpenApiClient.Models
 {
     /// <summary>
-    /// Structured address of the ultimate sender.
+    /// Previous instructing agent bank address (same structure as `recipient.address`).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class V4102DataResourceSenderAddress : IAdditionalDataHolder, IParsable
+    public partial class V4103DataResourcePreviousInstructingAgentsItemAddress : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -120,21 +120,21 @@ namespace Soenneker.Wise.OpenApiClient.Models
         private string _explicitNullValueTownName = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Wise.OpenApiClient.Models.V4102DataResourceSenderAddress"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Wise.OpenApiClient.Models.V4103DataResourcePreviousInstructingAgentsItemAddress"/> and sets the default values.
         /// </summary>
-        public V4102DataResourceSenderAddress()
+        public V4103DataResourcePreviousInstructingAgentsItemAddress()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Models.V4102DataResourceSenderAddress"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Wise.OpenApiClient.Models.V4103DataResourcePreviousInstructingAgentsItemAddress"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Wise.OpenApiClient.Models.V4102DataResourceSenderAddress CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Wise.OpenApiClient.Models.V4103DataResourcePreviousInstructingAgentsItemAddress CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Wise.OpenApiClient.Models.V4102DataResourceSenderAddress(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Wise.OpenApiClient.Models.V4103DataResourcePreviousInstructingAgentsItemAddress(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model

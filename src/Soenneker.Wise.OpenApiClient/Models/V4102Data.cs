@@ -17,27 +17,37 @@ namespace Soenneker.Wise.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("action") is null) { _explicitNullValueAction = default!; _explicitNullProperties?.Remove("action"); }
-            else if (parseNode.GetChildNode("action") is { } nullNodeAction && nullNodeAction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Action = null;
+            if (parseNode.GetChildNode("appeal_eligibility") is null) { _explicitNullValueAppealEligibility = default!; _explicitNullProperties?.Remove("appeal_eligibility"); }
+            else if (parseNode.GetChildNode("appeal_eligibility") is { } nullNodeAppealEligibility && nullNodeAppealEligibility.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AppealEligibility = null;
+            if (parseNode.GetChildNode("current_state") is null) { _explicitNullValueCurrentState = default!; _explicitNullProperties?.Remove("current_state"); }
+            else if (parseNode.GetChildNode("current_state") is { } nullNodeCurrentState && nullNodeCurrentState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentState = null;
+            if (parseNode.GetChildNode("deactivation_category") is null) { _explicitNullValueDeactivationCategory = default!; _explicitNullProperties?.Remove("deactivation_category"); }
+            else if (parseNode.GetChildNode("deactivation_category") is { } nullNodeDeactivationCategory && nullNodeDeactivationCategory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeactivationCategory = null;
             if (parseNode.GetChildNode("occurred_at") is null) { _explicitNullValueOccurredAt = default!; _explicitNullProperties?.Remove("occurred_at"); }
             else if (parseNode.GetChildNode("occurred_at") is { } nullNodeOccurredAt && nullNodeOccurredAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OccurredAt = null;
             if (parseNode.GetChildNode("resource") is null) { _explicitNullValueResource = default!; _explicitNullProperties?.Remove("resource"); }
             else if (parseNode.GetChildNode("resource") is { } nullNodeResource && nullNodeResource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Resource = null;
         }
 
-        /// <summary>The action property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Wise.OpenApiClient.Models.V4102DataAction? Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
-        private global::Soenneker.Wise.OpenApiClient.Models.V4102DataAction? _explicitNullValueAction = default!;
-#nullable restore
-#else
-        public global::Soenneker.Wise.OpenApiClient.Models.V4102DataAction Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
-        private global::Soenneker.Wise.OpenApiClient.Models.V4102DataAction _explicitNullValueAction = default!;
-#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Date and time at which the amount was credited to the balance account. Time in UTC.Format: `YYYY`-`MM`-`DD`T`HH`:`MM`:`SS`.`mmm`Z</summary>
+        /// <summary>Whether the customer can ask Wise to review the restriction. This doesn&apos;t mean the review will succeed. Included when `current_state` is `WITHDRAW_ONLY`, `VIEW_ONLY`, or `DEACTIVATED`. Not included when `current_state` is `ACTIVE`.It considers every reason the profile is restricted, including reasons that `deactivation_category` doesn&apos;t name.Possible values:- `APPEALABLE`: The customer can ask Wise to review the restriction.- `NOT_APPEALABLE`: At least one reason for the restriction can&apos;t be appealed.- `UNKNOWN`: Wise can&apos;t tell whether the restriction can be appealed.</summary>
+        public global::Soenneker.Wise.OpenApiClient.Models.V4102DataAppealEligibility? AppealEligibility { get => _explicitNullValueAppealEligibility; set { _explicitNullValueAppealEligibility = value; AdditionalData?.Remove("appeal_eligibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("appeal_eligibility"); else _explicitNullProperties?.Remove("appeal_eligibility"); } }
+        private global::Soenneker.Wise.OpenApiClient.Models.V4102DataAppealEligibility? _explicitNullValueAppealEligibility = default!;
+        /// <summary>The current state of the profile. Possible values:- `ACTIVE`: The profile is active.- `WITHDRAW_ONLY`: The profile has 90 calendar days to remove their money from their balance before Wise fully deactivates their account. This can be done through sending from their balance to themselves and others or spending with their card. They cannot receive money to their balances and fund transfers from external bank accounts. They can still order new cards, convert between balances, open and close balances, and download balance statements. After 90 calendar days, the profile moves into a `DEACTIVATED` state.- `VIEW_ONLY`: The profile can access and view balances and account activities such as transfer history and balance statements. However, they can no longer perform actions such as moving money with Wise in any way. All transfers sent to an account in `VIEW_ONLY` mode bounce back to the sender. Cards are also suspended.- `DEACTIVATED`: The profile&apos;s account is deactivated and no actions can be performed on the account. The end-user tokens are revoked and you receive a `401 Unauthorized` response for any requests. This isn&apos;t always a final state. If Wise reactivates the profile, you receive another event with `current_state` set to `ACTIVE`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CurrentState { get => _explicitNullValueCurrentState; set { _explicitNullValueCurrentState = value; AdditionalData?.Remove("current_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_state"); else _explicitNullProperties?.Remove("current_state"); } }
+        private string? _explicitNullValueCurrentState = default!;
+#nullable restore
+#else
+        public string CurrentState { get => _explicitNullValueCurrentState; set { _explicitNullValueCurrentState = value; AdditionalData?.Remove("current_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_state"); else _explicitNullProperties?.Remove("current_state"); } }
+        private string _explicitNullValueCurrentState = default!;
+#endif
+        /// <summary>Category for why Wise restricted the profile. Included when `current_state` is `WITHDRAW_ONLY`, `VIEW_ONLY`, or `DEACTIVATED`. Not included when `current_state` is `ACTIVE`.Possible values:- `CUSTOMER_REQUEST`: The customer asked Wise to close their account or delete their data, directly or through support.- `DUPLICATE_ACCOUNT`: The customer has another Wise account.- `INFORMATION_NOT_PROVIDED`: The customer didn&apos;t reply to a request from Wise for information, such as an updated ID document.- `UNPAID_BALANCE`: The customer has a negative balance or chargeback debt that they haven&apos;t repaid.- `OTHER`: Any other reason.</summary>
+        public global::Soenneker.Wise.OpenApiClient.Models.V4102DataDeactivationCategory? DeactivationCategory { get => _explicitNullValueDeactivationCategory; set { _explicitNullValueDeactivationCategory = value; AdditionalData?.Remove("deactivation_category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deactivation_category"); else _explicitNullProperties?.Remove("deactivation_category"); } }
+        private global::Soenneker.Wise.OpenApiClient.Models.V4102DataDeactivationCategory? _explicitNullValueDeactivationCategory = default!;
+        /// <summary>When the profile state change occurred.</summary>
         public DateTimeOffset? OccurredAt { get => _explicitNullValueOccurredAt; set { _explicitNullValueOccurredAt = value; AdditionalData?.Remove("occurred_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("occurred_at"); else _explicitNullProperties?.Remove("occurred_at"); } }
         private DateTimeOffset? _explicitNullValueOccurredAt = default!;
         /// <summary>The resource property</summary>
@@ -73,9 +83,11 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
-                { "action", n => { Action = n.GetObjectValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataAction>(global::Soenneker.Wise.OpenApiClient.Models.V4102DataAction.CreateFromDiscriminatorValue); } },
+                { "appeal_eligibility", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataAppealEligibility>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAppealEligibility = default; _explicitNullProperties?.Remove("appeal_eligibility"); AdditionalData["appeal_eligibility"] = unknown; } else { AppealEligibility = parsed; AdditionalData.Remove("appeal_eligibility"); } } },
+                { "current_state", n => { CurrentState = n.GetStringValue(); } },
+                { "deactivation_category", n => { var parsed = n.GetEnumValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataDeactivationCategory>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDeactivationCategory = default; _explicitNullProperties?.Remove("deactivation_category"); AdditionalData["deactivation_category"] = unknown; } else { DeactivationCategory = parsed; AdditionalData.Remove("deactivation_category"); } } },
                 { "occurred_at", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
                 { "resource", n => { Resource = n.GetObjectValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataResource>(global::Soenneker.Wise.OpenApiClient.Models.V4102DataResource.CreateFromDiscriminatorValue); } },
             };
@@ -87,7 +99,9 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataAction>("action", Action);
+            writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataAppealEligibility>("appeal_eligibility", AppealEligibility);
+            writer.WriteStringValue("current_state", CurrentState);
+            writer.WriteEnumValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataDeactivationCategory>("deactivation_category", DeactivationCategory);
             writer.WriteDateTimeOffsetValue("occurred_at", OccurredAt);
             writer.WriteObjectValue<global::Soenneker.Wise.OpenApiClient.Models.V4102DataResource>("resource", Resource);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
