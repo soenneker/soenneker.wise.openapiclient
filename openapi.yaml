@@ -25635,6 +25635,20 @@ paths:
                         postCode: '12112'
                       accountDetails: '23456789'
                     created: '2025-10-29T12:28:16.000Z'
+        '401':
+          description: Authentication is missing or invalid.
+          headers:
+            X-External-Correlation-Id:
+              $ref: '#/components/headers/X-External-Correlation-Id'
+            x-trace-id:
+              $ref: '#/components/headers/x-trace-id'
+        '403':
+          description: The caller is not permitted to create transfers for this profile.
+          headers:
+            X-External-Correlation-Id:
+              $ref: '#/components/headers/X-External-Correlation-Id'
+            x-trace-id:
+              $ref: '#/components/headers/x-trace-id'
         '429':
           $ref: '#/components/responses/429'
       security:
@@ -25747,6 +25761,20 @@ paths:
                         postCode: '12112'
                       accountDetails: '23456789'
                     created: '2025-10-29T12:28:16.000Z'
+          headers:
+            X-External-Correlation-Id:
+              $ref: '#/components/headers/X-External-Correlation-Id'
+            x-trace-id:
+              $ref: '#/components/headers/x-trace-id'
+        '401':
+          description: Authentication is missing or invalid.
+          headers:
+            X-External-Correlation-Id:
+              $ref: '#/components/headers/X-External-Correlation-Id'
+            x-trace-id:
+              $ref: '#/components/headers/x-trace-id'
+        '403':
+          description: The caller is not permitted to read transfers for this profile.
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -29155,6 +29183,115 @@ webhooks:
                   4.0.0: '#/components/schemas/v4.0.0-30'
               oneOf:
                 - $ref: '#/components/schemas/v4.0.0-30'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+          description: Return any `2xx` status to acknowledge receipt of the event.
+  payment-instruments#status-change:
+    post:
+      operationId: eventPaymentInstrumentsStatusChange
+      summary: Payment instrument status change
+      description: >
+        Triggered when the status of a direct debit payment instrument changes.
+
+
+        * Event type: `payment-instruments#status-change`
+
+        * Profile level subscriptions: Supported
+
+        * Application level subscriptions: Supported
+
+
+        Events may not be delivered in the order they occurred. Use
+        `data.occurred_at` to reconcile the order.
+
+        See the [Event ordering
+        guide](/guides/developer/webhooks/event-ordering) for details.
+
+
+        See the [Webhooks guide](/guides/developer/webhooks) for setup
+        instructions, signature verification, and best practices.
+
+
+        **Status changes**
+
+
+        * `PENDING` → `CONNECTED`: The payment instrument is now active and can
+        be used for direct debit payins.
+
+        * `CONNECTED` → `DISCONNECTED`: The payment instrument has been
+        cancelled or revoked. Stop using this payment instrument for payins,
+        inform the customer, and potentially prompt re-authorisation.
+
+
+        **When you receive this event**
+
+
+        * Match `data.resource.id` to your stored payment instrument.
+
+        * Use `data.to_status` to process the change in your system.
+
+        * For payment instruments in a `DISCONNECTED` state,
+        `data.resource.disconnect_reason` identifies the cause. It corresponds
+        to the `disconnectReason` field in the payment instrument resource.
+
+
+        To confirm the current status of a payment instrument at any time, send
+        a [Get payment instrument
+        request](/api-reference/payment-instruments/paymentinstrumentsget).
+      tags:
+        - webhook-event
+        - payment-instruments
+      parameters:
+        - $ref: '#/components/parameters/x-signature-sha256'
+        - $ref: '#/components/parameters/x-delivery-id'
+        - $ref: '#/components/parameters/x-test-notification'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: Payment Instrument Status Change Event
+              discriminator:
+                propertyName: schema_version
+                mapping:
+                  0.0.1: '#/components/schemas/v0.0.1'
+              oneOf:
+                - $ref: '#/components/schemas/v0.0.1'
+            examples:
+              connected:
+                summary: Connected
+                value:
+                  subscription_id: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
+                  event_type: payment-instruments#status-change
+                  schema_version: 0.0.1
+                  sent_at: '2025-01-19T17:43:23Z'
+                  data:
+                    resource:
+                      id: 7f0f9dda-7755-4b4f-bd53-637129291308
+                    from_status: PENDING
+                    to_status: CONNECTED
+                    occurred_at: '2025-01-19T17:43:22Z'
+              disconnected:
+                summary: Disconnected
+                value:
+                  subscription_id: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
+                  event_type: payment-instruments#status-change
+                  schema_version: 0.0.1
+                  sent_at: '2025-01-20T14:22:18Z'
+                  data:
+                    resource:
+                      id: 7f0f9dda-7755-4b4f-bd53-637129291308
+                      disconnect_reason: REFER_TO_PAYER
+                    from_status: CONNECTED
+                    to_status: DISCONNECTED
+                    occurred_at: '2025-01-20T14:22:17Z'
       responses:
         '200':
           content:
@@ -54480,6 +54617,93 @@ components:
                       type: string
                       description: Partner client ID associated with the recipient.
                       example: hosted-kyc-test-client
+    v0.0.1:
+      title: Schema version 0.0.1
+      type: object
+      properties:
+        schema_version:
+          type: string
+          description: >-
+            Version of the event schema. Determined by the `schema_version` on
+            your [webhook subscription](/api-reference/webhook).
+          enum:
+            - 0.0.1
+          example: 0.0.1
+        subscription_id:
+          type: string
+          format: uuid
+          description: ID of the webhook subscription that triggered this event.
+          example: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
+        event_type:
+          type: string
+          description: Event type identifier
+          example: payment-instruments#status-change
+        sent_at:
+          type: string
+          format: date-time
+          description: Timestamp when the event was sent.
+          example: '2025-01-19T17:43:23Z'
+        data:
+          type: object
+          description: >-
+            Contains the resource ID and the from/to statuses related to this
+            event.
+          properties:
+            resource:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: Payment instrument identifier.
+                  example: 7f0f9dda-7755-4b4f-bd53-637129291308
+                disconnect_reason:
+                  type: string
+                  description: >
+                    Reason for disconnection. Only present when `to_status` is
+                    `DISCONNECTED`.
+
+                    Corresponds to the `disconnectReason` field in the [payment
+                    instrument
+                    resource](/api-reference/payment-instruments/paymentinstrumentsget).
+
+                    See the [Disconnect payment instruments
+                    guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument)
+                    for how to manage disconnected payment instruments.
+                  enum:
+                    - AUTHORISATION_REMOVED
+                    - ACCOUNT_NO_LONGER_VALID
+                    - REFER_TO_PAYER
+                    - INCORRECT_ACCOUNT_DETAILS
+                    - PAYMENT_INSTRUMENT_TYPE_NOT_ENABLED
+                    - MANUALLY_DISCONNECTED
+                    - OTHER
+                  example: REFER_TO_PAYER
+            from_status:
+              type:
+                - string
+                - 'null'
+              description: >-
+                Previous status of the payment instrument. Null for new payment
+                instruments.
+              enum:
+                - PENDING
+                - CONNECTED
+                - null
+              example: PENDING
+            to_status:
+              type: string
+              description: New status of the payment instrument.
+              enum:
+                - PENDING
+                - CONNECTED
+                - DISCONNECTED
+              example: CONNECTED
+            occurred_at:
+              type: string
+              format: date-time
+              description: Timestamp when the status change occurred.
+              example: '2025-01-19T17:43:22Z'
   examples:
     missing-submission-data:
       summary: 'Select a requirement type: Missing submission data'

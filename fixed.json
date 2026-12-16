@@ -28538,6 +28538,28 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication is missing or invalid.",
+            "headers": {
+              "X-External-Correlation-Id": {
+                "$ref": "#/components/headers/X-External-Correlation-Id"
+              },
+              "x-trace-id": {
+                "$ref": "#/components/headers/x-trace-id"
+              }
+            }
+          },
+          "403": {
+            "description": "The caller is not permitted to create transfers for this profile.",
+            "headers": {
+              "X-External-Correlation-Id": {
+                "$ref": "#/components/headers/X-External-Correlation-Id"
+              },
+              "x-trace-id": {
+                "$ref": "#/components/headers/x-trace-id"
+              }
+            }
+          },
           "429": {
             "description": "Rate limit exceeded. Retry after the number of seconds specified in the \u0060Retry-After\u0060 header.",
             "headers": {
@@ -28832,6 +28854,28 @@
                     }
                   }
                 }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication is missing or invalid.",
+            "headers": {
+              "X-External-Correlation-Id": {
+                "$ref": "#/components/headers/X-External-Correlation-Id"
+              },
+              "x-trace-id": {
+                "$ref": "#/components/headers/x-trace-id"
+              }
+            }
+          },
+          "403": {
+            "description": "The caller is not permitted to read transfers for this profile.",
+            "headers": {
+              "X-External-Correlation-Id": {
+                "$ref": "#/components/headers/X-External-Correlation-Id"
+              },
+              "x-trace-id": {
+                "$ref": "#/components/headers/x-trace-id"
               }
             }
           },
@@ -36054,8 +36098,8 @@
           "descriptionOfBusiness": {
             "type": "string",
             "description": "Deprecated. New integrations should use \u0060industryCategories\u0060. See [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).\n",
-            "example": "IT_DEVELOPMENT",
-            "deprecated": true
+            "deprecated": true,
+            "example": "IT_DEVELOPMENT"
           },
           "webpage": {
             "type": "string",
@@ -36078,14 +36122,14 @@
           "firstLevelCategory": {
             "type": "string",
             "description": "Deprecated. New integrations should use \u0060industryCategories\u0060. See [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).\n\nPopulated only when the profile was classified with the legacy fields, otherwise \u0060null\u0060. Create and update responses return the format you did not send as \u0060null\u0060, only [retrieve a profile](/api-reference/profile/profileget) derives both formats.\n",
-            "example": "CONSULTING_IT_BUSINESS_SERVICES",
-            "deprecated": true
+            "deprecated": true,
+            "example": "CONSULTING_IT_BUSINESS_SERVICES"
           },
           "secondLevelCategory": {
             "type": "string",
             "description": "Deprecated. New integrations should use \u0060industryCategories\u0060. See [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).\n\nPopulated only when the profile was classified with the legacy fields, otherwise \u0060null\u0060. Create and update responses return the format you did not send as \u0060null\u0060, only [retrieve a profile](/api-reference/profile/profileget) derives both formats, where it may return \u0060UNMAPPED\u0060 if the \u0060industryCategories\u0060 combination has no legacy equivalent.\n",
-            "example": "IT_DEVELOPMENT",
-            "deprecated": true
+            "deprecated": true,
+            "example": "IT_DEVELOPMENT"
           },
           "industryCategories": {
             "type": "array",
@@ -37491,8 +37535,8 @@
             "properties": {
               "bic": {
                 "description": "BIC of the sender\u0027s bank.",
-                "example": "DEUTDEDBFRA",
-                "$ref": "#/components/schemas/Bic"
+                "$ref": "#/components/schemas/Bic",
+                "example": "DEUTDEDBFRA"
               },
               "name": {
                 "minLength": 1,
@@ -37699,6 +37743,9 @@
             "description": "A list of values based on the \u0060type\u0060 of rule configured."
           }
         },
+        "x-tags": [
+          "spend-controls"
+        ],
         "example": {
           "id": 123,
           "description": "my authorisation rule",
@@ -37708,10 +37755,7 @@
             "1234",
             "5678"
           ]
-        },
-        "x-tags": [
-          "spend-controls"
-        ]
+        }
       },
       "ProfileLimits": {
         "title": "Profile Limits",
@@ -37945,8 +37989,8 @@
           "reference": {
             "type": "string",
             "description": "Deprecated, use \u0060details.reference\u0060 instead",
-            "example": "reference text",
-            "deprecated": true
+            "deprecated": true,
+            "example": "reference text"
           },
           "rate": {
             "type": "number",
@@ -38069,8 +38113,8 @@
           "reference": {
             "type": "string",
             "description": "Deprecated, use \u0060details.reference\u0060 instead.",
-            "example": "reference text",
-            "deprecated": true
+            "deprecated": true,
+            "example": "reference text"
           },
           "rate": {
             "type": "number",
@@ -38326,8 +38370,8 @@
             "type": "string",
             "description": "Payment originator business registration date. Required for certain routes (e.g. to UGX)",
             "format": "date",
-            "example": "2020-01-15",
-            "x-temporal-constraint": "pastOrPresent"
+            "x-temporal-constraint": "pastOrPresent",
+            "example": "2020-01-15"
           },
           "accountDetails": {
             "type": "string",
@@ -44957,8 +45001,8 @@
           "is_debit": {
             "type": "boolean",
             "description": "Indicates whether the transaction type is a debit. This field is deprecated, use \u0060data.transaction_amount.value\u0060 to determine if the transaction is a debit (positive) or a credit into the balance (negative).\n",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "transaction_step_type": {
             "type": "string",
@@ -46077,6 +46121,27 @@
             "$ref": "#/components/schemas/V40030DataResource"
           }
         }
+      },
+      "V001Data": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/V001DataResource"
+          },
+          "from_status": {
+            "$ref": "#/components/schemas/V001DataFromStatus"
+          },
+          "to_status": {
+            "$ref": "#/components/schemas/V001DataToStatus"
+          },
+          "occurred_at": {
+            "type": "string",
+            "description": "Timestamp when the status change occurred.",
+            "format": "date-time",
+            "example": "2025-01-19T17:43:22Z"
+          }
+        },
+        "description": "Contains the resource ID and the from/to statuses related to this event."
       },
       "AddressRequirementsResponseItemFieldsItem": {
         "type": "object",
@@ -50730,6 +50795,20 @@
           }
         }
       },
+      "V001DataResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Payment instrument identifier.",
+            "format": "uuid",
+            "example": "7f0f9dda-7755-4b4f-bd53-637129291308"
+          },
+          "disconnect_reason": {
+            "$ref": "#/components/schemas/V001DataResourceDisconnectReason"
+          }
+        }
+      },
       "AddressRequirementsResponseItemFieldsItemGroupItem": {
         "type": "object",
         "properties": {
@@ -51107,8 +51186,8 @@
           "markdownText": {
             "type": "string",
             "description": "Free format text written by a Wise Agent in markdown format. Only returned when the additional requirement\u0027s reason has the \u0060CUSTOM_QUESTION\u0060 \u0060errorCode\u0060, where the same text is returned as the reason\u0027s \u0060description\u0060. This field is deprecated and will be removed in the future. Use the reason\u0027s \u0060description\u0060 instead.",
-            "example": "Please explain why the name on your ID document is different from the name on your account.",
-            "deprecated": true
+            "deprecated": true,
+            "example": "Please explain why the name on your ID document is different from the name on your account."
           }
         },
         "description": "Not returned if empty"
@@ -51547,14 +51626,14 @@
           "previousState": {
             "description": "Previous state of the allocation request.",
             "type": "string",
-            "example": "NEW",
-            "$ref": "#/components/schemas/SettlementAllocationState"
+            "$ref": "#/components/schemas/SettlementAllocationState",
+            "example": "NEW"
           },
           "newState": {
             "description": "New state of the allocation request.",
             "type": "string",
-            "example": "MATCHING_FUNDS",
-            "$ref": "#/components/schemas/SettlementAllocationState"
+            "$ref": "#/components/schemas/SettlementAllocationState",
+            "example": "MATCHING_FUNDS"
           },
           "clientKey": {
             "type": "string",
@@ -56525,14 +56604,14 @@
           "firstLevelCategory": {
             "type": "string",
             "description": "Legacy primary [business category](/guides/product/kyc/business-categories). Use \u0060industryCategories\u0060 instead. Cannot be combined with \u0060industryCategories\u0060.\n",
-            "example": "CONSULTING_IT_BUSINESS_SERVICES",
-            "deprecated": true
+            "deprecated": true,
+            "example": "CONSULTING_IT_BUSINESS_SERVICES"
           },
           "secondLevelCategory": {
             "type": "string",
             "description": "Legacy secondary [business category](/guides/product/kyc/business-categories). Use \u0060industryCategories\u0060 instead. Cannot be combined with \u0060industryCategories\u0060.\n",
-            "example": "DESIGN",
-            "deprecated": true
+            "deprecated": true,
+            "example": "DESIGN"
           },
           "operationalAddresses": {
             "type": "array",
@@ -56705,14 +56784,14 @@
           "firstLevelCategory": {
             "type": "string",
             "description": "Legacy primary [business category](/guides/product/kyc/business-categories). Use \u0060industryCategories\u0060 instead. Cannot be combined with \u0060industryCategories\u0060.\n",
-            "example": "CONSULTING_IT_BUSINESS_SERVICES",
-            "deprecated": true
+            "deprecated": true,
+            "example": "CONSULTING_IT_BUSINESS_SERVICES"
           },
           "secondLevelCategory": {
             "type": "string",
             "description": "Legacy secondary [business category](/guides/product/kyc/business-categories). Use \u0060industryCategories\u0060 instead. Cannot be combined with \u0060industryCategories\u0060.\n",
-            "example": "DESIGN",
-            "deprecated": true
+            "deprecated": true,
+            "example": "DESIGN"
           },
           "operationalAddresses": {
             "type": "array",
@@ -60252,6 +60331,68 @@
         }
       },
       "EventRecipientsStateChange200Response": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok"
+          }
+        }
+      },
+      "EventPaymentInstrumentsStatusChangeRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "0.0.1"
+            ],
+            "type": "string",
+            "description": "Version of the event schema. Determined by the \u0060schema_version\u0060 on your [webhook subscription](/api-reference/webhook).",
+            "example": "0.0.1",
+            "x-ms-enum": {
+              "name": "SchemaVersion",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "0.0.1",
+                  "name": "Value001"
+                }
+              ]
+            }
+          },
+          "subscription_id": {
+            "type": "string",
+            "description": "ID of the webhook subscription that triggered this event.",
+            "format": "uuid",
+            "example": "36f45c7e-e4bf-4342-88fc-ead33500f9b8"
+          },
+          "event_type": {
+            "type": "string",
+            "description": "Event type identifier",
+            "example": "payment-instruments#status-change"
+          },
+          "sent_at": {
+            "type": "string",
+            "description": "Timestamp when the event was sent.",
+            "format": "date-time",
+            "example": "2025-01-19T17:43:23Z"
+          },
+          "data": {
+            "$ref": "#/components/schemas/V001Data"
+          }
+        },
+        "required": [
+          "schema_version"
+        ],
+        "title": "Payment Instrument Status Change Event",
+        "x-client-original-discriminator": {
+          "propertyName": "schema_version",
+          "mapping": {
+            "0.0.1": "#/components/schemas/V001"
+          }
+        }
+      },
+      "EventPaymentInstrumentsStatusChange200Response": {
         "type": "object",
         "properties": {
           "status": {
@@ -64274,8 +64415,8 @@
           "value": {
             "type": "string",
             "description": "Account details value. This field is deprecated. Use \u0060rawValue\u0060 and \u0060formattedValue\u0060 instead.",
-            "example": "BE11111111111111",
-            "deprecated": true
+            "deprecated": true,
+            "example": "BE11111111111111"
           },
           "rawValue": {
             "type": "string",
@@ -64866,11 +65007,11 @@
         ],
         "type": "string",
         "description": "Current state of the hold limit breach.",
-        "example": "OPEN",
         "x-enumDescriptions": {
           "OPEN": "Hold limit breach is open and needs to be resolved.",
           "CLOSED": "Hold limit breach is closed and resolved."
         },
+        "example": "OPEN",
         "x-ms-enum": {
           "name": "HoldLimitBreachState",
           "modelAsString": false,
@@ -64893,11 +65034,11 @@
         ],
         "type": "string",
         "description": "Reason the breach was closed, null if state is \u0060OPEN\u0060.",
-        "example": "AUTOMATICALLY_RESOLVED",
         "x-enumDescriptions": {
           "AUTOMATICALLY_RESOLVED": "The breach was resolved automatically after the customer withdrew funds and the balance dropped below the hold limit.",
           "MANUALLY_RESOLVED": "The breach was closed by calling the [Close Hold Limit Breach](/api-reference/balance/holdlimitbreachclose) endpoint with a specified recipient."
         },
+        "example": "AUTOMATICALLY_RESOLVED",
         "x-ms-enum": {
           "name": "HoldLimitBreachClosingReason",
           "modelAsString": false,
@@ -68598,6 +68739,66 @@
           ]
         }
       },
+      "V001DataFromStatus": {
+        "description": "Previous status of the payment instrument. Null for new payment instruments.",
+        "example": "PENDING",
+        "anyOf": [
+          {
+            "enum": [
+              "PENDING",
+              "CONNECTED"
+            ],
+            "type": "string",
+            "description": "Previous status of the payment instrument. Null for new payment instruments.",
+            "example": "PENDING",
+            "x-ms-enum": {
+              "name": "V001DataFromStatus",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "PENDING",
+                  "name": "Pending"
+                },
+                {
+                  "value": "CONNECTED",
+                  "name": "Connected"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "V001DataToStatus": {
+        "enum": [
+          "PENDING",
+          "CONNECTED",
+          "DISCONNECTED"
+        ],
+        "type": "string",
+        "description": "New status of the payment instrument.",
+        "example": "CONNECTED",
+        "x-ms-enum": {
+          "name": "V001DataToStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "CONNECTED",
+              "name": "Connected"
+            },
+            {
+              "value": "DISCONNECTED",
+              "name": "Disconnected"
+            }
+          ]
+        }
+      },
       "NonUsCitizenSsnUnavailableReason": {
         "enum": [
           "NON_US_CITIZEN"
@@ -69629,6 +69830,54 @@
             {
               "value": "FINANCIAL_INSTITUTION_CREDIT_TRANSFER",
               "name": "FinancialInstitutionCreditTransfer"
+            }
+          ]
+        }
+      },
+      "V001DataResourceDisconnectReason": {
+        "enum": [
+          "AUTHORISATION_REMOVED",
+          "ACCOUNT_NO_LONGER_VALID",
+          "REFER_TO_PAYER",
+          "INCORRECT_ACCOUNT_DETAILS",
+          "PAYMENT_INSTRUMENT_TYPE_NOT_ENABLED",
+          "MANUALLY_DISCONNECTED",
+          "OTHER"
+        ],
+        "type": "string",
+        "description": "Reason for disconnection. Only present when \u0060to_status\u0060 is \u0060DISCONNECTED\u0060.\nCorresponds to the \u0060disconnectReason\u0060 field in the [payment instrument resource](/api-reference/payment-instruments/paymentinstrumentsget).\nSee the [Disconnect payment instruments guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument) for how to manage disconnected payment instruments.\n",
+        "example": "REFER_TO_PAYER",
+        "x-ms-enum": {
+          "name": "V001DataResourceDisconnectReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "AUTHORISATION_REMOVED",
+              "name": "AuthorisationRemoved"
+            },
+            {
+              "value": "ACCOUNT_NO_LONGER_VALID",
+              "name": "AccountNoLongerValid"
+            },
+            {
+              "value": "REFER_TO_PAYER",
+              "name": "ReferToPayer"
+            },
+            {
+              "value": "INCORRECT_ACCOUNT_DETAILS",
+              "name": "IncorrectAccountDetails"
+            },
+            {
+              "value": "PAYMENT_INSTRUMENT_TYPE_NOT_ENABLED",
+              "name": "PaymentInstrumentTypeNotEnabled"
+            },
+            {
+              "value": "MANUALLY_DISCONNECTED",
+              "name": "ManuallyDisconnected"
+            },
+            {
+              "value": "OTHER",
+              "name": "Other"
             }
           ]
         }
@@ -74247,8 +74496,8 @@
               "descriptionOfBusiness": {
                 "type": "string",
                 "description": "Deprecated. New integrations should use \u0060industryCategories\u0060. See [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).\n",
-                "example": "IT_DEVELOPMENT",
-                "deprecated": true
+                "deprecated": true,
+                "example": "IT_DEVELOPMENT"
               },
               "webpage": {
                 "type": "string",
@@ -74271,14 +74520,14 @@
               "firstLevelCategory": {
                 "type": "string",
                 "description": "Deprecated. New integrations should use \u0060industryCategories\u0060. See [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).\n\nPopulated only when the profile was classified with the legacy fields, otherwise \u0060null\u0060. Create and update responses return the format you did not send as \u0060null\u0060, only [retrieve a profile](/api-reference/profile/profileget) derives both formats.\n",
-                "example": "CONSULTING_IT_BUSINESS_SERVICES",
-                "deprecated": true
+                "deprecated": true,
+                "example": "CONSULTING_IT_BUSINESS_SERVICES"
               },
               "secondLevelCategory": {
                 "type": "string",
                 "description": "Deprecated. New integrations should use \u0060industryCategories\u0060. See [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).\n\nPopulated only when the profile was classified with the legacy fields, otherwise \u0060null\u0060. Create and update responses return the format you did not send as \u0060null\u0060, only [retrieve a profile](/api-reference/profile/profileget) derives both formats, where it may return \u0060UNMAPPED\u0060 if the \u0060industryCategories\u0060 combination has no legacy equivalent.\n",
-                "example": "IT_DEVELOPMENT",
-                "deprecated": true
+                "deprecated": true,
+                "example": "IT_DEVELOPMENT"
               },
               "industryCategories": {
                 "type": "array",
@@ -83353,6 +83602,89 @@
           }
         }
       }
+    },
+    "payment-instruments#status-change": {
+      "post": {
+        "tags": [
+          "webhook-event",
+          "payment-instruments"
+        ],
+        "summary": "Payment instrument status change",
+        "description": "Triggered when the status of a direct debit payment instrument changes.\n\n* Event type: \u0060payment-instruments#status-change\u0060\n* Profile level subscriptions: Supported\n* Application level subscriptions: Supported\n\nEvents may not be delivered in the order they occurred. Use \u0060data.occurred_at\u0060 to reconcile the order.\nSee the [Event ordering guide](/guides/developer/webhooks/event-ordering) for details.\n\nSee the [Webhooks guide](/guides/developer/webhooks) for setup instructions, signature verification, and best practices.\n\n**Status changes**\n\n* \u0060PENDING\u0060 \u2192 \u0060CONNECTED\u0060: The payment instrument is now active and can be used for direct debit payins.\n* \u0060CONNECTED\u0060 \u2192 \u0060DISCONNECTED\u0060: The payment instrument has been cancelled or revoked. Stop using this payment instrument for payins, inform the customer, and potentially prompt re-authorisation.\n\n**When you receive this event**\n\n* Match \u0060data.resource.id\u0060 to your stored payment instrument.\n* Use \u0060data.to_status\u0060 to process the change in your system.\n* For payment instruments in a \u0060DISCONNECTED\u0060 state, \u0060data.resource.disconnect_reason\u0060 identifies the cause. It corresponds to the \u0060disconnectReason\u0060 field in the payment instrument resource.\n\nTo confirm the current status of a payment instrument at any time, send a [Get payment instrument request](/api-reference/payment-instruments/paymentinstrumentsget).\n",
+        "operationId": "EventPaymentInstrumentsStatusChange",
+        "parameters": [
+          {
+            "description": "RSA-SHA256 signature of the request body, Base64 encoded. Verify this against the [Wise public key](/guides/developer/webhooks/event-handling#requests) to ensure the request is authentic and has not been tampered with.\n",
+            "$ref": "#/components/parameters/x-signature-sha256"
+          },
+          {
+            "description": "Unique identifier for this webhook delivery attempt.",
+            "$ref": "#/components/parameters/x-delivery-id"
+          },
+          {
+            "description": "Present with the value \u0060true\u0060 if this is a test notification sent to verify your callback URL during subscription setup.\n",
+            "$ref": "#/components/parameters/x-test-notification"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventPaymentInstrumentsStatusChangeRequest"
+              },
+              "examples": {
+                "connected": {
+                  "summary": "Connected",
+                  "value": {
+                    "subscription_id": "36f45c7e-e4bf-4342-88fc-ead33500f9b8",
+                    "event_type": "payment-instruments#status-change",
+                    "schema_version": "0.0.1",
+                    "sent_at": "2025-01-19T17:43:23Z",
+                    "data": {
+                      "resource": {
+                        "id": "7f0f9dda-7755-4b4f-bd53-637129291308"
+                      },
+                      "from_status": "PENDING",
+                      "to_status": "CONNECTED",
+                      "occurred_at": "2025-01-19T17:43:22Z"
+                    }
+                  }
+                },
+                "disconnected": {
+                  "summary": "Disconnected",
+                  "value": {
+                    "subscription_id": "36f45c7e-e4bf-4342-88fc-ead33500f9b8",
+                    "event_type": "payment-instruments#status-change",
+                    "schema_version": "0.0.1",
+                    "sent_at": "2025-01-20T14:22:18Z",
+                    "data": {
+                      "resource": {
+                        "id": "7f0f9dda-7755-4b4f-bd53-637129291308",
+                        "disconnect_reason": "REFER_TO_PAYER"
+                      },
+                      "from_status": "CONNECTED",
+                      "to_status": "DISCONNECTED",
+                      "occurred_at": "2025-01-20T14:22:17Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return any \u00602xx\u0060 status to acknowledge receipt of the event.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPaymentInstrumentsStatusChange200Response"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "x-client-original-servers": [
@@ -85266,8 +85598,8 @@
           "type": "string",
           "description": "Payment originator business registration date. Required for certain routes (e.g. to UGX)",
           "format": "date",
-          "example": "2020-01-15",
-          "x-temporal-constraint": "pastOrPresent"
+          "x-temporal-constraint": "pastOrPresent",
+          "example": "2020-01-15"
         },
         "accountDetails": {
           "type": "string",
@@ -87463,6 +87795,35 @@
         }
       }
     },
+    "V001": {
+      "title": "Schema version 0.0.1",
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "#/components/schemas/Value001SchemaVersion"
+        },
+        "subscription_id": {
+          "type": "string",
+          "description": "ID of the webhook subscription that triggered this event.",
+          "format": "uuid",
+          "example": "36f45c7e-e4bf-4342-88fc-ead33500f9b8"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "Event type identifier",
+          "example": "payment-instruments#status-change"
+        },
+        "sent_at": {
+          "type": "string",
+          "description": "Timestamp when the event was sent.",
+          "format": "date-time",
+          "example": "2025-01-19T17:43:23Z"
+        },
+        "data": {
+          "$ref": "#/components/schemas/V001Data"
+        }
+      }
+    },
     "Value429Response": {
       "type": "object"
     },
@@ -89496,7 +89857,12 @@
     "V430DataResourceRecipientAllOf2Address": {
       "type": "object",
       "properties": {
-        "address_lines": {}
+        "address_lines": {
+          "example": [
+            "6 Evergreen Ave",
+            "Brussels"
+          ]
+        }
       }
     },
     "V430DataResourceRecipientAllOf2BankDetails": {
@@ -89513,7 +89879,12 @@
     "V430DataResourceSenderAllOf2Address": {
       "type": "object",
       "properties": {
-        "address_lines": {}
+        "address_lines": {
+          "example": [
+            "10 Evergreen Street",
+            "Brussels"
+          ]
+        }
       }
     },
     "V430DataResourceSenderAllOf2BankDetails": {
@@ -89716,13 +90087,23 @@
     "V430DataResourceRecipientAllOf2BankDetailsAddress": {
       "type": "object",
       "properties": {
-        "address_lines": {}
+        "address_lines": {
+          "example": [
+            "1 Rue de l\u0027Exemple",
+            "Brussels"
+          ]
+        }
       }
     },
     "V430DataResourceSenderAllOf2BankDetailsAddress": {
       "type": "object",
       "properties": {
-        "address_lines": {}
+        "address_lines": {
+          "example": [
+            "10 Musterstrasse",
+            "Frankfurt"
+          ]
+        }
       }
     },
     "OttResponseOneTimeTokenPropertiesChallengesItemAlternativesItem": {
@@ -93294,6 +93675,24 @@
           {
             "value": "4.2.0",
             "name": "Value420"
+          }
+        ]
+      }
+    },
+    "Value001SchemaVersion": {
+      "enum": [
+        "0.0.1"
+      ],
+      "type": "string",
+      "description": "Version of the event schema. Determined by the \u0060schema_version\u0060 on your [webhook subscription](/api-reference/webhook).",
+      "example": "0.0.1",
+      "x-ms-enum": {
+        "name": "Value001SchemaVersion",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "0.0.1",
+            "name": "Value001"
           }
         ]
       }
