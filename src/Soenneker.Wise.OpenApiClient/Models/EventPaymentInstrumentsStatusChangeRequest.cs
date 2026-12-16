@@ -41,7 +41,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public global::Soenneker.Wise.OpenApiClient.Models.V001Data Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.V001Data _explicitNullValueData = default!;
 #endif
-        /// <summary>Event type identifier</summary>
+        /// <summary>The event that occurred in our system (always `payment-instruments#status-change` for this event).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EventType { get => _explicitNullValueEventType; set { _explicitNullValueEventType = value; AdditionalData?.Remove("event_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_type"); else _explicitNullProperties?.Remove("event_type"); } }
@@ -54,7 +54,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <summary>Version of the event schema. Determined by the `schema_version` on your [webhook subscription](/api-reference/webhook).</summary>
         public global::Soenneker.Wise.OpenApiClient.Models.EventPaymentInstrumentsStatusChangeRequest_schema_version? SchemaVersion { get => _explicitNullValueSchemaVersion; set { _explicitNullValueSchemaVersion = value; AdditionalData?.Remove("schema_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema_version"); else _explicitNullProperties?.Remove("schema_version"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.EventPaymentInstrumentsStatusChangeRequest_schema_version? _explicitNullValueSchemaVersion = default!;
-        /// <summary>Timestamp when the event was sent.</summary>
+        /// <summary>ISO 8601 timestamp when webhook was sent.</summary>
         public DateTimeOffset? SentAt { get => _explicitNullValueSentAt; set { _explicitNullValueSentAt = value; AdditionalData?.Remove("sent_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sent_at"); else _explicitNullProperties?.Remove("sent_at"); } }
         private DateTimeOffset? _explicitNullValueSentAt = default!;
         /// <summary>ID of the webhook subscription that triggered this event.</summary>

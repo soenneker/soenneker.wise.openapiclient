@@ -29303,6 +29303,122 @@ webhooks:
                     type: string
                     example: ok
           description: Return any `2xx` status to acknowledge receipt of the event.
+  payment-instruments-payins#status-change:
+    post:
+      operationId: eventPaymentInstrumentsPayinsStatusChange
+      summary: Payment instrument payin status change
+      description: >
+        Triggered when the status of a direct debit payin changes.
+
+
+        * Event type: `payment-instruments-payins#status-change`
+
+        * Profile level subscriptions: Supported
+
+        * Application level subscriptions: Supported
+
+
+        Events may not be delivered in the order they occurred. Use
+        `data.occurred_at` to reconcile the order.
+
+        See the [Event ordering
+        guide](/guides/developer/webhooks/event-ordering) for details.
+
+
+        See the [Webhooks guide](/guides/developer/webhooks) for setup
+        instructions, signature verification, and best practices.
+
+
+        **Status changes**
+
+
+        For example:
+
+
+        * `CONFIRMED` → `SETTLED`: Funds have arrived and you can credit the
+        customer.
+
+        * `PROCESSING` → `FAILED`: The payment failed (insufficient funds, payer
+        dispute, etc). You can trigger a retry flow, notify the customer, or
+        update internal records with the specific `failure_reason`.
+
+
+        See the [Create payin
+        guide](/guides/product/send-money/funding/direct-debit/create-payin#payin-statuses)
+        for the full payin status flow.
+      tags:
+        - webhook-event
+        - payment-instruments
+      parameters:
+        - $ref: '#/components/parameters/x-signature-sha256'
+        - $ref: '#/components/parameters/x-delivery-id'
+        - $ref: '#/components/parameters/x-test-notification'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: Payment Instrument Payin Status Change Event
+              discriminator:
+                propertyName: schema_version
+                mapping:
+                  0.0.1: '#/components/schemas/v0.0.1-2'
+              oneOf:
+                - $ref: '#/components/schemas/v0.0.1-2'
+            examples:
+              processing:
+                summary: Processing
+                value:
+                  subscription_id: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
+                  event_type: payment-instruments-payins#status-change
+                  schema_version: 0.0.1
+                  sent_at: '2025-01-19T10:15:23Z'
+                  data:
+                    resource:
+                      id: 67136333-0b4d-4f72-49bf-24088f687416
+                      payment_instrument_id: 67133810-d4f6-47b4-a948-09b2d8438b43
+                    from_status: null
+                    to_status: PROCESSING
+                    occurred_at: '2025-01-19T10:15:22Z'
+              settled:
+                summary: Settled
+                value:
+                  subscription_id: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
+                  event_type: payment-instruments-payins#status-change
+                  schema_version: 0.0.1
+                  sent_at: '2025-01-22T14:30:46Z'
+                  data:
+                    resource:
+                      id: 67136333-0b4d-4f72-49bf-24088f687416
+                      payment_instrument_id: 67133810-d4f6-47b4-a948-09b2d8438b43
+                    from_status: CONFIRMED
+                    to_status: SETTLED
+                    occurred_at: '2025-01-22T14:30:45Z'
+              failed:
+                summary: Failed
+                value:
+                  subscription_id: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
+                  event_type: payment-instruments-payins#status-change
+                  schema_version: 0.0.1
+                  sent_at: '2025-01-20T16:45:19Z'
+                  data:
+                    resource:
+                      id: 78247444-1c5e-5083-5acf-35199f798c52
+                      payment_instrument_id: 67133810-d4f6-47b4-a948-09b2d8438b43
+                      failure_reason: REFER_TO_PAYER
+                    from_status: PROCESSING
+                    to_status: FAILED
+                    occurred_at: '2025-01-20T16:45:18Z'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+          description: Return any `2xx` status to acknowledge receipt of the event.
 components:
   parameters:
     X-External-Correlation-Id:
@@ -54636,12 +54752,14 @@ components:
           example: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
         event_type:
           type: string
-          description: Event type identifier
+          description: >-
+            The event that occurred in our system (always
+            `payment-instruments#status-change` for this event).
           example: payment-instruments#status-change
         sent_at:
           type: string
           format: date-time
-          description: Timestamp when the event was sent.
+          description: ISO 8601 timestamp when webhook was sent.
           example: '2025-01-19T17:43:23Z'
         data:
           type: object
@@ -54660,12 +54778,15 @@ components:
                 disconnect_reason:
                   type: string
                   description: >
-                    Reason for disconnection. Only present when `to_status` is
-                    `DISCONNECTED`.
+                    Reason for disconnection.
+
+
+                    Only present when `to_status` is `DISCONNECTED`.
 
                     Corresponds to the `disconnectReason` field in the [payment
                     instrument
                     resource](/api-reference/payment-instruments/paymentinstrumentsget).
+
 
                     See the [Disconnect payment instruments
                     guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument)
@@ -54702,8 +54823,107 @@ components:
             occurred_at:
               type: string
               format: date-time
-              description: Timestamp when the status change occurred.
+              description: ISO 8601 timestamp when the status change occurred.
               example: '2025-01-19T17:43:22Z'
+    v0.0.1-2:
+      title: Schema version 0.0.1
+      type: object
+      properties:
+        schema_version:
+          type: string
+          description: >-
+            Version of the event schema. Determined by the `schema_version` on
+            your [webhook subscription](/api-reference/webhook).
+          enum:
+            - 0.0.1
+          example: 0.0.1
+        subscription_id:
+          type: string
+          format: uuid
+          description: ID of the webhook subscription that triggered this event.
+          example: 36f45c7e-e4bf-4342-88fc-ead33500f9b8
+        event_type:
+          type: string
+          description: >-
+            The event that occurred in our system (always
+            `payment-instruments-payins#status-change` for this webhook)
+          example: payment-instruments-payins#status-change
+        sent_at:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when the event was sent.
+          example: '2025-01-22T14:30:46Z'
+        data:
+          type: object
+          description: >-
+            Contains the resource IDs and the from/to statuses related to this
+            event.
+          properties:
+            resource:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: Payin resource identifier.
+                  example: 67136333-0b4d-4f72-49bf-24088f687416
+                payment_instrument_id:
+                  type: string
+                  format: uuid
+                  description: Associated payment instrument identifier.
+                  example: 67133810-d4f6-47b4-a948-09b2d8438b43
+                failure_reason:
+                  type: string
+                  description: >
+                    Reason for failure. Only present when `to_status` is
+                    `FAILED`.
+
+
+                    * `REFER_TO_PAYER`: Customer's bank was unable to process
+                    the direct debit.
+
+                    * `AUTHORISATION_DISPUTED`: Customer disputed authorizing
+                    this payin or specific payin amount.
+
+                    * `PAYMENT_INSTRUMENT_DISCONNECTED`: Associated payment
+                    instrument is no longer active.
+
+                    * `OTHER`: Technical or bank-specific issue.
+
+
+                    See the [Create payin
+                    guide](/guides/product/send-money/funding/direct-debit/create-payin#handling-failed-payins)
+                    for how to handle failed payins.
+                  enum:
+                    - REFER_TO_PAYER
+                    - AUTHORISATION_DISPUTED
+                    - PAYMENT_INSTRUMENT_DISCONNECTED
+                    - OTHER
+                  example: REFER_TO_PAYER
+            from_status:
+              type:
+                - string
+                - 'null'
+              description: Previous status of the payin. Null for new payins.
+              enum:
+                - PROCESSING
+                - CONFIRMED
+                - null
+              example: CONFIRMED
+            to_status:
+              type: string
+              description: New status of the payin.
+              enum:
+                - PROCESSING
+                - CONFIRMED
+                - SETTLED
+                - FAILED
+              example: SETTLED
+            occurred_at:
+              type: string
+              format: date-time
+              description: ISO 8601 timestamp when the status change occurred.
+              example: '2025-01-22T14:30:45Z'
   examples:
     missing-submission-data:
       summary: 'Select a requirement type: Missing submission data'

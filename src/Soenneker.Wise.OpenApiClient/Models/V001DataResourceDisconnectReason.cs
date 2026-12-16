@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Wise.OpenApiClient.Models
 {
-    /// <summary>Reason for disconnection. Only present when `to_status` is `DISCONNECTED`.Corresponds to the `disconnectReason` field in the [payment instrument resource](/api-reference/payment-instruments/paymentinstrumentsget).See the [Disconnect payment instruments guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument) for how to manage disconnected payment instruments.</summary>
+    /// <summary>Reason for disconnection.Only present when `to_status` is `DISCONNECTED`.Corresponds to the `disconnectReason` field in the [payment instrument resource](/api-reference/payment-instruments/paymentinstrumentsget).See the [Disconnect payment instruments guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument) for how to manage disconnected payment instruments.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum V001DataResourceDisconnectReason
     {

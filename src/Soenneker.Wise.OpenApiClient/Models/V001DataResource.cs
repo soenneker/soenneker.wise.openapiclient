@@ -25,7 +25,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Reason for disconnection. Only present when `to_status` is `DISCONNECTED`.Corresponds to the `disconnectReason` field in the [payment instrument resource](/api-reference/payment-instruments/paymentinstrumentsget).See the [Disconnect payment instruments guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument) for how to manage disconnected payment instruments.</summary>
+        /// <summary>Reason for disconnection.Only present when `to_status` is `DISCONNECTED`.Corresponds to the `disconnectReason` field in the [payment instrument resource](/api-reference/payment-instruments/paymentinstrumentsget).See the [Disconnect payment instruments guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument) for how to manage disconnected payment instruments.</summary>
         public global::Soenneker.Wise.OpenApiClient.Models.V001DataResourceDisconnectReason? DisconnectReason { get => _explicitNullValueDisconnectReason; set { _explicitNullValueDisconnectReason = value; AdditionalData?.Remove("disconnect_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disconnect_reason"); else _explicitNullProperties?.Remove("disconnect_reason"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.V001DataResourceDisconnectReason? _explicitNullValueDisconnectReason = default!;
         /// <summary>Payment instrument identifier.</summary>

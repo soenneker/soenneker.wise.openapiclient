@@ -40,7 +40,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         public global::Soenneker.Wise.OpenApiClient.Models.V001DataFromStatus FromStatus { get => _explicitNullValueFromStatus; set { _explicitNullValueFromStatus = value; AdditionalData?.Remove("from_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("from_status"); else _explicitNullProperties?.Remove("from_status"); } }
         private global::Soenneker.Wise.OpenApiClient.Models.V001DataFromStatus _explicitNullValueFromStatus = default!;
 #endif
-        /// <summary>Timestamp when the status change occurred.</summary>
+        /// <summary>ISO 8601 timestamp when the status change occurred.</summary>
         public DateTimeOffset? OccurredAt { get => _explicitNullValueOccurredAt; set { _explicitNullValueOccurredAt = value; AdditionalData?.Remove("occurred_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("occurred_at"); else _explicitNullProperties?.Remove("occurred_at"); } }
         private DateTimeOffset? _explicitNullValueOccurredAt = default!;
         /// <summary>The resource property</summary>

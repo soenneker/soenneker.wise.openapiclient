@@ -46136,12 +46136,33 @@
           },
           "occurred_at": {
             "type": "string",
-            "description": "Timestamp when the status change occurred.",
+            "description": "ISO 8601 timestamp when the status change occurred.",
             "format": "date-time",
             "example": "2025-01-19T17:43:22Z"
           }
         },
         "description": "Contains the resource ID and the from/to statuses related to this event."
+      },
+      "V0012Data": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/V0012DataResource"
+          },
+          "from_status": {
+            "$ref": "#/components/schemas/V0012DataFromStatus"
+          },
+          "to_status": {
+            "$ref": "#/components/schemas/V0012DataToStatus"
+          },
+          "occurred_at": {
+            "type": "string",
+            "description": "ISO 8601 timestamp when the status change occurred.",
+            "format": "date-time",
+            "example": "2025-01-22T14:30:45Z"
+          }
+        },
+        "description": "Contains the resource IDs and the from/to statuses related to this event."
       },
       "AddressRequirementsResponseItemFieldsItem": {
         "type": "object",
@@ -50806,6 +50827,26 @@
           },
           "disconnect_reason": {
             "$ref": "#/components/schemas/V001DataResourceDisconnectReason"
+          }
+        }
+      },
+      "V0012DataResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Payin resource identifier.",
+            "format": "uuid",
+            "example": "67136333-0b4d-4f72-49bf-24088f687416"
+          },
+          "payment_instrument_id": {
+            "type": "string",
+            "description": "Associated payment instrument identifier.",
+            "format": "uuid",
+            "example": "67133810-d4f6-47b4-a948-09b2d8438b43"
+          },
+          "failure_reason": {
+            "$ref": "#/components/schemas/V0012DataResourceFailureReason"
           }
         }
       },
@@ -60368,12 +60409,12 @@
           },
           "event_type": {
             "type": "string",
-            "description": "Event type identifier",
+            "description": "The event that occurred in our system (always \u0060payment-instruments#status-change\u0060 for this event).",
             "example": "payment-instruments#status-change"
           },
           "sent_at": {
             "type": "string",
-            "description": "Timestamp when the event was sent.",
+            "description": "ISO 8601 timestamp when webhook was sent.",
             "format": "date-time",
             "example": "2025-01-19T17:43:23Z"
           },
@@ -60393,6 +60434,68 @@
         }
       },
       "EventPaymentInstrumentsStatusChange200Response": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok"
+          }
+        }
+      },
+      "EventPaymentInstrumentsPayinsStatusChangeRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "0.0.1"
+            ],
+            "type": "string",
+            "description": "Version of the event schema. Determined by the \u0060schema_version\u0060 on your [webhook subscription](/api-reference/webhook).",
+            "example": "0.0.1",
+            "x-ms-enum": {
+              "name": "SchemaVersion",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "0.0.1",
+                  "name": "Value001"
+                }
+              ]
+            }
+          },
+          "subscription_id": {
+            "type": "string",
+            "description": "ID of the webhook subscription that triggered this event.",
+            "format": "uuid",
+            "example": "36f45c7e-e4bf-4342-88fc-ead33500f9b8"
+          },
+          "event_type": {
+            "type": "string",
+            "description": "The event that occurred in our system (always \u0060payment-instruments-payins#status-change\u0060 for this webhook)",
+            "example": "payment-instruments-payins#status-change"
+          },
+          "sent_at": {
+            "type": "string",
+            "description": "ISO 8601 timestamp when the event was sent.",
+            "format": "date-time",
+            "example": "2025-01-22T14:30:46Z"
+          },
+          "data": {
+            "$ref": "#/components/schemas/V0012Data"
+          }
+        },
+        "required": [
+          "schema_version"
+        ],
+        "title": "Payment Instrument Payin Status Change Event",
+        "x-client-original-discriminator": {
+          "propertyName": "schema_version",
+          "mapping": {
+            "0.0.1": "#/components/schemas/V0012"
+          }
+        }
+      },
+      "EventPaymentInstrumentsPayinsStatusChange200Response": {
         "type": "object",
         "properties": {
           "status": {
@@ -68799,6 +68902,71 @@
           ]
         }
       },
+      "V0012DataFromStatus": {
+        "description": "Previous status of the payin. Null for new payins.",
+        "example": "CONFIRMED",
+        "anyOf": [
+          {
+            "enum": [
+              "PROCESSING",
+              "CONFIRMED"
+            ],
+            "type": "string",
+            "description": "Previous status of the payin. Null for new payins.",
+            "example": "CONFIRMED",
+            "x-ms-enum": {
+              "name": "V0012DataFromStatus",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "PROCESSING",
+                  "name": "Processing"
+                },
+                {
+                  "value": "CONFIRMED",
+                  "name": "Confirmed"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "V0012DataToStatus": {
+        "enum": [
+          "PROCESSING",
+          "CONFIRMED",
+          "SETTLED",
+          "FAILED"
+        ],
+        "type": "string",
+        "description": "New status of the payin.",
+        "example": "SETTLED",
+        "x-ms-enum": {
+          "name": "V0012DataToStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PROCESSING",
+              "name": "Processing"
+            },
+            {
+              "value": "CONFIRMED",
+              "name": "Confirmed"
+            },
+            {
+              "value": "SETTLED",
+              "name": "Settled"
+            },
+            {
+              "value": "FAILED",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
       "NonUsCitizenSsnUnavailableReason": {
         "enum": [
           "NON_US_CITIZEN"
@@ -69845,7 +70013,7 @@
           "OTHER"
         ],
         "type": "string",
-        "description": "Reason for disconnection. Only present when \u0060to_status\u0060 is \u0060DISCONNECTED\u0060.\nCorresponds to the \u0060disconnectReason\u0060 field in the [payment instrument resource](/api-reference/payment-instruments/paymentinstrumentsget).\nSee the [Disconnect payment instruments guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument) for how to manage disconnected payment instruments.\n",
+        "description": "Reason for disconnection.\n\nOnly present when \u0060to_status\u0060 is \u0060DISCONNECTED\u0060.\nCorresponds to the \u0060disconnectReason\u0060 field in the [payment instrument resource](/api-reference/payment-instruments/paymentinstrumentsget).\n\nSee the [Disconnect payment instruments guide](/guides/product/send-money/funding/direct-debit/disconnect-payment-instrument) for how to manage disconnected payment instruments.\n",
         "example": "REFER_TO_PAYER",
         "x-ms-enum": {
           "name": "V001DataResourceDisconnectReason",
@@ -69874,6 +70042,39 @@
             {
               "value": "MANUALLY_DISCONNECTED",
               "name": "ManuallyDisconnected"
+            },
+            {
+              "value": "OTHER",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "V0012DataResourceFailureReason": {
+        "enum": [
+          "REFER_TO_PAYER",
+          "AUTHORISATION_DISPUTED",
+          "PAYMENT_INSTRUMENT_DISCONNECTED",
+          "OTHER"
+        ],
+        "type": "string",
+        "description": "Reason for failure. Only present when \u0060to_status\u0060 is \u0060FAILED\u0060.\n\n* \u0060REFER_TO_PAYER\u0060: Customer\u0027s bank was unable to process the direct debit.\n* \u0060AUTHORISATION_DISPUTED\u0060: Customer disputed authorizing this payin or specific payin amount.\n* \u0060PAYMENT_INSTRUMENT_DISCONNECTED\u0060: Associated payment instrument is no longer active.\n* \u0060OTHER\u0060: Technical or bank-specific issue.\n\nSee the [Create payin guide](/guides/product/send-money/funding/direct-debit/create-payin#handling-failed-payins) for how to handle failed payins.\n",
+        "example": "REFER_TO_PAYER",
+        "x-ms-enum": {
+          "name": "V0012DataResourceFailureReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "REFER_TO_PAYER",
+              "name": "ReferToPayer"
+            },
+            {
+              "value": "AUTHORISATION_DISPUTED",
+              "name": "AuthorisationDisputed"
+            },
+            {
+              "value": "PAYMENT_INSTRUMENT_DISCONNECTED",
+              "name": "PaymentInstrumentDisconnected"
             },
             {
               "value": "OTHER",
@@ -83685,6 +83886,109 @@
           }
         }
       }
+    },
+    "payment-instruments-payins#status-change": {
+      "post": {
+        "tags": [
+          "webhook-event",
+          "payment-instruments"
+        ],
+        "summary": "Payment instrument payin status change",
+        "description": "Triggered when the status of a direct debit payin changes.\n\n* Event type: \u0060payment-instruments-payins#status-change\u0060\n* Profile level subscriptions: Supported\n* Application level subscriptions: Supported\n\nEvents may not be delivered in the order they occurred. Use \u0060data.occurred_at\u0060 to reconcile the order.\nSee the [Event ordering guide](/guides/developer/webhooks/event-ordering) for details.\n\nSee the [Webhooks guide](/guides/developer/webhooks) for setup instructions, signature verification, and best practices.\n\n**Status changes**\n\nFor example:\n\n* \u0060CONFIRMED\u0060 \u2192 \u0060SETTLED\u0060: Funds have arrived and you can credit the customer.\n* \u0060PROCESSING\u0060 \u2192 \u0060FAILED\u0060: The payment failed (insufficient funds, payer dispute, etc). You can trigger a retry flow, notify the customer, or update internal records with the specific \u0060failure_reason\u0060.\n\nSee the [Create payin guide](/guides/product/send-money/funding/direct-debit/create-payin#payin-statuses) for the full payin status flow.\n",
+        "operationId": "EventPaymentInstrumentsPayinsStatusChange",
+        "parameters": [
+          {
+            "description": "RSA-SHA256 signature of the request body, Base64 encoded. Verify this against the [Wise public key](/guides/developer/webhooks/event-handling#requests) to ensure the request is authentic and has not been tampered with.\n",
+            "$ref": "#/components/parameters/x-signature-sha256"
+          },
+          {
+            "description": "Unique identifier for this webhook delivery attempt.",
+            "$ref": "#/components/parameters/x-delivery-id"
+          },
+          {
+            "description": "Present with the value \u0060true\u0060 if this is a test notification sent to verify your callback URL during subscription setup.\n",
+            "$ref": "#/components/parameters/x-test-notification"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventPaymentInstrumentsPayinsStatusChangeRequest"
+              },
+              "examples": {
+                "processing": {
+                  "summary": "Processing",
+                  "value": {
+                    "subscription_id": "36f45c7e-e4bf-4342-88fc-ead33500f9b8",
+                    "event_type": "payment-instruments-payins#status-change",
+                    "schema_version": "0.0.1",
+                    "sent_at": "2025-01-19T10:15:23Z",
+                    "data": {
+                      "resource": {
+                        "id": "67136333-0b4d-4f72-49bf-24088f687416",
+                        "payment_instrument_id": "67133810-d4f6-47b4-a948-09b2d8438b43"
+                      },
+                      "from_status": null,
+                      "to_status": "PROCESSING",
+                      "occurred_at": "2025-01-19T10:15:22Z"
+                    }
+                  }
+                },
+                "settled": {
+                  "summary": "Settled",
+                  "value": {
+                    "subscription_id": "36f45c7e-e4bf-4342-88fc-ead33500f9b8",
+                    "event_type": "payment-instruments-payins#status-change",
+                    "schema_version": "0.0.1",
+                    "sent_at": "2025-01-22T14:30:46Z",
+                    "data": {
+                      "resource": {
+                        "id": "67136333-0b4d-4f72-49bf-24088f687416",
+                        "payment_instrument_id": "67133810-d4f6-47b4-a948-09b2d8438b43"
+                      },
+                      "from_status": "CONFIRMED",
+                      "to_status": "SETTLED",
+                      "occurred_at": "2025-01-22T14:30:45Z"
+                    }
+                  }
+                },
+                "failed": {
+                  "summary": "Failed",
+                  "value": {
+                    "subscription_id": "36f45c7e-e4bf-4342-88fc-ead33500f9b8",
+                    "event_type": "payment-instruments-payins#status-change",
+                    "schema_version": "0.0.1",
+                    "sent_at": "2025-01-20T16:45:19Z",
+                    "data": {
+                      "resource": {
+                        "id": "78247444-1c5e-5083-5acf-35199f798c52",
+                        "payment_instrument_id": "67133810-d4f6-47b4-a948-09b2d8438b43",
+                        "failure_reason": "REFER_TO_PAYER"
+                      },
+                      "from_status": "PROCESSING",
+                      "to_status": "FAILED",
+                      "occurred_at": "2025-01-20T16:45:18Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return any \u00602xx\u0060 status to acknowledge receipt of the event.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPaymentInstrumentsPayinsStatusChange200Response"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "x-client-original-servers": [
@@ -87810,17 +88114,46 @@
         },
         "event_type": {
           "type": "string",
-          "description": "Event type identifier",
+          "description": "The event that occurred in our system (always \u0060payment-instruments#status-change\u0060 for this event).",
           "example": "payment-instruments#status-change"
         },
         "sent_at": {
           "type": "string",
-          "description": "Timestamp when the event was sent.",
+          "description": "ISO 8601 timestamp when webhook was sent.",
           "format": "date-time",
           "example": "2025-01-19T17:43:23Z"
         },
         "data": {
           "$ref": "#/components/schemas/V001Data"
+        }
+      }
+    },
+    "V0012": {
+      "title": "Schema version 0.0.1",
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "$ref": "#/components/schemas/Value001SchemaVersion"
+        },
+        "subscription_id": {
+          "type": "string",
+          "description": "ID of the webhook subscription that triggered this event.",
+          "format": "uuid",
+          "example": "36f45c7e-e4bf-4342-88fc-ead33500f9b8"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "The event that occurred in our system (always \u0060payment-instruments-payins#status-change\u0060 for this webhook)",
+          "example": "payment-instruments-payins#status-change"
+        },
+        "sent_at": {
+          "type": "string",
+          "description": "ISO 8601 timestamp when the event was sent.",
+          "format": "date-time",
+          "example": "2025-01-22T14:30:46Z"
+        },
+        "data": {
+          "$ref": "#/components/schemas/V0012Data"
         }
       }
     },
