@@ -15215,302 +15215,6 @@
             "ClientCredentialsToken": []
           }
         ]
-      },
-      "get": {
-        "tags": [
-          "case-files"
-        ],
-        "summary": "List files",
-        "description": "Returns a paginated list of metadata for files uploaded.\nUse \u0060profileId\u0060 to retrieve files for a specific profile.\nIf omitted, returns files across all profiles.\n",
-        "operationId": "CaseFileList",
-        "parameters": [
-          {
-            "name": "pageNumber",
-            "in": "query",
-            "description": "The page number to retrieve. Must be at least \u00601\u0060.",
-            "schema": {
-              "minimum": 1,
-              "type": "integer",
-              "format": "int32",
-              "default": 1
-            },
-            "example": 1
-          },
-          {
-            "name": "pageSize",
-            "in": "query",
-            "description": "The maximum number of files to return per page. Between \u00601\u0060 and \u0060100\u0060.",
-            "schema": {
-              "maximum": 100,
-              "minimum": 1,
-              "type": "integer",
-              "format": "int32",
-              "default": 100
-            },
-            "example": 2
-          },
-          {
-            "name": "profileId",
-            "in": "query",
-            "description": "Filter files by profile ID.\nOmit this parameter to retrieve files across all profiles.\n",
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            },
-            "example": 14556049
-          },
-          {
-            "description": "Optional UUID for correlating requests across systems. If provided, Wise echoes it back in the response. Maximum 36 characters. [Learn more](/guides/developer/headers/correlation-id).\n",
-            "$ref": "#/components/parameters/X-External-Correlation-Id"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Paginated list of files",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FileListResponse"
-                },
-                "example": {
-                  "files": [
-                    {
-                      "profileId": 14556049,
-                      "fileId": "a1b2c3d4-e5f6-4789-abcd-ef1234567890",
-                      "fileName": "company-registration.pdf",
-                      "createdAt": "2026-09-30T10:00:00.123",
-                      "purpose": "GENERAL"
-                    },
-                    {
-                      "profileId": 14556049,
-                      "fileId": "b2c3d4e5-f6a7-4890-bcde-f12345678901",
-                      "fileName": "identity-document.png",
-                      "createdAt": "2026-09-29T10:00:00.123",
-                      "purpose": "GENERAL"
-                    }
-                  ],
-                  "totalFiles": 5
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request - validation failed",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FileListValidationError"
-                },
-                "examples": {
-                  "pageNumberTooSmall": {
-                    "summary": "Page number is less than 1",
-                    "value": {
-                      "type": "/errors/types/validation",
-                      "title": "Validation Error",
-                      "status": 400,
-                      "instance": "/cases/files",
-                      "errors": [
-                        {
-                          "code": "parameter_invalid",
-                          "ref": "pageNumber",
-                          "detail": "Page number must be greater than or equal to 1"
-                        }
-                      ]
-                    }
-                  },
-                  "pageSizeTooSmall": {
-                    "summary": "Page size is less than 1",
-                    "value": {
-                      "type": "/errors/types/validation",
-                      "title": "Validation Error",
-                      "status": 400,
-                      "instance": "/cases/files",
-                      "errors": [
-                        {
-                          "code": "parameter_invalid",
-                          "ref": "pageSize",
-                          "detail": "Page size must be greater than or equal to 1"
-                        }
-                      ]
-                    }
-                  },
-                  "pageSizeTooLarge": {
-                    "summary": "Page size exceeds 100",
-                    "value": {
-                      "type": "/errors/types/validation",
-                      "title": "Validation Error",
-                      "status": 400,
-                      "instance": "/cases/files",
-                      "errors": [
-                        {
-                          "code": "parameter_invalid",
-                          "ref": "pageSize",
-                          "detail": "Page size must be less than or equal to 100"
-                        }
-                      ]
-                    }
-                  },
-                  "profileNotConnected": {
-                    "summary": "Profile is not associated with Partner",
-                    "value": {
-                      "type": "/errors/types/validation",
-                      "title": "Validation Error",
-                      "status": 400,
-                      "instance": "/cases/files",
-                      "errors": [
-                        {
-                          "code": "parameter_invalid",
-                          "ref": "profileId",
-                          "detail": "Profile does not belong to Partner"
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - missing or invalid authentication",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error401Unauthorized2"
-                },
-                "example": {
-                  "type": "/errors/types/access",
-                  "title": "Unauthorized",
-                  "status": 401,
-                  "detail": "Authentication required"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden - insufficient permissions",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error403Forbidden2"
-                },
-                "example": {
-                  "type": "/errors/types/access",
-                  "title": "Forbidden",
-                  "status": 403,
-                  "detail": "Unauthorized",
-                  "code": "forbidden"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limit exceeded. Retry after the number of seconds specified in the \u0060Retry-After\u0060 header.",
-            "headers": {
-              "Retry-After": {
-                "description": "Number of seconds to wait before retrying the request.",
-                "schema": {
-                  "type": "integer"
-                },
-                "example": 5
-              },
-              "X-Rate-Limited-By": {
-                "description": "Identifies the rate limiter that triggered the 429 response.",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "wise-public-api"
-              },
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Value429ResponseContentError"
-                }
-              }
-            },
-            "x-global": true
-          },
-          "500": {
-            "description": "Internal server error",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse2"
-                },
-                "example": {
-                  "type": "/errors/types/internal",
-                  "title": "Internal Server Error",
-                  "status": 500,
-                  "detail": "An unexpected error occurred. Please try again later.",
-                  "instance": "/cases/files"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "ClientCredentialsToken": []
-          }
-        ],
-        "x-codeSamples": [
-          {
-            "lang": "bash",
-            "label": "cURL",
-            "source": "curl -X GET \u0022https://api.wise.com/2027Q1/cases/files\u0022 \\\n  -H \u0022Authorization: Bearer YOUR_API_TOKEN\u0022\n"
-          },
-          {
-            "lang": "bash",
-            "label": "cURL - Filter by profile",
-            "source": "curl -X GET \u0022https://api.wise.com/2027Q1/cases/files?pageNumber=1\u0026pageSize=2\u0026profileId=14556049\u0022 \\\n  -H \u0022Authorization: Bearer YOUR_API_TOKEN\u0022\n"
-          }
-        ]
       }
     },
     "/profiles/{profileId}/payin-sessions/{payinSessionId}/paynow": {
@@ -16207,279 +15911,6 @@
         "security": [
           {
             "UserToken": []
-          }
-        ]
-      }
-    },
-    "/business-registry/lookup": {
-      "get": {
-        "tags": [
-          "business-search"
-        ],
-        "summary": "Look up a business by registration number",
-        "description": "Looks up a business by its registration number, and returns its details, directors and ultimate beneficial owners (UBOs) in one call.\n\nYou can only look up a business by its registration number. Searching by business name is not supported.\n\nUse the response to prefill the business profile, directors and UBOs when you [create a business profile](/api-reference/profile/profilebusinesscreatev3) and [add the directors](/api-reference/profile/profiledirectorcreate) and [UBOs](/api-reference/profile/profileubocreate).\n\nDirectors and UBOs are looked up separately from the business, so a business can be found even when its directors or UBOs can\u0027t be looked up. Check \u0060individuals\u0060 on \u0060directors\u0060 and \u0060ubos\u0060 before you use them: an empty list means none were found, and an omitted list means they couldn\u0027t be looked up.\n\nBusiness lookup is currently only available for businesses registered in the United Kingdom (\u0060GB\u0060).\n\nFor how lookup works and how to handle each response, see the [Business lookup guide](/guides/product/account-setup/customer-onboarding/business-registry-lookup).\n",
-        "operationId": "LookupBusinessRegistry",
-        "parameters": [
-          {
-            "name": "country",
-            "in": "query",
-            "description": "Country where the business is registered, as an ISO 3166-1 alpha-2 code, such as \u0060GB\u0060. Alpha-3 codes, such as \u0060GBR\u0060, are rejected.\n",
-            "required": true,
-            "schema": {
-              "maxLength": 2,
-              "minLength": 2,
-              "type": "string",
-              "example": "GB"
-            }
-          },
-          {
-            "name": "registrationNumber",
-            "in": "query",
-            "description": "Registration number of the business, such as a UK company number. Send it exactly as it was issued, including leading zeros and letter prefixes.\n",
-            "required": true,
-            "schema": {
-              "minLength": 1,
-              "type": "string",
-              "example": "09876543"
-            }
-          },
-          {
-            "description": "Optional UUID for correlating requests across systems. If provided, Wise echoes it back in the response. Maximum 36 characters. [Learn more](/guides/developer/headers/correlation-id).\n",
-            "$ref": "#/components/parameters/X-External-Correlation-Id"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The business was found. Returns the business, its directors and its UBOs.",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LookupBusinessRegistry200Response"
-                },
-                "examples": {
-                  "gb-business-with-directors-and-ubos": {
-                    "summary": "UK business with directors and a corporate UBO",
-                    "value": {
-                      "business": {
-                        "businessName": "Wise Limited",
-                        "registrationNumber": "13211214",
-                        "companyType": "LIMITED",
-                        "companyFullDescription": "Activities of financial services holding companies",
-                        "incorporationDate": "2021-02-18",
-                        "address": {
-                          "addressFirstLine": "1st Floor Worship Square 65 Clifton Street",
-                          "city": "London",
-                          "postCode": "EC2A 4JE",
-                          "countryCode": "GBR"
-                        },
-                        "industryCategories": [
-                          "HOLDING_COMPANIES"
-                        ]
-                      },
-                      "directors": {
-                        "totalCountIncludingCompanies": 2,
-                        "individuals": [
-                          {
-                            "firstName": "Kristo",
-                            "lastName": "KAARMANN",
-                            "dateOfBirthMonth": 8,
-                            "dateOfBirthYear": 1980,
-                            "countryOfResidence": "GBR"
-                          },
-                          {
-                            "firstName": "Emmanuel Francois Jean-Claude Laurent",
-                            "lastName": "THOMASSIN",
-                            "dateOfBirthMonth": 3,
-                            "dateOfBirthYear": 1969,
-                            "countryOfResidence": "GBR"
-                          }
-                        ]
-                      },
-                      "ubos": {
-                        "totalCountIncludingCompanies": 1,
-                        "individuals": []
-                      }
-                    }
-                  },
-                  "business-without-ubos": {
-                    "summary": "Business found, UBOs couldn\u0027t be looked up",
-                    "value": {
-                      "business": {
-                        "businessName": "Kestrel Lane Consulting Ltd",
-                        "registrationNumber": "SC654321",
-                        "address": {
-                          "addressFirstLine": "3 Placeholder Street",
-                          "city": "Glasgow",
-                          "postCode": "G1 1XX",
-                          "countryCode": "GBR"
-                        }
-                      },
-                      "directors": {
-                        "totalCountIncludingCompanies": 1,
-                        "individuals": [
-                          {
-                            "firstName": "RILEY",
-                            "lastName": "BROOKS",
-                            "dateOfBirthMonth": 7,
-                            "dateOfBirthYear": 1990,
-                            "countryOfResidence": "GBR"
-                          }
-                        ]
-                      },
-                      "ubos": {}
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The request is invalid. \u0060registrationNumber\u0060 is blank, or \u0060country\u0060 is not a valid ISO 3166-1 alpha-2 code. Check \u0060errors\u0060 to see which parameter to correct.\n\nIf \u0060country\u0060 or \u0060registrationNumber\u0060 is missing, the response body is \u0060{\u0022message\u0022: \u0022Could not deserialize input\u0022, \u0022error\u0022: \u0022malformed_request\u0022}\u0060 instead.\n",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemValidation"
-                },
-                "example": {
-                  "type": "/errors/types/validation",
-                  "title": "Bad Request",
-                  "status": 400,
-                  "errors": [
-                    {
-                      "code": "parameter_invalid_empty",
-                      "detail": "registrationNumber must not be blank.",
-                      "ref": "registrationNumber"
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The access token is missing or invalid.",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            }
-          },
-          "403": {
-            "description": "Your client is not permitted to use business lookup. Contact your account team to get access.",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            }
-          },
-          "404": {
-            "description": "No business with the registration number was found for the country. Check the registration number and country, and try again.\n",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDomain"
-                },
-                "example": {
-                  "type": "/errors/types/domain",
-                  "title": "Not Found",
-                  "status": 404,
-                  "code": "resource_not_found",
-                  "detail": "No business with company number 09876543 was found in the GB registry."
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Business lookup is not available for the country. Collect the business details from your customer instead.\n",
-            "headers": {
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/problem\u002Bjson": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDomain"
-                },
-                "example": {
-                  "type": "/errors/types/domain",
-                  "title": "Unprocessable Content",
-                  "status": 422,
-                  "code": "operation_not_supported",
-                  "detail": "Registry lookup is not available for DE."
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limit exceeded. Retry after the number of seconds specified in the \u0060Retry-After\u0060 header.",
-            "headers": {
-              "Retry-After": {
-                "description": "Number of seconds to wait before retrying the request.",
-                "schema": {
-                  "type": "integer"
-                },
-                "example": 5
-              },
-              "X-Rate-Limited-By": {
-                "description": "Identifies the rate limiter that triggered the 429 response.",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "wise-public-api"
-              },
-              "X-External-Correlation-Id": {
-                "$ref": "#/components/headers/X-External-Correlation-Id"
-              },
-              "x-trace-id": {
-                "$ref": "#/components/headers/x-trace-id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Value429ResponseContentError"
-                }
-              }
-            },
-            "x-global": true
-          }
-        },
-        "security": [
-          {
-            "ClientCredentialsToken": []
           }
         ]
       }
@@ -35090,241 +34521,6 @@
           "code": "operation_not_supported"
         }
       },
-      "ListedFile": {
-        "required": [
-          "profileId",
-          "fileId",
-          "fileName",
-          "createdAt",
-          "purpose"
-        ],
-        "type": "object",
-        "properties": {
-          "profileId": {
-            "type": "integer",
-            "description": "The ID of the profile this file belongs to.",
-            "format": "int64",
-            "example": 14556049
-          },
-          "fileId": {
-            "maxLength": 36,
-            "minLength": 36,
-            "type": "string",
-            "description": "Unique identifier of the uploaded file.",
-            "format": "uuid",
-            "example": "a1b2c3d4-e5f6-4789-abcd-ef1234567890"
-          },
-          "fileName": {
-            "maxLength": 128,
-            "type": "string",
-            "description": "The name of the uploaded file.",
-            "example": "company-registration.pdf"
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "Timestamp when the file was uploaded.\nFormat: ISO 8601 datetime without timezone (server timezone is UTC).\n",
-            "example": "2026-09-30T10:00:00.123"
-          },
-          "purpose": {
-            "$ref": "#/components/schemas/GeneralPurpose"
-          }
-        },
-        "description": "Metadata for an uploaded file."
-      },
-      "FileListResponse": {
-        "required": [
-          "files",
-          "totalFiles"
-        ],
-        "type": "object",
-        "properties": {
-          "files": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ListedFile"
-            },
-            "description": "Collection of file metadata for the requested page. Ordered by \u0060createdAt\u0060 descending and then \u0060fileId\u0060 descending.\n"
-          },
-          "totalFiles": {
-            "minimum": 0,
-            "type": "integer",
-            "description": "Total number of files across all pages.",
-            "format": "int64",
-            "example": 3
-          }
-        },
-        "description": "A page of files uploaded by your application and the total number of matching files."
-      },
-      "ErrorResponse2": {
-        "title": "Error Response",
-        "required": [
-          "type",
-          "title",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "A URI reference that identifies the error type.\n\nCommon types:\n- \u0060/errors/types/validation\u0060 - Request validation failed\n- \u0060/errors/types/access\u0060 - Authentication or authorization error\n- \u0060/errors/types/domain\u0060 - Domain-specific business rule violation\n",
-            "example": "/errors/types/validation"
-          },
-          "title": {
-            "type": "string",
-            "description": "A short, human-readable summary of the error type.",
-            "example": "Validation Error"
-          },
-          "status": {
-            "type": "integer",
-            "description": "The HTTP status code.",
-            "example": 400
-          },
-          "detail": {
-            "type": "string",
-            "description": "A human-readable explanation specific to this occurrence of the error.",
-            "example": "Unauthorized"
-          },
-          "instance": {
-            "type": "string",
-            "description": "The request path that caused the error.",
-            "example": "/cases/files"
-          },
-          "code": {
-            "type": "string",
-            "description": "A machine-readable error code for domain errors.",
-            "example": "forbidden"
-          }
-        },
-        "description": "Standard error response structure following RFC 7807 Problem Details.\n\nAll error responses include a \u0060type\u0060 URI identifying the error category,\na human-readable \u0060title\u0060, and the HTTP \u0060status\u0060 code.\n"
-      },
-      "FileListValidationError": {
-        "required": [
-          "type",
-          "title",
-          "status",
-          "errors"
-        ],
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "A URI reference that identifies the error type.\n\nCommon types:\n- \u0060/errors/types/validation\u0060 - Request validation failed\n- \u0060/errors/types/access\u0060 - Authentication or authorization error\n- \u0060/errors/types/domain\u0060 - Domain-specific business rule violation\n",
-            "example": "/errors/types/validation"
-          },
-          "title": {
-            "type": "string",
-            "description": "A short, human-readable summary of the error type.",
-            "example": "Validation Error"
-          },
-          "status": {
-            "type": "integer",
-            "description": "The HTTP status code.",
-            "example": 400
-          },
-          "detail": {
-            "type": "string",
-            "description": "A human-readable explanation specific to this occurrence of the error.",
-            "example": "Unauthorized"
-          },
-          "instance": {
-            "type": "string",
-            "description": "The request path that caused the error.",
-            "example": "/cases/files"
-          },
-          "code": {
-            "type": "string",
-            "description": "A machine-readable error code for domain errors.",
-            "example": "forbidden"
-          },
-          "errors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FileListValidationErrorFileListValidationError400ErrorsItem"
-            },
-            "description": "List of query parameter validation errors."
-          }
-        }
-      },
-      "Error401Unauthorized2": {
-        "required": [
-          "type",
-          "title",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "A URI reference that identifies the error type.\n\nCommon types:\n- \u0060/errors/types/validation\u0060 - Request validation failed\n- \u0060/errors/types/access\u0060 - Authentication or authorization error\n- \u0060/errors/types/domain\u0060 - Domain-specific business rule violation\n",
-            "example": "/errors/types/validation"
-          },
-          "title": {
-            "type": "string",
-            "description": "A short, human-readable summary of the error type.",
-            "example": "Validation Error"
-          },
-          "status": {
-            "type": "integer",
-            "description": "The HTTP status code.",
-            "example": 400
-          },
-          "detail": {
-            "type": "string",
-            "description": "A human-readable explanation specific to this occurrence of the error.",
-            "example": "Unauthorized"
-          },
-          "instance": {
-            "type": "string",
-            "description": "The request path that caused the error.",
-            "example": "/cases/files"
-          },
-          "code": {
-            "type": "string",
-            "description": "A machine-readable error code for domain errors.",
-            "example": "forbidden"
-          }
-        }
-      },
-      "Error403Forbidden2": {
-        "required": [
-          "type",
-          "title",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "A URI reference that identifies the error type.\n\nCommon types:\n- \u0060/errors/types/validation\u0060 - Request validation failed\n- \u0060/errors/types/access\u0060 - Authentication or authorization error\n- \u0060/errors/types/domain\u0060 - Domain-specific business rule violation\n",
-            "example": "/errors/types/validation"
-          },
-          "title": {
-            "type": "string",
-            "description": "A short, human-readable summary of the error type.",
-            "example": "Validation Error"
-          },
-          "status": {
-            "type": "integer",
-            "description": "The HTTP status code.",
-            "example": 400
-          },
-          "detail": {
-            "type": "string",
-            "description": "A human-readable explanation specific to this occurrence of the error.",
-            "example": "Unauthorized"
-          },
-          "instance": {
-            "type": "string",
-            "description": "The request path that caused the error.",
-            "example": "/cases/files"
-          },
-          "code": {
-            "type": "string",
-            "description": "A machine-readable error code for domain errors.",
-            "example": "forbidden"
-          }
-        }
-      },
       "FilePurpose": {
         "enum": [
           "GENERAL"
@@ -35407,6 +34603,48 @@
         },
         "description": "Response returned after successfully uploading a file."
       },
+      "ErrorResponse2": {
+        "title": "Error Response",
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A URI reference that identifies the error type.\n\nCommon types:\n- \u0060/errors/types/validation\u0060 - Request validation failed\n- \u0060/errors/types/access\u0060 - Authentication or authorization error\n- \u0060/errors/types/domain\u0060 - Domain-specific business rule violation\n",
+            "example": "/errors/types/validation"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the error type.",
+            "example": "Validation Error"
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code.",
+            "example": 400
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the error.",
+            "example": "Unauthorized"
+          },
+          "instance": {
+            "type": "string",
+            "description": "The request path that caused the error.",
+            "example": "/cases/files"
+          },
+          "code": {
+            "type": "string",
+            "description": "A machine-readable error code for domain errors.",
+            "example": "forbidden"
+          }
+        },
+        "description": "Standard error response structure following RFC 7807 Problem Details.\n\nAll error responses include a \u0060type\u0060 URI identifying the error category,\na human-readable \u0060title\u0060, and the HTTP \u0060status\u0060 code.\n"
+      },
       "ValidationError3": {
         "title": "Validation Error Detail",
         "required": [
@@ -35478,6 +34716,86 @@
               "$ref": "#/components/schemas/ValidationError3"
             },
             "description": "List of field-level validation errors."
+          }
+        }
+      },
+      "Error401Unauthorized2": {
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A URI reference that identifies the error type.\n\nCommon types:\n- \u0060/errors/types/validation\u0060 - Request validation failed\n- \u0060/errors/types/access\u0060 - Authentication or authorization error\n- \u0060/errors/types/domain\u0060 - Domain-specific business rule violation\n",
+            "example": "/errors/types/validation"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the error type.",
+            "example": "Validation Error"
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code.",
+            "example": 400
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the error.",
+            "example": "Unauthorized"
+          },
+          "instance": {
+            "type": "string",
+            "description": "The request path that caused the error.",
+            "example": "/cases/files"
+          },
+          "code": {
+            "type": "string",
+            "description": "A machine-readable error code for domain errors.",
+            "example": "forbidden"
+          }
+        }
+      },
+      "Error403Forbidden2": {
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A URI reference that identifies the error type.\n\nCommon types:\n- \u0060/errors/types/validation\u0060 - Request validation failed\n- \u0060/errors/types/access\u0060 - Authentication or authorization error\n- \u0060/errors/types/domain\u0060 - Domain-specific business rule violation\n",
+            "example": "/errors/types/validation"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the error type.",
+            "example": "Validation Error"
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code.",
+            "example": 400
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the error.",
+            "example": "Unauthorized"
+          },
+          "instance": {
+            "type": "string",
+            "description": "The request path that caused the error.",
+            "example": "/cases/files"
+          },
+          "code": {
+            "type": "string",
+            "description": "A machine-readable error code for domain errors.",
+            "example": "forbidden"
           }
         }
       },
@@ -35755,235 +35073,6 @@
             "type": "string",
             "description": "Additional statement reference (displayed alongside payment instrument reference).\n\n**Not supported for ACH and EFT**. Use \u0060details.reference\u0060 in the [transfer request](/api-reference/standard-transfer/transfercreate) instead.\n",
             "example": "REFERENCE02"
-          }
-        }
-      },
-      "RegistryAddress": {
-        "type": "object",
-        "properties": {
-          "addressFirstLine": {
-            "type": "string",
-            "description": "First line of the address.",
-            "example": "42 Example Road"
-          },
-          "city": {
-            "type": "string",
-            "description": "City or town.",
-            "example": "Leeds"
-          },
-          "postCode": {
-            "type": "string",
-            "description": "Postal code.",
-            "example": "LS1 4AB"
-          },
-          "stateCode": {
-            "type": "string",
-            "description": "State, province or region code, for countries that use one."
-          },
-          "countryCode": {
-            "type": "string",
-            "description": "Country as an ISO 3166-1 alpha-3 code, such as \u0060GBR\u0060.",
-            "example": "GBR"
-          }
-        },
-        "description": "Address of a business. The country is returned as an ISO 3166-1 alpha-3 \u0060countryCode\u0060."
-      },
-      "RegistryBusiness": {
-        "type": "object",
-        "properties": {
-          "businessName": {
-            "type": "string",
-            "description": "Registered legal name of the business.",
-            "example": "Bramble \u0026 Finch Ltd"
-          },
-          "alternativeBusinessNames": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Other names of the business, such as trading names.",
-            "example": [
-              "Bramble \u0026 Finch"
-            ]
-          },
-          "registrationNumber": {
-            "type": "string",
-            "description": "Registration number of the business, such as the company number in the UK.",
-            "example": "09876543"
-          },
-          "companyType": {
-            "$ref": "#/components/schemas/RegistryBusinessCompanyType"
-          },
-          "companyFullDescription": {
-            "type": "string",
-            "description": "Further description of the business, such as its entity type or nature of business.",
-            "example": "Retail sale via mail order houses or via Internet"
-          },
-          "incorporationDate": {
-            "type": "string",
-            "description": "Date the business was incorporated or registered.",
-            "format": "date",
-            "example": "2015-06-22"
-          },
-          "address": {
-            "$ref": "#/components/schemas/RegistryAddress"
-          },
-          "operationalAddresses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RegistryAddress"
-            },
-            "description": "Addresses the business trades from, when they\u0027re recorded separately from the registered address. Use them to set \u0060operationalAddresses\u0060 when you create a business profile, or to prefill the operational addresses in your onboarding flow."
-          },
-          "webpage": {
-            "type": "string",
-            "description": "Website of the business.",
-            "example": "https://brambleandfinch.example"
-          },
-          "businessFreeFormDescription": {
-            "type": "string",
-            "description": "Description of what the business does. Use it to set \u0060businessFreeFormDescription\u0060 when you create a business profile, or to prefill the business description in your onboarding flow.",
-            "example": "Online retail of garden tools"
-          },
-          "firstLevelCategory": {
-            "type": "string",
-            "description": "Top-level business category from the legacy category list. Use \u0060industryCategories\u0060 instead.",
-            "deprecated": true
-          },
-          "secondLevelCategory": {
-            "type": "string",
-            "description": "Second-level business category from the legacy category list. Use \u0060industryCategories\u0060 instead.",
-            "deprecated": true
-          },
-          "industryCategories": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Industry categories of the business. Use them to set \u0060industryCategories\u0060 when you create a business profile, or to prefill the business categories in your onboarding flow. See [Business categories](/guides/product/account-setup/customer-onboarding/business-categories)."
-          },
-          "ownerName": {
-            "type": "string",
-            "description": "Name of the business owner, when available, for example for sole traders.",
-            "example": "Alex Morgan"
-          }
-        },
-        "description": "Details of the business."
-      },
-      "RegistryIndividual": {
-        "type": "object",
-        "properties": {
-          "firstName": {
-            "type": "string",
-            "description": "First name.",
-            "example": "ALEX"
-          },
-          "middleName": {
-            "type": "string",
-            "description": "Middle names, if any.",
-            "example": "JORDAN"
-          },
-          "lastName": {
-            "type": "string",
-            "description": "Last name.",
-            "example": "MORGAN"
-          },
-          "dateOfBirthDay": {
-            "maximum": 31,
-            "minimum": 1,
-            "type": "integer",
-            "description": "Day of the month of birth. Omitted when not available.",
-            "example": 14
-          },
-          "dateOfBirthMonth": {
-            "maximum": 12,
-            "minimum": 1,
-            "type": "integer",
-            "description": "Month of birth. Omitted when not available.",
-            "example": 3
-          },
-          "dateOfBirthYear": {
-            "type": "integer",
-            "description": "Year of birth. Omitted when not available.",
-            "example": 1985
-          },
-          "countryOfResidence": {
-            "type": "string",
-            "description": "Country of residence as an ISO 3166-1 alpha-3 code, such as \u0060GBR\u0060.",
-            "example": "GBR"
-          },
-          "address": {
-            "$ref": "#/components/schemas/RegistryIndividualAddress"
-          }
-        },
-        "description": "An individual director or UBO. Names are returned as recorded, so they can be in upper case."
-      },
-      "RegistryPeopleResult": {
-        "type": "object",
-        "properties": {
-          "totalCountIncludingCompanies": {
-            "type": "integer",
-            "description": "Number of directors or UBOs, including companies. \u0060individuals\u0060 lists individuals only, so this can be higher than the number of items in \u0060individuals\u0060.",
-            "example": 2
-          },
-          "individuals": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RegistryIndividual"
-            },
-            "description": "Individual directors or UBOs. Companies are not listed. Empty when none were found, omitted when they couldn\u0027t be looked up."
-          }
-        },
-        "description": "Directors or UBOs of the business.\n\n\u0060individuals\u0060 is an empty list when none were found, and is omitted, together with \u0060totalCountIncludingCompanies\u0060, when they couldn\u0027t be looked up. See [Directors and UBOs](/guides/product/account-setup/customer-onboarding/business-registry-lookup#directors-and-ubos).\n"
-      },
-      "ProblemValidation": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "Type of the problem. Always \u0060/errors/types/validation\u0060 for validation errors.",
-            "x-client-original-format": "uri-reference"
-          },
-          "title": {
-            "type": "string",
-            "description": "Short summary of the problem."
-          },
-          "status": {
-            "type": "integer",
-            "description": "HTTP status code."
-          },
-          "errors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProblemValidationErrorsItem"
-            },
-            "description": "Validation failures, one for each invalid parameter."
-          }
-        }
-      },
-      "ProblemDomain": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "Type of the problem. Always \u0060/errors/types/domain\u0060 for domain errors.",
-            "x-client-original-format": "uri-reference"
-          },
-          "title": {
-            "type": "string",
-            "description": "Short summary of the problem."
-          },
-          "status": {
-            "type": "integer",
-            "description": "HTTP status code."
-          },
-          "code": {
-            "type": "string",
-            "description": "Machine-readable error code."
-          },
-          "detail": {
-            "type": "string",
-            "description": "Human-readable explanation of the problem."
           }
         }
       },
@@ -43193,48 +42282,6 @@
           }
         }
       },
-      "RegistryIndividualAddress": {
-        "type": "object",
-        "properties": {
-          "addressFirstLine": {
-            "type": "string",
-            "description": "First line of the address.",
-            "example": "7 Sample Lane"
-          },
-          "city": {
-            "type": "string",
-            "description": "City or town.",
-            "example": "York"
-          },
-          "postCode": {
-            "type": "string",
-            "description": "Postal code.",
-            "example": "YO1 7AA"
-          },
-          "state": {
-            "type": "string",
-            "description": "State, province or region."
-          }
-        },
-        "description": "Address of the individual, when available. Use it when you submit UBOs, or to prefill the UBO\u0027s address in your onboarding flow."
-      },
-      "ProblemValidationErrorsItem": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "Machine-readable error code, such as \u0060parameter_missing\u0060, \u0060parameter_invalid_empty\u0060, \u0060parameter_invalid_format\u0060 or \u0060parameter_invalid\u0060."
-          },
-          "detail": {
-            "type": "string",
-            "description": "Human-readable explanation of the failure."
-          },
-          "ref": {
-            "type": "string",
-            "description": "Name of the invalid parameter."
-          }
-        }
-      },
       "PersonalProfileContactDetails": {
         "type": "object",
         "properties": {
@@ -46243,31 +45290,6 @@
           }
         },
         "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022data\u0022: {\n    \u0022documentType\u0022: \u0022SSN\u0022,\n    \u0022shareholderId\u0022: \u0022489209\u0022,\n    \u0022ssn\u0022: \u0022555501234\u0022\n  },\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
-      },
-      "FileListValidationErrorFileListValidationError400ErrorsItem": {
-        "required": [
-          "code",
-          "ref",
-          "detail"
-        ],
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "A machine-readable validation error code.",
-            "example": "parameter_invalid"
-          },
-          "ref": {
-            "type": "string",
-            "description": "The query parameter that caused the validation error.",
-            "example": "pageNumber"
-          },
-          "detail": {
-            "type": "string",
-            "description": "A human-readable description of the validation failure.",
-            "example": "Page number must be greater than or equal to 1"
-          }
-        }
       },
       "SsnDeclarationSubmissionDataSsnAvailableData": {
         "required": [
@@ -56454,20 +55476,6 @@
           }
         }
       },
-      "LookupBusinessRegistry200Response": {
-        "type": "object",
-        "properties": {
-          "business": {
-            "$ref": "#/components/schemas/RegistryBusiness"
-          },
-          "directors": {
-            "$ref": "#/components/schemas/RegistryPeopleResult"
-          },
-          "ubos": {
-            "$ref": "#/components/schemas/RegistryPeopleResult"
-          }
-        }
-      },
       "ProfilePersonalCreateRequest": {
         "required": [
           "firstName",
@@ -66182,24 +65190,6 @@
           ]
         }
       },
-      "GeneralPurpose": {
-        "enum": [
-          "GENERAL"
-        ],
-        "type": "string",
-        "description": "The purpose of the file upload.",
-        "example": "GENERAL",
-        "x-ms-enum": {
-          "name": "GeneralPurpose",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "GENERAL",
-              "name": "General"
-            }
-          ]
-        }
-      },
       "InitialiseInstrumentRequestAccountType": {
         "enum": [
           "CHECKING",
@@ -66394,94 +65384,6 @@
             {
               "value": "FAILED",
               "name": "Failed"
-            }
-          ]
-        }
-      },
-      "RegistryBusinessCompanyType": {
-        "enum": [
-          "LIMITED",
-          "PARTNERSHIP",
-          "SOLE_TRADER",
-          "LIMITED_BY_GUARANTEE",
-          "LIMITED_LIABILITY_COMPANY",
-          "FOR_PROFIT_CORPORATION",
-          "NON_PROFIT_CORPORATION",
-          "LIMITED_PARTNERSHIP",
-          "LIMITED_LIABILITY_PARTNERSHIP",
-          "GENERAL_PARTNERSHIP",
-          "SOLE_PROPRIETORSHIP",
-          "PRIVATE_LIMITED_COMPANY",
-          "PUBLIC_LIMITED_COMPANY",
-          "TRUST",
-          "OTHER"
-        ],
-        "type": "string",
-        "description": "Legal form of the business, as one of the \u0060companyType\u0060 values you can use when you create a business profile. Omitted when the legal form doesn\u0027t match any of them.",
-        "example": "LIMITED",
-        "x-ms-enum": {
-          "name": "RegistryBusinessCompanyType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "LIMITED",
-              "name": "Limited"
-            },
-            {
-              "value": "PARTNERSHIP",
-              "name": "Partnership"
-            },
-            {
-              "value": "SOLE_TRADER",
-              "name": "SoleTrader"
-            },
-            {
-              "value": "LIMITED_BY_GUARANTEE",
-              "name": "LimitedByGuarantee"
-            },
-            {
-              "value": "LIMITED_LIABILITY_COMPANY",
-              "name": "LimitedLiabilityCompany"
-            },
-            {
-              "value": "FOR_PROFIT_CORPORATION",
-              "name": "ForProfitCorporation"
-            },
-            {
-              "value": "NON_PROFIT_CORPORATION",
-              "name": "NonProfitCorporation"
-            },
-            {
-              "value": "LIMITED_PARTNERSHIP",
-              "name": "LimitedPartnership"
-            },
-            {
-              "value": "LIMITED_LIABILITY_PARTNERSHIP",
-              "name": "LimitedLiabilityPartnership"
-            },
-            {
-              "value": "GENERAL_PARTNERSHIP",
-              "name": "GeneralPartnership"
-            },
-            {
-              "value": "SOLE_PROPRIETORSHIP",
-              "name": "SoleProprietorship"
-            },
-            {
-              "value": "PRIVATE_LIMITED_COMPANY",
-              "name": "PrivateLimitedCompany"
-            },
-            {
-              "value": "PUBLIC_LIMITED_COMPANY",
-              "name": "PublicLimitedCompany"
-            },
-            {
-              "value": "TRUST",
-              "name": "Trust"
-            },
-            {
-              "value": "OTHER",
-              "name": "Other"
             }
           ]
         }
@@ -82061,11 +80963,6 @@
       "x-displayName": "Profiles"
     },
     {
-      "name": "business-search",
-      "description": "Business search lets you look up a business by its registration number before you create a business profile for it. Use the details returned to prefill the business profile, and its directors and ultimate beneficial owners (UBOs).\n\nFor how lookup works, which countries are supported and how to handle each response, see the [Business lookup guide](/guides/product/account-setup/customer-onboarding/business-registry-lookup).\n",
-      "x-displayName": "Business Search"
-    },
-    {
       "name": "quote",
       "description": "The quote resource defines the currencies involved in a transfer, the amount to send, and the profile sending the money.\n\nThe quote resource is one of the resources required when creating a transfer, along with the recipient account that is receiving the funds.\n\n**Types of quotes**\n\nWith the Wise API you can create either **unauthenticated** or **authenticated** quotes.\n\n**Unauthenticated quotes** are for illustrative purposes only. Use this option to display example rates before a user has created or linked an account. This endpoint does not require an auth token and the response has no ID, so it cannot be used to create a transfer.\n\n**Authenticated quotes** require an auth token and provide a quote ID in the response, which you then use when creating a transfer. \n\nUpon creating an authenticated quote, the current mid-market exchange rate is locked and will be used for the transfer created from the quote. The rate is locked for 30 minutes to give a user time to submit the transfer.\n\nThe quote response contains details like the exchange rate, the estimated delivery time, applicable fees, methods for the user to pay for the transfer, and quote expiration time. _Not all fields are applicable to all use cases_.\n",
       "x-displayName": "Quotes"
@@ -82207,8 +81104,7 @@
       "tags": [
         "profile",
         "activity",
-        "address",
-        "business-search"
+        "address"
       ]
     },
     {
@@ -89248,11 +88144,8 @@
         }
       }
     },
-    "FileListValidationErrorFileListValidationError400": {
-      "title": "File List Validation Error (400)",
-      "required": [
-        "errors"
-      ],
+    "Error400ValidationValidationError400": {
+      "title": "Validation Error (400)",
       "type": "object",
       "properties": {
         "type": {
@@ -89270,12 +88163,25 @@
         "errors": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/FileListValidationErrorFileListValidationError400ErrorsItem"
+            "$ref": "#/components/schemas/ValidationError3"
           },
-          "description": "List of query parameter validation errors."
+          "description": "List of field-level validation errors."
         }
       },
-      "description": "Returned when the request fails validation.\n\n**Common causes:**\n- Page number is less than 1\n- Page size is less than 1 or greater than 100\n- A query parameter is not a valid integer\n- The specified profile is not associated with Partner\n"
+      "description": "Returned when the request fails validation.\n\n**Common causes:**\n- Missing required fields (\u0060profileId\u0060, \u0060purpose\u0060)\n- Invalid \u0060purpose\u0060 value\n- File is empty or missing\n- Unsupported file content type (only \u0060application/pdf\u0060, \u0060image/jpeg\u0060, \u0060image/png\u0060 allowed)\n- File extension does not match the content type\n- File exceeds 15 MB size limit\n- File name exceeds 128 characters\n- You do not own the specified profile\n- File failed security scan (malware detected)\n",
+      "example": {
+        "type": "/errors/types/validation",
+        "title": "Validation Error",
+        "status": 400,
+        "instance": "/cases/files",
+        "errors": [
+          {
+            "code": "parameter_missing",
+            "ref": "purpose",
+            "detail": "purpose must be provided"
+          }
+        ]
+      }
     },
     "Error401Unauthorized2UnauthorizedError401": {
       "title": "Unauthorized Error (401)",
@@ -89323,45 +88229,6 @@
         "status": 403,
         "detail": "Unauthorized",
         "code": "forbidden"
-      }
-    },
-    "Error400ValidationValidationError400": {
-      "title": "Validation Error (400)",
-      "type": "object",
-      "properties": {
-        "type": {
-          "example": "/errors/types/validation"
-        },
-        "title": {
-          "example": "Validation Error"
-        },
-        "status": {
-          "example": 400
-        },
-        "instance": {
-          "example": "/cases/files"
-        },
-        "errors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/ValidationError3"
-          },
-          "description": "List of field-level validation errors."
-        }
-      },
-      "description": "Returned when the request fails validation.\n\n**Common causes:**\n- Missing required fields (\u0060profileId\u0060, \u0060purpose\u0060)\n- Invalid \u0060purpose\u0060 value\n- File is empty or missing\n- Unsupported file content type (only \u0060application/pdf\u0060, \u0060image/jpeg\u0060, \u0060image/png\u0060 allowed)\n- File extension does not match the content type\n- File exceeds 15 MB size limit\n- File name exceeds 128 characters\n- You do not own the specified profile\n- File failed security scan (malware detected)\n",
-      "example": {
-        "type": "/errors/types/validation",
-        "title": "Validation Error",
-        "status": 400,
-        "instance": "/cases/files",
-        "errors": [
-          {
-            "code": "parameter_missing",
-            "ref": "purpose",
-            "detail": "purpose must be provided"
-          }
-        ]
       }
     },
     "Error429TooManyRequestsTooManyRequestsError429": {
