@@ -14831,6 +14831,7 @@ paths:
                   example: '1977-07-01'
                 externalCustomerId:
                   type: string
+                  minLength: 6
                   description: >-
                     An external reference identifier mapping the customer of
                     this profile to your system.
@@ -15151,6 +15152,7 @@ paths:
                       example: '+441617891234'
                 externalCustomerId:
                   type: string
+                  minLength: 6
                   description: >-
                     An external reference identifier mapping the customer of
                     this profile to your system.
@@ -15605,6 +15607,7 @@ paths:
                       example: '+3725064992'
                 externalCustomerId:
                   type: string
+                  minLength: 6
                   description: >-
                     An external reference identifier mapping the customer of
                     this profile to your system.
@@ -15810,6 +15813,7 @@ paths:
                       example: '+441617891234'
                 externalCustomerId:
                   type: string
+                  minLength: 6
                   description: >-
                     An external reference identifier mapping the customer of
                     this profile to your system.
@@ -31979,15 +31983,15 @@ components:
           description: >
             The state of the KYC requirement.
 
-            - `NOT_PROVIDED` — the information is pending. Either the Hosted KYC
-            flow or [KYC Requirement
+            - `NOT_PROVIDED`: The information is pending. Use either the Hosted
+            KYC flow or [KYC Requirement
             Submit](/api-reference/kyc-review/kycreviewrequirementsubmit)
-            endpoint should be used to fulfil the requirement.
+            endpoint to fulfil the requirement.
 
-            - `IN_REVIEW` — the required information has been retrieved and the
+            - `IN_REVIEW`: The required information has been retrieved and the
             KYC requirement is being reviewed. No action is needed.
 
-            - `VERIFIED` — the required information has been received and
+            - `VERIFIED`: The required information has been received and
             verified on our side. No action is needed.
           enum:
             - NOT_PROVIDED
@@ -32000,8 +32004,8 @@ components:
             Indicates if the requirement can be provided via the [KYC
             Requirement
             Submit](/api-reference/kyc-review/kycreviewrequirementsubmit)
-            endpoint. If `false`, the requirement should be provided via the
-            Hosted KYC flow.
+            endpoint. If `false`, provide the requirement via the Hosted KYC
+            flow.
           example: true
         additionalRequirements:
           type:
@@ -32010,7 +32014,7 @@ components:
           description: >
             List of additional submissions that are needed to fulfill this
             requirement. These can appear when the originally submitted evidence
-            is a wrong document, wrong format, incomplete or otherwise
+            is a wrong document, wrong format, incomplete, or otherwise
             insufficient. Only provided if not empty.
           items:
             type: object
@@ -32026,17 +32030,21 @@ components:
                 type: boolean
                 description: >
                   Indicates if the additional requirement can be submitted via
-                  the [KYC Additional Requirement
-                  Submit](/api-reference/preview/kyc-review/kycreviewadditionalrequirementsubmit)
-                  endpoint. If `false`, it should be provided via the Hosted KYC
+                  the KYC Additional Requirement Submit endpoint, available from
+                  API version 2027Q1. If `false`, provide via the Hosted KYC
                   flow.
+
 
                   This is independent of the parent KYC requirement's
                   `apiCollectionSupported`, so an additional requirement can be
                   submitted via API even if its parent KYC requirement can't.
-                  Currently, additional requirements where this is `true` always
-                  have the `DOCUMENT_OR_WRITTEN_ANSWER` `key` and a single
-                  `reason` with the `CUSTOM_QUESTION` `errorCode`.
+                  Currently, additional requirements always have one reason, but
+                  they may have more in the future.
+
+
+                  See [Collecting and submitting additional
+                  requirements](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#step-5-collecting-and-submitting-additional-requirements)
+                  for more details.
                 example: true
               key:
                 type: string
@@ -32044,19 +32052,20 @@ components:
                   The type of evidence that is additionally required, which
                   determines what to submit:
 
-                  - `DOCUMENT` — files.
+                  - `DOCUMENT`: files
 
-                  - `WRITTEN_ANSWER` — a `writtenAnswer`.
+                  - `WRITTEN_ANSWER`: a `writtenAnswer`
 
-                  - `DOCUMENT_AND_WRITTEN_ANSWER` — both files and a
-                  `writtenAnswer`.
+                  - `DOCUMENT_AND_WRITTEN_ANSWER`: both files and a
+                  `writtenAnswer`
 
-                  - `DOCUMENT_OR_WRITTEN_ANSWER` — files, a `writtenAnswer` or
-                  both.
+                  - `DOCUMENT_OR_WRITTEN_ANSWER`: files, a `writtenAnswer`, or
+                  both
 
-
-                  Currently, additional requirements that can be submitted via
-                  API are always `DOCUMENT_OR_WRITTEN_ANSWER`.
+                  - `ACKNOWLEDGEMENT`, `EMAIL`, and `CUSTOM_REQUEST`: only on
+                  additional requirements that can't be submitted via API, where
+                  `apiCollectionSupported` is `false`. Provide these through the
+                  Hosted KYC flow.
                 enum:
                   - ACKNOWLEDGEMENT
                   - DOCUMENT
@@ -32069,23 +32078,25 @@ components:
               state:
                 type: string
                 description: >
-                  The state of the additional requirement. This state should be
-                  treated as independent of the parent KYC Requirement's state.
-                  They can, but don't have to, change together.
+                  The state of the additional requirement:
 
-                  - `NOT_PROVIDED` — the information is pending. If
-                  `apiCollectionSupported` is `true`, the [KYC Additional
-                  Requirement
-                  Submit](/api-reference/preview/kyc-review/kycreviewadditionalrequirementsubmit)
-                  endpoint can be used to fulfil the additional requirement,
-                  otherwise use the Hosted KYC flow.
+                  - `NOT_PROVIDED`: The information is pending. If
+                  `apiCollectionSupported` is `true`, use the KYC Additional
+                  Requirement Submit endpoint (available from API version
+                  2027Q1) to fulfil the additional requirement, otherwise use
+                  the Hosted KYC flow.
 
-                  - `IN_REVIEW` — the required information has been retrieved
-                  and the additional requirement is being reviewed. No action is
+                  - `IN_REVIEW`: The required information has been retrieved and
+                  the additional requirement is being reviewed. No action is
                   needed.
 
-                  - `VERIFIED` — the required information has been received and
+                  - `VERIFIED`: The required information has been received and
                   verified on our side. No action is needed.
+
+
+                  This state should be treated as independent of the parent KYC
+                  requirement's state. They _can_ change together, but don't
+                  have to.
                 enum:
                   - NOT_PROVIDED
                   - IN_REVIEW
@@ -32109,45 +32120,56 @@ components:
                     errorCode:
                       type: string
                       description: >
-                        Code for the reason this additional requirement has been
-                        requested.
+                        Code representing the reason this additional requirement
+                        has been requested. Together with the parent KYC
+                        requirement's `key`, each `errorCode` means one specific
+                        reason for collection, so you can show your own text for
+                        each combination.
 
 
-                        `CUSTOM_QUESTION` means a Wise agent has written a
-                        question for your customer, returned in this reason's
-                        `description`.
+                        See [Additional requirement error
+                        codes](/guides/product/account-setup/customer-onboarding/kyc-requirement-types#additional-requirement-error-codes)
+                        for more details.
                       enum:
                         - CUSTOM_QUESTION
                         - NEEDED
+                        - NEEDED_FOR_NAME
+                        - FORMATTING_ISSUE
+                        - FORMATTING_ISSUE_FOR_NAME
                         - WRONG_DOCUMENT
-                        - EXPIRED
+                        - WRONG_DOCUMENT_FOR_NAME
+                        - EXPIRED_FOR_NAME
+                        - MISSING_ONE_SIDE_FOR_NAME
+                        - UNCLEAR
                         - INVALID_TRADING_ADDRESS
-                        - MISSING_ONE_SIDE
                         - MISSING_COUNTRY_OF_RESIDENCE
                         - MISSING_DIRECTORS
-                        - MISSING_UBOS
-                        - NO_UBO_DOC_REQUIRED
-                        - MISMATCH_NAME
-                        - MISMATCH_DATE_OF_BIRTH
-                        - AGENT_DETAILS_PROVIDED
-                        - DIRECTOR_IS_BUSINESS
+                        - BELOW_25_PERCENT_OWNERSHIP
                         - UBO_IS_BUSINESS
-                        - UNCLEAR
                         - WEBSITE_LINK_BROKEN
                         - BUSINESS_NAME_NOT_ON_WEBSITE
-                        - DRIVING_LICENSE_NOT_ACCEPTED
                         - BUSINESS_NOT_REGISTERED
                         - OTHER
                       example: CUSTOM_QUESTION
                     description:
                       type: string
                       description: >
-                        Describes what is needed and why. For a reason with the
-                        `CUSTOM_QUESTION` `errorCode`, this is the question
-                        written by a Wise agent, which you can show your
-                        customer or colleagues that collect RFI from customers.
-                        As it's written by a Wise agent, it's in the language
-                        you communicate with Wise in and isn't translated.
+                        Describes what is needed and why, in markdown format,
+                        which you can show your customer or colleagues
+                        collecting RFI from customers.
+
+                        - For the `CUSTOM_QUESTION` `errorCode`, this is the
+                        question written by a Wise agent. As it's written by a
+                        Wise agent, it's in the language with which you
+                        communicate with Wise and isn't translated.
+
+                        - For other error codes that can be submitted via API,
+                        this is the text your customer would see for the request
+                        in the Hosted KYC flow, in English.
+
+                        - For the `OTHER` `errorCode`, or under additional
+                        requirements where `apiCollectionSupported` is `false`,
+                        this is a generic description in English.
                       example: >-
                         Please explain why the name on your ID document is
                         different from the name on your account.
@@ -32214,6 +32236,7 @@ components:
                     description: >-
                       A list of issues with the previously uploaded document.
                       Not returned if empty
+                    deprecated: true
                     items:
                       type: string
                       enum:
@@ -49523,6 +49546,7 @@ components:
                     Timestamp by which the underlying requirement set needs to
                     be verified to not block the customer.
 
+
                     Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.
                   example: '2024-09-03T16:22:02.258Z'
                 createdAt:
@@ -49567,13 +49591,14 @@ components:
                           Key-value Object containing metadata of the underlying
                           product object that triggered the KYC review.
 
-                          For `QUOTE`, `TRANSFER` and `ADD_MONEY` types,
+
+                          - For `QUOTE`, `TRANSFER`, and `ADD_MONEY` types,
                           `triggerData` contains an `id` field that refers to
                           their respective IDs.
 
-                          For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field
-                          called `currencies` that contains a list of currencies
-                          (ex: USD, SGD, EUR)
+                          - For `BANK_ACCOUNT_DETAILS`, `triggerData` has a
+                          field called `currencies` that contains a list of
+                          currencies (ex: USD, SGD, EUR)
 
                           the bank details have been created for.
 
@@ -49608,8 +49633,8 @@ components:
                     requirement](/api-reference/kyc-review/kyc-requirement)
                     objects in `[[Requirement]]` format, where each inner list
                     represents a combination of possible requirements to be
-                    provided. To fulfil the whole KYC review, at least one item
-                    from each inner list should be provided.
+                    provided. To fulfil the whole KYC review, provide at least
+                    one item from each inner list.
 
 
                     For example, if the requirements are `[[a, b], [c, d]]` then
@@ -49655,6 +49680,7 @@ components:
                         description: >
                           *Not provided when requirement is new.*
 
+
                           The previous
                           [state](/api-reference/kyc-review/kyc-requirement#path=state)
                           of the requirement that has changed. In case only an
@@ -49691,10 +49717,29 @@ components:
                                 *Not provided when additional requirement is
                                 new.*
 
+
                                 The previous
                                 [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state)
                                 of the additional requirement that has changed.
                               example: NOT_PROVIDED
+                            newDescription:
+                              type: string
+                              description: >
+                                *Only provided when the description of an
+                                existing additional requirement has changed, for
+                                example when a Wise agent edits the question of
+                                an additional requirement with the
+                                `CUSTOM_QUESTION` `errorCode`.*
+
+
+                                The new
+                                [description](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/reasons/description)
+                                of the additional requirement, appearing as the
+                                `description` of the additional requirement's
+                                reason.
+                              example: >-
+                                Please provide the address you trade from, not
+                                your registered address.
     v4.0.0-18:
       title: Schema version 4.0.0
       type: object

@@ -32521,7 +32521,7 @@
           },
           "apiCollectionSupported": {
             "type": "boolean",
-            "description": "Indicates if the requirement can be provided via the [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint. If \u0060false\u0060, the requirement should be provided via the Hosted KYC flow.\n",
+            "description": "Indicates if the requirement can be provided via the [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint. If \u0060false\u0060, provide the requirement via the Hosted KYC flow.\n",
             "example": true
           },
           "additionalRequirements": {
@@ -32532,7 +32532,7 @@
             "items": {
               "$ref": "#/components/schemas/KycRequirementAdditionalRequirementsItem"
             },
-            "description": "List of additional submissions that are needed to fulfill this requirement. These can appear when the originally submitted evidence is a wrong document, wrong format, incomplete or otherwise insufficient. Only provided if not empty.\n"
+            "description": "List of additional submissions that are needed to fulfill this requirement. These can appear when the originally submitted evidence is a wrong document, wrong format, incomplete, or otherwise insufficient. Only provided if not empty.\n"
           },
           "versions": {
             "type": "array",
@@ -41175,7 +41175,7 @@
           },
           "apiCollectionSupported": {
             "type": "boolean",
-            "description": "Indicates if the additional requirement can be submitted via the [KYC Additional Requirement Submit](/api-reference/preview/kyc-review/kycreviewadditionalrequirementsubmit) endpoint. If \u0060false\u0060, it should be provided via the Hosted KYC flow.\nThis is independent of the parent KYC requirement\u0027s \u0060apiCollectionSupported\u0060, so an additional requirement can be submitted via API even if its parent KYC requirement can\u0027t. Currently, additional requirements where this is \u0060true\u0060 always have the \u0060DOCUMENT_OR_WRITTEN_ANSWER\u0060 \u0060key\u0060 and a single \u0060reason\u0060 with the \u0060CUSTOM_QUESTION\u0060 \u0060errorCode\u0060.\n",
+            "description": "Indicates if the additional requirement can be submitted via the KYC Additional Requirement Submit endpoint, available from API version 2027Q1. If \u0060false\u0060, provide via the Hosted KYC flow.\n\nThis is independent of the parent KYC requirement\u0027s \u0060apiCollectionSupported\u0060, so an additional requirement can be submitted via API even if its parent KYC requirement can\u0027t. Currently, additional requirements always have one reason, but they may have more in the future.\n\nSee [Collecting and submitting additional requirements](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#step-5-collecting-and-submitting-additional-requirements) for more details.\n",
             "example": true
           },
           "key": {
@@ -45755,7 +45755,7 @@
           },
           "description": {
             "type": "string",
-            "description": "Describes what is needed and why. For a reason with the \u0060CUSTOM_QUESTION\u0060 \u0060errorCode\u0060, this is the question written by a Wise agent, which you can show your customer or colleagues that collect RFI from customers. As it\u0027s written by a Wise agent, it\u0027s in the language you communicate with Wise in and isn\u0027t translated.\n",
+            "description": "Describes what is needed and why, in markdown format, which you can show your customer or colleagues collecting RFI from customers.\n- For the \u0060CUSTOM_QUESTION\u0060 \u0060errorCode\u0060, this is the question written by a Wise agent. As it\u0027s written by a Wise agent, it\u0027s in the language with which you communicate with Wise and isn\u0027t translated.\n- For other error codes that can be submitted via API, this is the text your customer would see for the request in the Hosted KYC flow, in English.\n- For the \u0060OTHER\u0060 \u0060errorCode\u0060, or under additional requirements where \u0060apiCollectionSupported\u0060 is \u0060false\u0060, this is a generic description in English.\n",
             "example": "Please explain why the name on your ID document is different from the name on your account."
           },
           "dateTime": {
@@ -45778,6 +45778,7 @@
               "$ref": "#/components/schemas/KycRequirementAdditionalRequirementsItemAttributesIssuesItem"
             },
             "description": "A list of issues with the previously uploaded document. Not returned if empty",
+            "deprecated": true,
             "example": [
               "CANNOT_BE_SCREENSHOT",
               "NEED_COLOUR_VERSION"
@@ -48533,7 +48534,7 @@
           },
           "requiredBy": {
             "type": "string",
-            "description": "Timestamp by which the underlying requirement set needs to be verified to not block the customer.\nOnly relevant if the status is \u0060PASSED_WITH_REQUIREMENTS\u0060.\n",
+            "description": "Timestamp by which the underlying requirement set needs to be verified to not block the customer.\n\nOnly relevant if the status is \u0060PASSED_WITH_REQUIREMENTS\u0060.\n",
             "format": "date-time",
             "example": "2024-09-03T16:22:02.258Z"
           },
@@ -48564,7 +48565,7 @@
                 "$ref": "#/components/schemas/KycRequirement"
               }
             },
-            "description": "Nested list of [KYC requirement](/api-reference/kyc-review/kyc-requirement) objects in \u0060[[Requirement]]\u0060 format, where each inner list represents a combination of possible requirements to be provided. To fulfil the whole KYC review, at least one item from each inner list should be provided.\n\nFor example, if the requirements are \u0060[[a, b], [c, d]]\u0060 then it should be read as \u0060(a or b) and (c or d)\u0060.\n\nPlease refer to the [KYC requirement](/api-reference/kyc-review/kyc-requirement) documentation for full examples of the schema.\n"
+            "description": "Nested list of [KYC requirement](/api-reference/kyc-review/kyc-requirement) objects in \u0060[[Requirement]]\u0060 format, where each inner list represents a combination of possible requirements to be provided. To fulfil the whole KYC review, provide at least one item from each inner list.\n\nFor example, if the requirements are \u0060[[a, b], [c, d]]\u0060 then it should be read as \u0060(a or b) and (c or d)\u0060.\n\nPlease refer to the [KYC requirement](/api-reference/kyc-review/kyc-requirement) documentation for full examples of the schema.\n"
           },
           "requirementChanges": {
             "type": "array",
@@ -51172,7 +51173,7 @@
           },
           "prevState": {
             "type": "string",
-            "description": "*Not provided when requirement is new.*\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=state) of the requirement that has changed. In case only an [additional requirement](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements) has changed, this state can be equal to \u0060newState\u0060.\n",
+            "description": "*Not provided when requirement is new.*\n\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=state) of the requirement that has changed. In case only an [additional requirement](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements) has changed, this state can be equal to \u0060newState\u0060.\n",
             "example": "NOT_PROVIDED"
           },
           "additionalRequirements": {
@@ -52106,8 +52107,13 @@
           },
           "prevState": {
             "type": "string",
-            "description": "*Not provided when additional requirement is new.*\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state) of the additional requirement that has changed.\n",
+            "description": "*Not provided when additional requirement is new.*\n\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state) of the additional requirement that has changed.\n",
             "example": "NOT_PROVIDED"
+          },
+          "newDescription": {
+            "type": "string",
+            "description": "*Only provided when the description of an existing additional requirement has changed, for example when a Wise agent edits the question of an additional requirement with the \u0060CUSTOM_QUESTION\u0060 \u0060errorCode\u0060.*\n\nThe new [description](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/reasons/description) of the additional requirement, appearing as the \u0060description\u0060 of the additional requirement\u0027s reason.\n",
+            "example": "Please provide the address you trade from, not your registered address."
           }
         }
       },
@@ -55534,6 +55540,7 @@
             "example": "1977-07-01"
           },
           "externalCustomerId": {
+            "minLength": 6,
             "type": "string",
             "description": "An external reference identifier mapping the customer of this profile to your system.",
             "example": "12345-oliver-wilson"
@@ -55629,6 +55636,7 @@
             "$ref": "#/components/schemas/ProfileBusinessCreateV3RequestContactDetails"
           },
           "externalCustomerId": {
+            "minLength": 6,
             "type": "string",
             "description": "An external reference identifier mapping the customer of this profile to your system.",
             "example": "67890-biz-acct"
@@ -55733,6 +55741,7 @@
             "$ref": "#/components/schemas/ProfilePersonalUpdateRequestContactDetails"
           },
           "externalCustomerId": {
+            "minLength": 6,
             "type": "string",
             "description": "An external reference identifier mapping the customer of this profile to your system.",
             "example": "12345-oliver-wilson"
@@ -55814,6 +55823,7 @@
             "$ref": "#/components/schemas/ProfileBusinessUpdateRequestContactDetails"
           },
           "externalCustomerId": {
+            "minLength": 6,
             "type": "string",
             "description": "An external reference identifier mapping the customer of this profile to your system.",
             "example": "67890-biz-acct"
@@ -60731,7 +60741,7 @@
       },
       "V5002DataResourceTriggerReferencesItemTriggerDataProperty": {
         "type": "object",
-        "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC review.\nFor \u0060QUOTE\u0060, \u0060TRANSFER\u0060 and \u0060ADD_MONEY\u0060 types, \u0060triggerData\u0060 contains an \u0060id\u0060 field that refers to their respective IDs.\nFor \u0060BANK_ACCOUNT_DETAILS\u0060, \u0060triggerData\u0060 has a field called \u0060currencies\u0060 that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| \u0060triggerReference.type\u0060 | Field       | Type           |\n|-----------------------|-------------|----------------|\n| \u0060QUOTE\u0060                 | \u0060id\u0060          | uuid           |\n| \u0060TRANSFER\u0060              | \u0060id\u0060          | long           |\n| \u0060ADD_MONEY\u0060             | \u0060id\u0060          | long           |\n| \u0060BANK_ACCOUNT_DETAILS\u0060  | \u0060currencies\u0060  | list of string |\n\nThis ID might be null if underlying action is a process like \u0060REPAPERING\u0060.\n",
+        "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC review.\n\n- For \u0060QUOTE\u0060, \u0060TRANSFER\u0060, and \u0060ADD_MONEY\u0060 types, \u0060triggerData\u0060 contains an \u0060id\u0060 field that refers to their respective IDs.\n- For \u0060BANK_ACCOUNT_DETAILS\u0060, \u0060triggerData\u0060 has a field called \u0060currencies\u0060 that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| \u0060triggerReference.type\u0060 | Field       | Type           |\n|-----------------------|-------------|----------------|\n| \u0060QUOTE\u0060                 | \u0060id\u0060          | uuid           |\n| \u0060TRANSFER\u0060              | \u0060id\u0060          | long           |\n| \u0060ADD_MONEY\u0060             | \u0060id\u0060          | long           |\n| \u0060BANK_ACCOUNT_DETAILS\u0060  | \u0060currencies\u0060  | list of string |\n\nThis ID might be null if underlying action is a process like \u0060REPAPERING\u0060.\n",
         "example": {
           "id": "ba83s43a-f623-46f0-956d-196c13e2ab01"
         }
@@ -64738,7 +64748,7 @@
           "VERIFIED"
         ],
         "type": "string",
-        "description": "The state of the KYC requirement.\n- \u0060NOT_PROVIDED\u0060 \u2014 the information is pending. Either the Hosted KYC flow or [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint should be used to fulfil the requirement.\n- \u0060IN_REVIEW\u0060 \u2014 the required information has been retrieved and the KYC requirement is being reviewed. No action is needed.\n- \u0060VERIFIED\u0060 \u2014 the required information has been received and verified on our side. No action is needed.\n",
+        "description": "The state of the KYC requirement.\n- \u0060NOT_PROVIDED\u0060: The information is pending. Use either the Hosted KYC flow or [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint to fulfil the requirement.\n- \u0060IN_REVIEW\u0060: The required information has been retrieved and the KYC requirement is being reviewed. No action is needed.\n- \u0060VERIFIED\u0060: The required information has been received and verified on our side. No action is needed.\n",
         "example": "IN_REVIEW",
         "x-ms-enum": {
           "name": "KycRequirementState",
@@ -66410,7 +66420,7 @@
           "CUSTOM_REQUEST"
         ],
         "type": "string",
-        "description": "The type of evidence that is additionally required, which determines what to submit:\n- \u0060DOCUMENT\u0060 \u2014 files.\n- \u0060WRITTEN_ANSWER\u0060 \u2014 a \u0060writtenAnswer\u0060.\n- \u0060DOCUMENT_AND_WRITTEN_ANSWER\u0060 \u2014 both files and a \u0060writtenAnswer\u0060.\n- \u0060DOCUMENT_OR_WRITTEN_ANSWER\u0060 \u2014 files, a \u0060writtenAnswer\u0060 or both.\n\nCurrently, additional requirements that can be submitted via API are always \u0060DOCUMENT_OR_WRITTEN_ANSWER\u0060.\n",
+        "description": "The type of evidence that is additionally required, which determines what to submit:\n- \u0060DOCUMENT\u0060: files\n- \u0060WRITTEN_ANSWER\u0060: a \u0060writtenAnswer\u0060\n- \u0060DOCUMENT_AND_WRITTEN_ANSWER\u0060: both files and a \u0060writtenAnswer\u0060\n- \u0060DOCUMENT_OR_WRITTEN_ANSWER\u0060: files, a \u0060writtenAnswer\u0060, or both\n- \u0060ACKNOWLEDGEMENT\u0060, \u0060EMAIL\u0060, and \u0060CUSTOM_REQUEST\u0060: only on additional requirements that can\u0027t be submitted via API, where \u0060apiCollectionSupported\u0060 is \u0060false\u0060. Provide these through the Hosted KYC flow.\n",
         "example": "DOCUMENT_OR_WRITTEN_ANSWER",
         "x-ms-enum": {
           "name": "KycRequirementAdditionalRequirementsItemKey",
@@ -66454,7 +66464,7 @@
           "VERIFIED"
         ],
         "type": "string",
-        "description": "The state of the additional requirement. This state should be treated as independent of the parent KYC Requirement\u0027s state. They can, but don\u0027t have to, change together.\n- \u0060NOT_PROVIDED\u0060 \u2014 the information is pending. If \u0060apiCollectionSupported\u0060 is \u0060true\u0060, the [KYC Additional Requirement Submit](/api-reference/preview/kyc-review/kycreviewadditionalrequirementsubmit) endpoint can be used to fulfil the additional requirement, otherwise use the Hosted KYC flow.\n- \u0060IN_REVIEW\u0060 \u2014 the required information has been retrieved and the additional requirement is being reviewed. No action is needed.\n- \u0060VERIFIED\u0060 \u2014 the required information has been received and verified on our side. No action is needed.\n",
+        "description": "The state of the additional requirement:\n- \u0060NOT_PROVIDED\u0060: The information is pending. If \u0060apiCollectionSupported\u0060 is \u0060true\u0060, use the KYC Additional Requirement Submit endpoint (available from API version 2027Q1) to fulfil the additional requirement, otherwise use the Hosted KYC flow.\n- \u0060IN_REVIEW\u0060: The required information has been retrieved and the additional requirement is being reviewed. No action is needed.\n- \u0060VERIFIED\u0060: The required information has been received and verified on our side. No action is needed.\n\nThis state should be treated as independent of the parent KYC requirement\u0027s state. They _can_ change together, but don\u0027t have to.\n",
         "example": "NOT_PROVIDED",
         "x-ms-enum": {
           "name": "KycRequirementAdditionalRequirementsItemState",
@@ -67909,28 +67919,26 @@
         "enum": [
           "CUSTOM_QUESTION",
           "NEEDED",
+          "NEEDED_FOR_NAME",
+          "FORMATTING_ISSUE",
+          "FORMATTING_ISSUE_FOR_NAME",
           "WRONG_DOCUMENT",
-          "EXPIRED",
+          "WRONG_DOCUMENT_FOR_NAME",
+          "EXPIRED_FOR_NAME",
+          "MISSING_ONE_SIDE_FOR_NAME",
+          "UNCLEAR",
           "INVALID_TRADING_ADDRESS",
-          "MISSING_ONE_SIDE",
           "MISSING_COUNTRY_OF_RESIDENCE",
           "MISSING_DIRECTORS",
-          "MISSING_UBOS",
-          "NO_UBO_DOC_REQUIRED",
-          "MISMATCH_NAME",
-          "MISMATCH_DATE_OF_BIRTH",
-          "AGENT_DETAILS_PROVIDED",
-          "DIRECTOR_IS_BUSINESS",
+          "BELOW_25_PERCENT_OWNERSHIP",
           "UBO_IS_BUSINESS",
-          "UNCLEAR",
           "WEBSITE_LINK_BROKEN",
           "BUSINESS_NAME_NOT_ON_WEBSITE",
-          "DRIVING_LICENSE_NOT_ACCEPTED",
           "BUSINESS_NOT_REGISTERED",
           "OTHER"
         ],
         "type": "string",
-        "description": "Code for the reason this additional requirement has been requested.\n\n\u0060CUSTOM_QUESTION\u0060 means a Wise agent has written a question for your customer, returned in this reason\u0027s \u0060description\u0060.\n",
+        "description": "Code representing the reason this additional requirement has been requested. Together with the parent KYC requirement\u0027s \u0060key\u0060, each \u0060errorCode\u0060 means one specific reason for collection, so you can show your own text for each combination.\n\nSee [Additional requirement error codes](/guides/product/account-setup/customer-onboarding/kyc-requirement-types#additional-requirement-error-codes) for more details.\n",
         "example": "CUSTOM_QUESTION",
         "x-ms-enum": {
           "name": "KycRequirementAdditionalRequirementsItemReasonsItemErrorCode",
@@ -67945,20 +67953,40 @@
               "name": "Needed"
             },
             {
+              "value": "NEEDED_FOR_NAME",
+              "name": "NeededForName"
+            },
+            {
+              "value": "FORMATTING_ISSUE",
+              "name": "FormattingIssue"
+            },
+            {
+              "value": "FORMATTING_ISSUE_FOR_NAME",
+              "name": "FormattingIssueForName"
+            },
+            {
               "value": "WRONG_DOCUMENT",
               "name": "WrongDocument"
             },
             {
-              "value": "EXPIRED",
-              "name": "Expired"
+              "value": "WRONG_DOCUMENT_FOR_NAME",
+              "name": "WrongDocumentForName"
+            },
+            {
+              "value": "EXPIRED_FOR_NAME",
+              "name": "ExpiredForName"
+            },
+            {
+              "value": "MISSING_ONE_SIDE_FOR_NAME",
+              "name": "MissingOneSideForName"
+            },
+            {
+              "value": "UNCLEAR",
+              "name": "Unclear"
             },
             {
               "value": "INVALID_TRADING_ADDRESS",
               "name": "InvalidTradingAddress"
-            },
-            {
-              "value": "MISSING_ONE_SIDE",
-              "name": "MissingOneSide"
             },
             {
               "value": "MISSING_COUNTRY_OF_RESIDENCE",
@@ -67969,36 +67997,12 @@
               "name": "MissingDirectors"
             },
             {
-              "value": "MISSING_UBOS",
-              "name": "MissingUbos"
-            },
-            {
-              "value": "NO_UBO_DOC_REQUIRED",
-              "name": "NoUboDocRequired"
-            },
-            {
-              "value": "MISMATCH_NAME",
-              "name": "MismatchName"
-            },
-            {
-              "value": "MISMATCH_DATE_OF_BIRTH",
-              "name": "MismatchDateOfBirth"
-            },
-            {
-              "value": "AGENT_DETAILS_PROVIDED",
-              "name": "AgentDetailsProvided"
-            },
-            {
-              "value": "DIRECTOR_IS_BUSINESS",
-              "name": "DirectorIsBusiness"
+              "value": "BELOW_25_PERCENT_OWNERSHIP",
+              "name": "Below25PercentOwnership"
             },
             {
               "value": "UBO_IS_BUSINESS",
               "name": "UboIsBusiness"
-            },
-            {
-              "value": "UNCLEAR",
-              "name": "Unclear"
             },
             {
               "value": "WEBSITE_LINK_BROKEN",
@@ -68007,10 +68011,6 @@
             {
               "value": "BUSINESS_NAME_NOT_ON_WEBSITE",
               "name": "BusinessNameNotOnWebsite"
-            },
-            {
-              "value": "DRIVING_LICENSE_NOT_ACCEPTED",
-              "name": "DrivingLicenseNotAccepted"
             },
             {
               "value": "BUSINESS_NOT_REGISTERED",
@@ -89319,7 +89319,7 @@
     },
     "V5002DataResourceTriggerReferencesItemTriggerData": {
       "type": "object",
-      "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC review.\nFor \u0060QUOTE\u0060, \u0060TRANSFER\u0060 and \u0060ADD_MONEY\u0060 types, \u0060triggerData\u0060 contains an \u0060id\u0060 field that refers to their respective IDs.\nFor \u0060BANK_ACCOUNT_DETAILS\u0060, \u0060triggerData\u0060 has a field called \u0060currencies\u0060 that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| \u0060triggerReference.type\u0060 | Field       | Type           |\n|-----------------------|-------------|----------------|\n| \u0060QUOTE\u0060                 | \u0060id\u0060          | uuid           |\n| \u0060TRANSFER\u0060              | \u0060id\u0060          | long           |\n| \u0060ADD_MONEY\u0060             | \u0060id\u0060          | long           |\n| \u0060BANK_ACCOUNT_DETAILS\u0060  | \u0060currencies\u0060  | list of string |\n\nThis ID might be null if underlying action is a process like \u0060REPAPERING\u0060.\n",
+      "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC review.\n\n- For \u0060QUOTE\u0060, \u0060TRANSFER\u0060, and \u0060ADD_MONEY\u0060 types, \u0060triggerData\u0060 contains an \u0060id\u0060 field that refers to their respective IDs.\n- For \u0060BANK_ACCOUNT_DETAILS\u0060, \u0060triggerData\u0060 has a field called \u0060currencies\u0060 that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| \u0060triggerReference.type\u0060 | Field       | Type           |\n|-----------------------|-------------|----------------|\n| \u0060QUOTE\u0060                 | \u0060id\u0060          | uuid           |\n| \u0060TRANSFER\u0060              | \u0060id\u0060          | long           |\n| \u0060ADD_MONEY\u0060             | \u0060id\u0060          | long           |\n| \u0060BANK_ACCOUNT_DETAILS\u0060  | \u0060currencies\u0060  | list of string |\n\nThis ID might be null if underlying action is a process like \u0060REPAPERING\u0060.\n",
       "example": {
         "id": "ba83s43a-f623-46f0-956d-196c13e2ab01"
       }

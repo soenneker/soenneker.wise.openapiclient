@@ -19,6 +19,8 @@ namespace Soenneker.Wise.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("additionalRequirementId") is null) { _explicitNullValueAdditionalRequirementId = default!; _explicitNullProperties?.Remove("additionalRequirementId"); }
             else if (parseNode.GetChildNode("additionalRequirementId") is { } nullNodeAdditionalRequirementId && nullNodeAdditionalRequirementId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalRequirementId = null;
+            if (parseNode.GetChildNode("newDescription") is null) { _explicitNullValueNewDescription = default!; _explicitNullProperties?.Remove("newDescription"); }
+            else if (parseNode.GetChildNode("newDescription") is { } nullNodeNewDescription && nullNodeNewDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewDescription = null;
             if (parseNode.GetChildNode("newState") is null) { _explicitNullValueNewState = default!; _explicitNullProperties?.Remove("newState"); }
             else if (parseNode.GetChildNode("newState") is { } nullNodeNewState && nullNodeNewState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewState = null;
             if (parseNode.GetChildNode("prevState") is null) { _explicitNullValuePrevState = default!; _explicitNullProperties?.Remove("prevState"); }
@@ -30,6 +32,16 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <summary>The [UUID](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/additionalRequirementId) of the additional requirement that has changed.</summary>
         public Guid? AdditionalRequirementId { get => _explicitNullValueAdditionalRequirementId; set { _explicitNullValueAdditionalRequirementId = value; AdditionalData?.Remove("additionalRequirementId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additionalRequirementId"); else _explicitNullProperties?.Remove("additionalRequirementId"); } }
         private Guid? _explicitNullValueAdditionalRequirementId = default!;
+        /// <summary>*Only provided when the description of an existing additional requirement has changed, for example when a Wise agent edits the question of an additional requirement with the `CUSTOM_QUESTION` `errorCode`.*The new [description](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/reasons/description) of the additional requirement, appearing as the `description` of the additional requirement&apos;s reason.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewDescription { get => _explicitNullValueNewDescription; set { _explicitNullValueNewDescription = value; AdditionalData?.Remove("newDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newDescription"); else _explicitNullProperties?.Remove("newDescription"); } }
+        private string? _explicitNullValueNewDescription = default!;
+#nullable restore
+#else
+        public string NewDescription { get => _explicitNullValueNewDescription; set { _explicitNullValueNewDescription = value; AdditionalData?.Remove("newDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newDescription"); else _explicitNullProperties?.Remove("newDescription"); } }
+        private string _explicitNullValueNewDescription = default!;
+#endif
         /// <summary>The new [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state) of the additional requirement that has changed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,9 +85,10 @@ namespace Soenneker.Wise.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "additionalRequirementId", n => { AdditionalRequirementId = n.GetGuidValue(); } },
+                { "newDescription", n => { NewDescription = n.GetStringValue(); } },
                 { "newState", n => { NewState = n.GetStringValue(); } },
                 { "prevState", n => { PrevState = n.GetStringValue(); } },
             };
@@ -88,6 +101,7 @@ namespace Soenneker.Wise.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteGuidValue("additionalRequirementId", AdditionalRequirementId);
+            writer.WriteStringValue("newDescription", NewDescription);
             writer.WriteStringValue("newState", NewState);
             writer.WriteStringValue("prevState", PrevState);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
