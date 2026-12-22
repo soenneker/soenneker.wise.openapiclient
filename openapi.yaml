@@ -9904,7 +9904,7 @@ paths:
                     for. Usually a reference to which product this KYC Review is
                     for (like `QUOTE` or `TRANSFER`) or a reference to a KYC
                     process on the profile that isn't related to a specific
-                    product (like `REFRESH_CYCLE` or `REPAPERING`).
+                    product (like `DATA_REFRESH` or `REPAPERING`).
 
 
                     Following types are available when creating a KYC Review
@@ -9933,8 +9933,8 @@ paths:
                         ID of the underlying product object. For example, if
                         type is `QUOTE` then this would be the quote ID. This ID
                         might be null when referencing an ID isn't meaningful.
-                        As an example, there's only ever one active refresh
-                        cycle per profile so referencing by ID isn't useful.
+                        As an example, there's only ever one active data refresh
+                        per profile so referencing by ID isn't useful.
                       example: ba83a43a-f623-46f0-956d-196c13e2ab01
       responses:
         '200':
@@ -32357,7 +32357,10 @@ components:
           description: >-
             Timestamp by which the underlying requirement set needs to be
             verified to not block the customer. Only relevant if the status is
-            `PASSED_WITH_REQUIREMENTS`.
+            `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is
+            the end of the grace period. If the customer hasn't completed the
+            review by then, Wise restricts the account and the status changes to
+            `WAITING_CUSTOMER_INPUT`.
           example: '2024-09-03T16:22:02.257725'
         triggerReferences:
           type: array
@@ -32375,7 +32378,7 @@ components:
                   for. Usually a reference to which product this KYC Review
                   pertains to (like `QUOTE` or `TRANSFER`) or a reference to a
                   KYC process on the profile that isn't related to a specific
-                  product (like `REFRESH_CYCLE` or `REPAPERING`).
+                  product (like `DATA_REFRESH` or `REPAPERING`).
 
 
                   Currently supported types:
@@ -32393,6 +32396,8 @@ components:
                   - `BANK_ACCOUNT_DETAILS`
 
                   - `INFO_REQUEST`
+
+                  - `DATA_REFRESH`
                 example: QUOTE
               triggerData:
                 type: object
@@ -32407,6 +32412,10 @@ components:
                   `currencies` which contains a list of currencies (e.g. USD,
                   SGD, EUR) that the bank details have been created for.
 
+                  For `DATA_REFRESH`, `triggerData` is an empty object. Wise
+                  creates this KYC Review as part of the periodic data refresh,
+                  and there is only one active data refresh per profile.
+
 
                   Fields and their data types for each `triggerReference.type`:
 
@@ -32417,6 +32426,8 @@ components:
                   - `ADD_MONEY` - `id` (long)
 
                   - `BANK_ACCOUNT_DETAILS` - `currencies` (list of string)
+
+                  - `DATA_REFRESH` - no fields (empty object)
                 additionalProperties: true
                 example:
                   id: ba83a43a-f623-46f0-956d-196c13e2ab01
@@ -32487,8 +32498,11 @@ components:
           description: >
             Contains the URL and expiry of said URL the end customer needs to be
             directed to in order to go through Hosted KYC flow. `link` is
-            returned only when `status` is `WAITING_CUSTOMER_INPUT` and [Update
-            redirect URL](kycreviewredirecturlupdate) is called.
+            returned only when [Update redirect URL](kycreviewredirecturlupdate)
+            is called and `status` is `WAITING_CUSTOMER_INPUT`. For a
+            `DATA_REFRESH` KYC Review, `link` is also returned when `status` is
+            `PASSED_WITH_REQUIREMENTS`, so the customer can complete the review
+            during the grace period.
           properties:
             value:
               type: string
@@ -32521,7 +32535,10 @@ components:
           description: >-
             Timestamp by which the underlying requirement set needs to be
             verified to not block the customer. Only relevant if the status is
-            `PASSED_WITH_REQUIREMENTS`.
+            `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is
+            the end of the grace period. If the customer hasn't completed the
+            review by then, Wise restricts the account and the status changes to
+            `WAITING_CUSTOMER_INPUT`.
           example: '2024-09-03T16:22:02.257725'
         triggerReferences:
           type: array
@@ -32539,7 +32556,7 @@ components:
                   for. Usually a reference to which product this KYC Review
                   pertains to (like `QUOTE` or `TRANSFER`) or a reference to a
                   KYC process on the profile that isn't related to a specific
-                  product (like `REFRESH_CYCLE` or `REPAPERING`).
+                  product (like `DATA_REFRESH` or `REPAPERING`).
 
 
                   Currently supported types:
@@ -32557,6 +32574,8 @@ components:
                   - `BANK_ACCOUNT_DETAILS`
 
                   - `INFO_REQUEST`
+
+                  - `DATA_REFRESH`
                 example: QUOTE
               triggerData:
                 type: object
@@ -32571,6 +32590,10 @@ components:
                   `currencies` which contains a list of currencies (e.g. USD,
                   SGD, EUR) that the bank details have been created for.
 
+                  For `DATA_REFRESH`, `triggerData` is an empty object. Wise
+                  creates this KYC Review as part of the periodic data refresh,
+                  and there is only one active data refresh per profile.
+
 
                   Fields and their data types for each `triggerReference.type`:
 
@@ -32581,6 +32604,8 @@ components:
                   - `ADD_MONEY` - `id` (long)
 
                   - `BANK_ACCOUNT_DETAILS` - `currencies` (list of string)
+
+                  - `DATA_REFRESH` - no fields (empty object)
                 additionalProperties: true
                 example:
                   id: ba83a43a-f623-46f0-956d-196c13e2ab01
@@ -49575,7 +49600,7 @@ components:
                           a reference to a KYC process on the profile
 
                           that isn't related to a specific product (like
-                          `REFRESH_CYCLE` or `REPAPERING`).
+                          `DATA_REFRESH` or `REPAPERING`).
                         enum:
                           - QUOTE
                           - TRANSFER
@@ -49584,6 +49609,7 @@ components:
                           - CARD
                           - BANK_ACCOUNT_DETAILS
                           - INFO_REQUEST
+                          - DATA_REFRESH
                         example: QUOTE
                       triggerData:
                         type: object
@@ -49620,9 +49646,13 @@ components:
                           | `BANK_ACCOUNT_DETAILS`  | `currencies`  | list of
                           string |
 
+                          | `DATA_REFRESH`          | none          | empty
+                          object   |
+
 
                           This ID might be null if underlying action is a
-                          process like `REPAPERING`.
+                          process like `REPAPERING`. For `DATA_REFRESH`,
+                          `triggerData` is an empty object.
                         additionalProperties: true
                         example:
                           id: ba83s43a-f623-46f0-956d-196c13e2ab01
@@ -49824,7 +49854,7 @@ components:
                           a reference to a KYC process on the profile
 
                           that isn't related to a specific product (like
-                          `REFRESH_CYCLE` or `REPAPERING`).
+                          `DATA_REFRESH` or `REPAPERING`).
                         enum:
                           - QUOTE
                           - TRANSFER
@@ -49832,6 +49862,7 @@ components:
                           - ADD_MONEY
                           - CARD
                           - BANK_ACCOUNT_DETAILS
+                          - DATA_REFRESH
                         example: QUOTE
                       triggerData:
                         type: object
@@ -49867,9 +49898,13 @@ components:
                           | `BANK_ACCOUNT_DETAILS`  | currencies  | list of
                           string |
 
+                          | `DATA_REFRESH`          | none          | empty
+                          object   |
+
 
                           This ID might be null if underlying action is a
-                          process like `REPAPERING`.
+                          process like `REPAPERING`. For `DATA_REFRESH`,
+                          `triggerData` is an empty object.
                         additionalProperties: true
                         example:
                           id: ba83s43a-f623-46f0-956d-196c13e2ab01
@@ -50010,7 +50045,7 @@ components:
                           a reference to a KYC process on the profile
 
                           that isn't related to a specific product (like
-                          `REFRESH_CYCLE` or `REPAPERING`).
+                          `DATA_REFRESH` or `REPAPERING`).
                         enum:
                           - QUOTE
                           - TRANSFER
@@ -50018,6 +50053,7 @@ components:
                           - ADD_MONEY
                           - CARD
                           - BANK_ACCOUNT_DETAILS
+                          - DATA_REFRESH
                         example: QUOTE
                       triggerData:
                         type: object
@@ -50053,9 +50089,13 @@ components:
                           | `BANK_ACCOUNT_DETAILS`  | currencies  | list of
                           string |
 
+                          | `DATA_REFRESH`          | none          | empty
+                          object   |
+
 
                           This ID might be null if underlying action is a
-                          process like `REPAPERING`.
+                          process like `REPAPERING`. For `DATA_REFRESH`,
+                          `triggerData` is an empty object.
                         additionalProperties: true
                         example:
                           id: ba83s43a-f623-46f0-956d-196c13e2ab01

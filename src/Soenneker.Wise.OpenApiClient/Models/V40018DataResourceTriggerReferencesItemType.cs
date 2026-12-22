@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Wise.OpenApiClient.Models
 {
-    /// <summary>Type of the underlying action/process this KYC Review is for. Usually a reference to which productthis KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profilethat isn&apos;t related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).</summary>
+    /// <summary>Type of the underlying action/process this KYC Review is for. Usually a reference to which productthis KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profilethat isn&apos;t related to a specific product (like `DATA_REFRESH` or `REPAPERING`).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum V40018DataResourceTriggerReferencesItemType
     {
@@ -30,6 +30,10 @@ namespace Soenneker.Wise.OpenApiClient.Models
         [EnumMember(Value = "BANK_ACCOUNT_DETAILS")]
         #pragma warning disable CS1591
         BankAccountDetails,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "DATA_REFRESH")]
+        #pragma warning disable CS1591
+        DataRefresh,
         #pragma warning restore CS1591
     }
 }
