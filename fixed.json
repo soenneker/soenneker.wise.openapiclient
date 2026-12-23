@@ -9845,7 +9845,7 @@
           "kyc-review"
         ],
         "summary": "Submit a KYC Requirement",
-        "description": "Submit a KYC requirement for a KYC Review. Select the requirement type you\u0027re submitting to see its request body, request sample and errors.\n\n{% requirement-type-select options=[\n  \u0022ACCOUNT_INTENT\u0022,\n  \u0022ACCOUNT_PURPOSE\u0022,\n  \u0022ANNUAL_VOLUME\u0022,\n  \u0022BUSINESS_ANNUAL_INCOME\u0022,\n  \u0022BUSINESS_AUTHORISATION_ID\u0022,\n  \u0022BUSINESS_AUTHORISATION_LETTER\u0022,\n  \u0022BUSINESS_CONTROLLING_PERSON\u0022,\n  \u0022BUSINESS_DIRECTORS_CHECK\u0022,\n  \u0022BUSINESS_INCOME_CLASSIFICATION\u0022,\n  \u0022BUSINESS_INCORPORATION_DATE\u0022,\n  \u0022BUSINESS_MONTHLY_VOLUME\u0022,\n  \u0022BUSINESS_OWNERSHIP_ATTESTATION\u0022,\n  \u0022BUSINESS_REGISTRATION_DOCS\u0022,\n  \u0022BUSINESS_SHAREHOLDER_CONTACT_DETAILS\u0022,\n  \u0022BUSINESS_SHAREHOLDERS_CHECK\u0022,\n  \u0022BUSINESS_SOURCE_OF_WEALTH\u0022,\n  \u0022BUSINESS_SOURCE_OF_WEALTH_INFO\u0022,\n  \u0022BUSINESS_SOURCE_OF_WEALTH_PROOF\u0022,\n  \u0022BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID\u0022,\n  \u0022BUSINESS_USE_CASE\u0022,\n  \u0022ID_DOCUMENT\u0022,\n  \u0022INCOME\u0022,\n  \u0022INDIA_TRANSFER_PURPOSE\u0022,\n  \u0022JPN_BUSINESS_CERT\u0022,\n  \u0022JPN_PERSONAL_MYNUMBER\u0022,\n  \u0022LEGAL_ENTITY_SHAREHOLDER\u0022,\n  \u0022PERSONAL_PROOF_OF_ADDRESS\u0022,\n  \u0022PROOF_OF_TRADING_ADDRESS\u0022,\n  \u0022SOURCE_OF_FUNDS\u0022,\n  \u0022SOURCE_OF_WEALTH\u0022,\n  \u0022SOURCE_OF_WEALTH_INFO\u0022,\n  \u0022SOURCE_OF_WEALTH_PROOF\u0022,\n  \u0022SSN_DECLARATION\u0022,\n  \u0022TAX_RESIDENCY\u0022,\n  \u0022USE_CASE_COUNTRIES\u0022\n] /%}\n\nTo find out which requirements you can submit, and for an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.\n",
+        "description": "Submit a KYC requirement for a KYC Review. Select the requirement type you\u0027re submitting to see its request body, request sample and errors.\n\n{% requirement-type-select options=[\n  \u0022ACCOUNT_INTENT\u0022,\n  \u0022ACCOUNT_PURPOSE\u0022,\n  \u0022ANNUAL_VOLUME\u0022,\n  \u0022BUSINESS_ANNUAL_INCOME\u0022,\n  \u0022BUSINESS_AUTHORISATION_ID\u0022,\n  \u0022BUSINESS_AUTHORISATION_LETTER\u0022,\n  \u0022BUSINESS_CONTROLLING_PERSON\u0022,\n  \u0022BUSINESS_DIRECTORS_CHECK\u0022,\n  \u0022BUSINESS_INCOME_CLASSIFICATION\u0022,\n  \u0022BUSINESS_INCORPORATION_DATE\u0022,\n  \u0022BUSINESS_MONTHLY_VOLUME\u0022,\n  \u0022BUSINESS_OWNERSHIP_ATTESTATION\u0022,\n  \u0022BUSINESS_REGISTRATION_DOCS\u0022,\n  \u0022BUSINESS_SHAREHOLDER_CONTACT_DETAILS\u0022,\n  \u0022BUSINESS_SHAREHOLDERS_CHECK\u0022,\n  \u0022BUSINESS_SOURCE_OF_WEALTH\u0022,\n  \u0022BUSINESS_SOURCE_OF_WEALTH_INFO\u0022,\n  \u0022BUSINESS_SOURCE_OF_WEALTH_PROOF\u0022,\n  \u0022BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID\u0022,\n  \u0022BUSINESS_USE_CASE\u0022,\n  \u0022ID_DOCUMENT\u0022,\n  \u0022INCOME\u0022,\n  \u0022INDIA_TRANSFER_PURPOSE\u0022,\n  \u0022JPN_BUSINESS_CERT\u0022,\n  \u0022JPN_PERSONAL_MYNUMBER\u0022,\n  \u0022LEGAL_ENTITY_SHAREHOLDER\u0022,\n  \u0022PERSONAL_PROOF_OF_ADDRESS\u0022,\n  \u0022PROOF_OF_TRADING_ADDRESS\u0022,\n  \u0022RIGHT_TO_RESIDE\u0022,\n  \u0022SOURCE_OF_FUNDS\u0022,\n  \u0022SOURCE_OF_WEALTH\u0022,\n  \u0022SOURCE_OF_WEALTH_INFO\u0022,\n  \u0022SOURCE_OF_WEALTH_PROOF\u0022,\n  \u0022SSN_DECLARATION\u0022,\n  \u0022TAX_RESIDENCY\u0022,\n  \u0022USE_CASE_COUNTRIES\u0022\n] /%}\n\nTo find out which requirements you can submit, and for an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.\n",
         "operationId": "KycReviewRequirementSubmit",
         "parameters": [
           {
@@ -10530,77 +10530,131 @@
                   "proof-of-trading-address--no-files-or-submission-data": {
                     "$ref": "#/components/examples/no-files-or-submission-data-29"
                   },
-                  "source-of-funds--missing-submission-data": {
+                  "right-to-reside--invalid-document-type": {
+                    "$ref": "#/components/examples/invalid-document-type-3"
+                  },
+                  "right-to-reside--invalid-issuing-country": {
+                    "$ref": "#/components/examples/invalid-issuing-country-2"
+                  },
+                  "right-to-reside--personal-profile-without-address": {
+                    "$ref": "#/components/examples/personal-profile-without-address"
+                  },
+                  "right-to-reside--wrong-number-of-files": {
+                    "$ref": "#/components/examples/wrong-number-of-files"
+                  },
+                  "right-to-reside--file-not-found": {
+                    "$ref": "#/components/examples/file-not-found-4"
+                  },
+                  "right-to-reside--unsupported-file-type": {
+                    "$ref": "#/components/examples/unsupported-file-type"
+                  },
+                  "right-to-reside--missing-front-side-file-name": {
+                    "$ref": "#/components/examples/missing-front-side-file-name-2"
+                  },
+                  "right-to-reside--missing-back-side-file-name": {
+                    "$ref": "#/components/examples/missing-back-side-file-name-2"
+                  },
+                  "right-to-reside--same-front-and-back-side-file-name": {
+                    "$ref": "#/components/examples/same-front-and-back-side-file-name"
+                  },
+                  "right-to-reside--missing-share-code": {
+                    "$ref": "#/components/examples/missing-share-code"
+                  },
+                  "right-to-reside--invalid-share-code": {
+                    "$ref": "#/components/examples/invalid-share-code"
+                  },
+                  "right-to-reside--files-with-share-code": {
+                    "$ref": "#/components/examples/files-with-share-code"
+                  },
+                  "right-to-reside--missing-submission-data": {
                     "$ref": "#/components/examples/missing-submission-data-30"
                   },
-                  "source-of-funds--invalid-submission-data": {
+                  "right-to-reside--invalid-submission-data": {
                     "$ref": "#/components/examples/invalid-submission-data-24"
                   },
-                  "source-of-funds--missing-kyc-review-id": {
+                  "right-to-reside--missing-kyc-review-id": {
                     "$ref": "#/components/examples/missing-kyc-review-id-30"
                   },
-                  "source-of-funds--kyc-review-not-accepting-submissions": {
+                  "right-to-reside--kyc-review-not-accepting-submissions": {
                     "$ref": "#/components/examples/kyc-review-not-accepting-submissions-30"
                   },
-                  "source-of-funds--unknown-requirement-type": {
+                  "right-to-reside--unknown-requirement-type": {
                     "$ref": "#/components/examples/unknown-requirement-type-30"
                   },
-                  "source-of-funds--no-files-or-submission-data": {
+                  "right-to-reside--no-files-or-submission-data": {
                     "$ref": "#/components/examples/no-files-or-submission-data-30"
                   },
-                  "source-of-wealth--missing-submission-data": {
+                  "source-of-funds--missing-submission-data": {
                     "$ref": "#/components/examples/missing-submission-data-31"
                   },
-                  "source-of-wealth--missing-kyc-review-id": {
-                    "$ref": "#/components/examples/missing-kyc-review-id-31"
-                  },
-                  "source-of-wealth--kyc-review-not-accepting-submissions": {
-                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-31"
-                  },
-                  "source-of-wealth--unknown-requirement-type": {
-                    "$ref": "#/components/examples/unknown-requirement-type-31"
-                  },
-                  "source-of-wealth--no-files-or-submission-data": {
-                    "$ref": "#/components/examples/no-files-or-submission-data-31"
-                  },
-                  "source-of-wealth-info--missing-submission-data": {
-                    "$ref": "#/components/examples/missing-submission-data-32"
-                  },
-                  "source-of-wealth-info--invalid-submission-data": {
+                  "source-of-funds--invalid-submission-data": {
                     "$ref": "#/components/examples/invalid-submission-data-25"
                   },
-                  "source-of-wealth-info--missing-kyc-review-id": {
+                  "source-of-funds--missing-kyc-review-id": {
+                    "$ref": "#/components/examples/missing-kyc-review-id-31"
+                  },
+                  "source-of-funds--kyc-review-not-accepting-submissions": {
+                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-31"
+                  },
+                  "source-of-funds--unknown-requirement-type": {
+                    "$ref": "#/components/examples/unknown-requirement-type-31"
+                  },
+                  "source-of-funds--no-files-or-submission-data": {
+                    "$ref": "#/components/examples/no-files-or-submission-data-31"
+                  },
+                  "source-of-wealth--missing-submission-data": {
+                    "$ref": "#/components/examples/missing-submission-data-32"
+                  },
+                  "source-of-wealth--missing-kyc-review-id": {
                     "$ref": "#/components/examples/missing-kyc-review-id-32"
                   },
-                  "source-of-wealth-info--kyc-review-not-accepting-submissions": {
+                  "source-of-wealth--kyc-review-not-accepting-submissions": {
                     "$ref": "#/components/examples/kyc-review-not-accepting-submissions-32"
                   },
-                  "source-of-wealth-info--unknown-requirement-type": {
+                  "source-of-wealth--unknown-requirement-type": {
                     "$ref": "#/components/examples/unknown-requirement-type-32"
                   },
-                  "source-of-wealth-info--no-files-or-submission-data": {
+                  "source-of-wealth--no-files-or-submission-data": {
                     "$ref": "#/components/examples/no-files-or-submission-data-32"
+                  },
+                  "source-of-wealth-info--missing-submission-data": {
+                    "$ref": "#/components/examples/missing-submission-data-33"
+                  },
+                  "source-of-wealth-info--invalid-submission-data": {
+                    "$ref": "#/components/examples/invalid-submission-data-26"
+                  },
+                  "source-of-wealth-info--missing-kyc-review-id": {
+                    "$ref": "#/components/examples/missing-kyc-review-id-33"
+                  },
+                  "source-of-wealth-info--kyc-review-not-accepting-submissions": {
+                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-33"
+                  },
+                  "source-of-wealth-info--unknown-requirement-type": {
+                    "$ref": "#/components/examples/unknown-requirement-type-33"
+                  },
+                  "source-of-wealth-info--no-files-or-submission-data": {
+                    "$ref": "#/components/examples/no-files-or-submission-data-33"
                   },
                   "source-of-wealth-info--amount-zero-or-negative": {
                     "$ref": "#/components/examples/amount-zero-or-negative-5"
                   },
                   "source-of-wealth-proof--missing-submission-data": {
-                    "$ref": "#/components/examples/missing-submission-data-33"
+                    "$ref": "#/components/examples/missing-submission-data-34"
                   },
                   "source-of-wealth-proof--invalid-submission-data": {
-                    "$ref": "#/components/examples/invalid-submission-data-26"
+                    "$ref": "#/components/examples/invalid-submission-data-27"
                   },
                   "source-of-wealth-proof--missing-kyc-review-id": {
-                    "$ref": "#/components/examples/missing-kyc-review-id-33"
+                    "$ref": "#/components/examples/missing-kyc-review-id-34"
                   },
                   "source-of-wealth-proof--kyc-review-not-accepting-submissions": {
-                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-33"
+                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-34"
                   },
                   "source-of-wealth-proof--unknown-requirement-type": {
-                    "$ref": "#/components/examples/unknown-requirement-type-33"
+                    "$ref": "#/components/examples/unknown-requirement-type-34"
                   },
                   "source-of-wealth-proof--no-files-or-submission-data": {
-                    "$ref": "#/components/examples/no-files-or-submission-data-33"
+                    "$ref": "#/components/examples/no-files-or-submission-data-34"
                   },
                   "ssn-declaration--invalid-ssn": {
                     "$ref": "#/components/examples/invalid-ssn"
@@ -10612,43 +10666,43 @@
                     "$ref": "#/components/examples/invalid-ssn-unavailable-reason"
                   },
                   "ssn-declaration--missing-submission-data": {
-                    "$ref": "#/components/examples/missing-submission-data-34"
+                    "$ref": "#/components/examples/missing-submission-data-35"
                   },
                   "ssn-declaration--invalid-submission-data": {
-                    "$ref": "#/components/examples/invalid-submission-data-27"
+                    "$ref": "#/components/examples/invalid-submission-data-28"
                   },
                   "ssn-declaration--missing-kyc-review-id": {
-                    "$ref": "#/components/examples/missing-kyc-review-id-34"
+                    "$ref": "#/components/examples/missing-kyc-review-id-35"
                   },
                   "ssn-declaration--kyc-review-not-accepting-submissions": {
-                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-34"
+                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-35"
                   },
                   "ssn-declaration--unknown-requirement-type": {
-                    "$ref": "#/components/examples/unknown-requirement-type-34"
+                    "$ref": "#/components/examples/unknown-requirement-type-35"
                   },
                   "ssn-declaration--no-files-or-submission-data": {
-                    "$ref": "#/components/examples/no-files-or-submission-data-34"
+                    "$ref": "#/components/examples/no-files-or-submission-data-35"
                   },
                   "tax-residency--invalid-golden-visa-declaration": {
                     "$ref": "#/components/examples/invalid-golden-visa-declaration"
                   },
                   "tax-residency--missing-submission-data": {
-                    "$ref": "#/components/examples/missing-submission-data-35"
+                    "$ref": "#/components/examples/missing-submission-data-36"
                   },
                   "tax-residency--invalid-submission-data": {
-                    "$ref": "#/components/examples/invalid-submission-data-28"
+                    "$ref": "#/components/examples/invalid-submission-data-29"
                   },
                   "tax-residency--missing-kyc-review-id": {
-                    "$ref": "#/components/examples/missing-kyc-review-id-35"
+                    "$ref": "#/components/examples/missing-kyc-review-id-36"
                   },
                   "tax-residency--kyc-review-not-accepting-submissions": {
-                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-35"
+                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-36"
                   },
                   "tax-residency--unknown-requirement-type": {
-                    "$ref": "#/components/examples/unknown-requirement-type-35"
+                    "$ref": "#/components/examples/unknown-requirement-type-36"
                   },
                   "tax-residency--no-files-or-submission-data": {
-                    "$ref": "#/components/examples/no-files-or-submission-data-35"
+                    "$ref": "#/components/examples/no-files-or-submission-data-36"
                   },
                   "use-case-countries--missing-use-case-countries": {
                     "$ref": "#/components/examples/missing-use-case-countries"
@@ -10657,22 +10711,22 @@
                     "$ref": "#/components/examples/invalid-country-codes"
                   },
                   "use-case-countries--missing-submission-data": {
-                    "$ref": "#/components/examples/missing-submission-data-36"
+                    "$ref": "#/components/examples/missing-submission-data-37"
                   },
                   "use-case-countries--invalid-submission-data": {
-                    "$ref": "#/components/examples/invalid-submission-data-29"
+                    "$ref": "#/components/examples/invalid-submission-data-30"
                   },
                   "use-case-countries--missing-kyc-review-id": {
-                    "$ref": "#/components/examples/missing-kyc-review-id-36"
+                    "$ref": "#/components/examples/missing-kyc-review-id-37"
                   },
                   "use-case-countries--kyc-review-not-accepting-submissions": {
-                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-36"
+                    "$ref": "#/components/examples/kyc-review-not-accepting-submissions-37"
                   },
                   "use-case-countries--unknown-requirement-type": {
-                    "$ref": "#/components/examples/unknown-requirement-type-36"
+                    "$ref": "#/components/examples/unknown-requirement-type-37"
                   },
                   "use-case-countries--no-files-or-submission-data": {
-                    "$ref": "#/components/examples/no-files-or-submission-data-36"
+                    "$ref": "#/components/examples/no-files-or-submission-data-37"
                   }
                 }
               }
@@ -33245,6 +33299,18 @@
         },
         "description": "High-quality image or PDF of a document verifying the physical location of the business operations. The document must clearly display the business name (or owner\u0027s name), the full trading address, an issue date, and the issuer\u0027s identity (e.g. bank or utility logo). Utility bills and bank statements must be less than 3 months old. Other documents (like tax bills, insurance policies, or licences) must be less than 12 months old.\n"
       },
+      "RightToReside": {
+        "title": "RIGHT_TO_RESIDE",
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/RightToResideDocumentUpload"
+          },
+          {
+            "$ref": "#/components/schemas/RightToResideUkEVisaShareCode"
+          }
+        ],
+        "description": "Evidence that the customer has the legal right to live in the country recorded in their personal profile\u0027s address.\n\nSubmit either a document or, for a customer living in the UK, a UK eVisa share code. Select **Document upload** or **UK eVisa share code** to see the required fields.\n\nFor a business KYC review, we record the evidence on the linked business representative\u0027s personal profile. The personal profile must have an address.\n\nFor accepted document types and issuing countries, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.\n"
+      },
       "SourceOfFunds": {
         "title": "SOURCE_OF_FUNDS",
         "required": [
@@ -33457,6 +33523,9 @@
           },
           {
             "$ref": "#/components/schemas/ProofOfTradingAddress"
+          },
+          {
+            "$ref": "#/components/schemas/RightToReside"
           },
           {
             "$ref": "#/components/schemas/SourceOfFunds"
@@ -39806,6 +39875,48 @@
         },
         "description": "For businesses with a US business address, submit the UBO\u0027s Social Security Number instead of an ID document. No files are needed."
       },
+      "RightToResideDocumentUpload": {
+        "title": "Document upload",
+        "required": [
+          "submissionData",
+          "files"
+        ],
+        "type": "object",
+        "properties": {
+          "submissionData": {
+            "$ref": "#/components/schemas/RightToResideDocumentUploadSubmissionData"
+          },
+          "files": {
+            "examples": [
+              [
+                "passport.jpg"
+              ]
+            ],
+            "maxItems": 2,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "description": "Upload 1 file, or 2 files for a document type with a front and back side. The file names must match \u0060frontSideFileName\u0060 and \u0060backSideFileName\u0060.\n\nAccepted file types: \u0060image/png\u0060 (\u0060.png\u0060) and \u0060image/jpeg\u0060 (\u0060.jpg\u0060 or \u0060.jpeg\u0060). For \u0060VISA\u0060 you can also upload \u0060application/pdf\u0060 (\u0060.pdf\u0060). The content type must match the file extension.\n\n\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n[\u0022passport.jpg\u0022]\n\u0060\u0060\u0060\n\n{% admonition type=\u0022warning\u0022 name=\u0022File names must match\u0022 %}\nFile names in \u0060submissionData\u0060 must exactly match the names of the uploaded files, including case. Use lowercase file extensions: \u0060.png\u0060, \u0060.jpg\u0060, \u0060.jpeg\u0060 or \u0060.pdf\u0060.\n{% /admonition %}\n"
+          }
+        },
+        "description": "Submit a document that shows the customer\u0027s right to reside. Upload the document in \u0060files\u0060, with file names matching \u0060frontSideFileName\u0060 and \u0060backSideFileName\u0060."
+      },
+      "RightToResideUkEVisaShareCode": {
+        "title": "UK eVisa share code",
+        "required": [
+          "submissionData"
+        ],
+        "type": "object",
+        "properties": {
+          "submissionData": {
+            "$ref": "#/components/schemas/RightToResideUkEVisaShareCodeSubmissionData"
+          }
+        },
+        "description": "For a customer residing in the UK, submit the customer\u0027s UK eVisa share code instead of a document. No files are needed, and files are rejected."
+      },
       "SourceOfFundsSubmissionDataDataCategory": {
         "type": "string",
         "description": "The origin category of the money. The accepted values depend on whether the profile is personal or business.",
@@ -45291,6 +45402,52 @@
         },
         "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022data\u0022: {\n    \u0022documentType\u0022: \u0022SSN\u0022,\n    \u0022shareholderId\u0022: \u0022489209\u0022,\n    \u0022ssn\u0022: \u0022555501234\u0022\n  },\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
       },
+      "RightToResideDocumentUploadSubmissionData": {
+        "required": [
+          "data",
+          "version",
+          "kycReviewId"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RightToResideDocumentUploadSubmissionDataData"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "kycReviewId": {
+            "type": "string",
+            "description": "The ID of the KYC Review this submission belongs to.",
+            "format": "uuid",
+            "example": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+          }
+        },
+        "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022data\u0022: {\n    \u0022documentType\u0022: \u0022PASSPORT\u0022,\n    \u0022issuingCountry\u0022: \u0022PL\u0022,\n    \u0022frontSideFileName\u0022: \u0022passport.jpg\u0022\n  },\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
+      },
+      "RightToResideUkEVisaShareCodeSubmissionData": {
+        "required": [
+          "data",
+          "version",
+          "kycReviewId"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RightToResideUkEVisaShareCodeSubmissionDataData"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "kycReviewId": {
+            "type": "string",
+            "description": "The ID of the KYC Review this submission belongs to.",
+            "format": "uuid",
+            "example": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+          }
+        },
+        "description": "\u0060\u0060\u0060json {% title=\u0022Example\u0022 %}\n{\n  \u0022data\u0022: {\n    \u0022documentType\u0022: \u0022EVISA_SHARE_CODE\u0022,\n    \u0022issuingCountry\u0022: \u0022GB\u0022,\n    \u0022shareCode\u0022: \u0022S12AB34CD\u0022\n  },\n  \u0022version\u0022: \u0022V1\u0022,\n  \u0022kycReviewId\u0022: \u002293a903ea-636c-4c86-a25c-cf6d2bd00e81\u0022\n}\n\u0060\u0060\u0060\n"
+      },
       "SsnDeclarationSubmissionDataSsnAvailableData": {
         "required": [
           "ssnNumber"
@@ -50072,6 +50229,60 @@
             "type": "string",
             "description": "The UBO\u0027s 9-digit Social Security Number, without dashes. It can\u0027t start with \u0060000\u0060 or \u0060666\u0060, have \u006000\u0060 as the 4th and 5th digits, or end with \u00600000\u0060.",
             "example": "555501234"
+          }
+        }
+      },
+      "RightToResideDocumentUploadSubmissionDataData": {
+        "required": [
+          "documentType",
+          "issuingCountry",
+          "frontSideFileName"
+        ],
+        "type": "object",
+        "properties": {
+          "documentType": {
+            "$ref": "#/components/schemas/RightToResideDocumentUploadSubmissionDataDataDocumentType"
+          },
+          "issuingCountry": {
+            "pattern": "^[A-Z]{2}$",
+            "type": "string",
+            "description": "The country that issued the document, as an uppercase ISO 3166-1 alpha-2 country code (for example, \u0060PL\u0060). The accepted countries depend on the customer\u0027s country of residence.",
+            "example": "PL"
+          },
+          "frontSideFileName": {
+            "type": "string",
+            "description": "The file name of the front side of the document. If you upload only one file, use its name. Must exactly match the name of an uploaded file.",
+            "example": "passport.jpg"
+          },
+          "backSideFileName": {
+            "type": "string",
+            "description": "The file name of the back side of the document. Required if the document type has a front and back side, and it must be different from \u0060frontSideFileName\u0060. Must exactly match the name of an uploaded file.",
+            "example": "id_card_back.jpg"
+          }
+        }
+      },
+      "RightToResideUkEVisaShareCodeSubmissionDataData": {
+        "required": [
+          "documentType",
+          "issuingCountry",
+          "shareCode"
+        ],
+        "type": "object",
+        "properties": {
+          "documentType": {
+            "$ref": "#/components/schemas/EvisaShareCodeDocumentType"
+          },
+          "issuingCountry": {
+            "pattern": "^[A-Z]{2}$",
+            "type": "string",
+            "description": "The country that issued the eVisa, as an uppercase ISO 3166-1 alpha-2 country code (for example, \u0060GB\u0060). The accepted countries depend on the customer\u0027s country of residence.",
+            "example": "GB"
+          },
+          "shareCode": {
+            "pattern": "^[sS][a-zA-Z0-9]{8}$",
+            "type": "string",
+            "description": "The customer\u0027s UK eVisa share code. It has 9 characters and starts with \u0060S\u0060, for example \u0060S12AB34CD\u0060.",
+            "example": "S12AB34CD"
           }
         }
       },
@@ -69068,6 +69279,66 @@
           ]
         }
       },
+      "RightToResideDocumentUploadSubmissionDataDataDocumentType": {
+        "enum": [
+          "PASSPORT",
+          "ID_CARD",
+          "RESIDENCE_PERMIT",
+          "VISA",
+          "REFUGEE_IDENTITY_DOCUMENT",
+          "WORK_PERMIT"
+        ],
+        "type": "string",
+        "description": "The type of document. Which values are accepted depends on the customer\u0027s country of residence. \u0060WORK_PERMIT\u0060 is accepted for some countries only.",
+        "example": "PASSPORT",
+        "x-ms-enum": {
+          "name": "RightToResideDocumentUploadSubmissionDataDataDocumentType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PASSPORT",
+              "name": "Passport"
+            },
+            {
+              "value": "ID_CARD",
+              "name": "IdCard"
+            },
+            {
+              "value": "RESIDENCE_PERMIT",
+              "name": "ResidencePermit"
+            },
+            {
+              "value": "VISA",
+              "name": "Visa"
+            },
+            {
+              "value": "REFUGEE_IDENTITY_DOCUMENT",
+              "name": "RefugeeIdentityDocument"
+            },
+            {
+              "value": "WORK_PERMIT",
+              "name": "WorkPermit"
+            }
+          ]
+        }
+      },
+      "EvisaShareCodeDocumentType": {
+        "enum": [
+          "EVISA_SHARE_CODE"
+        ],
+        "type": "string",
+        "example": "EVISA_SHARE_CODE",
+        "x-ms-enum": {
+          "name": "EvisaShareCodeDocumentType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "EVISA_SHARE_CODE",
+              "name": "EvisaShareCode"
+            }
+          ]
+        }
+      },
       "TaxResidencySubmissionDataGoldenVisaDeclarationsDataTaxInfoListItemSkipReason": {
         "enum": [
           "TAX_EXEMPT",
@@ -72290,6 +72561,7 @@
           "LEGAL_ENTITY_SHAREHOLDER",
           "PERSONAL_PROOF_OF_ADDRESS",
           "PROOF_OF_TRADING_ADDRESS",
+          "RIGHT_TO_RESIDE",
           "SOURCE_OF_FUNDS",
           "SOURCE_OF_WEALTH",
           "SOURCE_OF_WEALTH_INFO",
@@ -72414,6 +72686,10 @@
             {
               "value": "PROOF_OF_TRADING_ADDRESS",
               "name": "ProofOfTradingAddress"
+            },
+            {
+              "value": "RIGHT_TO_RESIDE",
+              "name": "RightToReside"
             },
             {
               "value": "SOURCE_OF_FUNDS",
@@ -80005,7 +80281,347 @@
           "errors": []
         }
       },
+      "invalid-document-type-3": {
+        "summary": "RIGHT_TO_RESIDE: Invalid document type",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_value",
+              "ref": "documentType",
+              "detail": "Invalid documentType provided for a customer residing in GB",
+              "attributes": {
+                "acceptedValues": [
+                  "PASSPORT",
+                  "EVISA_SHARE_CODE",
+                  "VISA"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invalid-issuing-country-2": {
+        "summary": "RIGHT_TO_RESIDE: Invalid issuing country",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_value",
+              "ref": "issuingCountry",
+              "detail": "Invalid issuingCountry provided for a customer residing in GB",
+              "attributes": {
+                "acceptedValues": [
+                  "AT",
+                  "BE",
+                  "BG",
+                  "BL",
+                  "CH",
+                  "CY",
+                  "CZ",
+                  "DE",
+                  "DK",
+                  "EE",
+                  "ES",
+                  "FI",
+                  "FR",
+                  "GB",
+                  "GF",
+                  "GP",
+                  "GR",
+                  "HR",
+                  "HU",
+                  "IE",
+                  "IS",
+                  "IT",
+                  "LI",
+                  "LT",
+                  "LU",
+                  "LV",
+                  "MF",
+                  "MQ",
+                  "MT",
+                  "NL",
+                  "NO",
+                  "PL",
+                  "PT",
+                  "RE",
+                  "RO",
+                  "SE",
+                  "SI",
+                  "SK",
+                  "YT"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "personal-profile-without-address": {
+        "summary": "RIGHT_TO_RESIDE: Personal profile has no address",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "profileId",
+              "detail": "The customer\u0027s residence country is unknown, add an address to the customer\u0027s personal profile"
+            }
+          ]
+        }
+      },
+      "wrong-number-of-files": {
+        "summary": "RIGHT_TO_RESIDE: Wrong number of files",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "files",
+              "detail": "Exactly 1 file(s) must be submitted for documentType PASSPORT"
+            }
+          ]
+        }
+      },
+      "file-not-found-4": {
+        "summary": "RIGHT_TO_RESIDE: File not found",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "files",
+              "detail": "No file was provided with the specified fileName: passport.jpg"
+            }
+          ]
+        }
+      },
+      "unsupported-file-type": {
+        "summary": "RIGHT_TO_RESIDE: Unsupported file type",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_value",
+              "ref": "files",
+              "detail": "File passport.pdf has unsupported content type application/pdf for documentType PASSPORT",
+              "attributes": {
+                "acceptedValues": [
+                  "image/jpeg",
+                  "image/jpg",
+                  "image/png"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "missing-front-side-file-name-2": {
+        "summary": "RIGHT_TO_RESIDE: Missing front side file name",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "frontSideFileName",
+              "detail": "frontSideFileName field is missing in the request"
+            }
+          ]
+        }
+      },
+      "missing-back-side-file-name-2": {
+        "summary": "RIGHT_TO_RESIDE: Missing back side file name",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "backSideFileName",
+              "detail": "backSideFileName field is missing in the request, documentType ID_CARD has two sides"
+            }
+          ]
+        }
+      },
+      "same-front-and-back-side-file-name": {
+        "summary": "RIGHT_TO_RESIDE: Same front and back side file name",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "backSideFileName",
+              "detail": "backSideFileName must be different from frontSideFileName"
+            }
+          ]
+        }
+      },
+      "missing-share-code": {
+        "summary": "RIGHT_TO_RESIDE: Missing share code",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "missing_value",
+              "ref": "shareCode",
+              "detail": "shareCode field is missing in the request, documentType EVISA_SHARE_CODE requires it"
+            }
+          ]
+        }
+      },
+      "invalid-share-code": {
+        "summary": "RIGHT_TO_RESIDE: Invalid share code",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_format",
+              "ref": "shareCode",
+              "detail": "shareCode is invalid"
+            }
+          ]
+        }
+      },
+      "files-with-share-code": {
+        "summary": "RIGHT_TO_RESIDE: Files sent with share code",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "files",
+              "detail": "files must not be submitted for documentType EVISA_SHARE_CODE"
+            }
+          ]
+        }
+      },
       "missing-submission-data-30": {
+        "summary": "RIGHT_TO_RESIDE: Missing submission data",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_value",
+              "ref": "submissionData",
+              "detail": "submissionData must not be empty"
+            }
+          ]
+        }
+      },
+      "invalid-submission-data-24": {
+        "summary": "RIGHT_TO_RESIDE: Invalid submission data",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_request",
+              "ref": "submissionData",
+              "detail": "submitted data is invalid"
+            }
+          ]
+        }
+      },
+      "missing-kyc-review-id-30": {
+        "summary": "RIGHT_TO_RESIDE: Missing KYC review ID",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_value",
+              "ref": "submissionData.kycReviewId",
+              "detail": "kycReviewId must not be empty"
+            }
+          ]
+        }
+      },
+      "kyc-review-not-accepting-submissions-30": {
+        "summary": "RIGHT_TO_RESIDE: KYC review not accepting submissions",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_value",
+              "ref": "kycReview.status",
+              "detail": "KYC Requirements can only be provided if the KycReview status is WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS"
+            }
+          ]
+        }
+      },
+      "unknown-requirement-type-30": {
+        "summary": "RIGHT_TO_RESIDE: Unknown requirement type",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": [
+            {
+              "code": "invalid_value",
+              "ref": "requirementKey",
+              "detail": "Unknown requirement key: {requirementKey}"
+            }
+          ]
+        }
+      },
+      "no-files-or-submission-data-30": {
+        "summary": "RIGHT_TO_RESIDE: No files or submission data",
+        "value": {
+          "type": "/errors/types/validation",
+          "title": "Validation Error",
+          "status": 400,
+          "detail": "No files or submissionData is submitted",
+          "instance": "/v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE",
+          "errors": []
+        }
+      },
+      "missing-submission-data-31": {
         "summary": "SOURCE_OF_FUNDS: Missing submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80021,7 +80637,7 @@
           ]
         }
       },
-      "invalid-submission-data-24": {
+      "invalid-submission-data-25": {
         "summary": "SOURCE_OF_FUNDS: Invalid submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80037,7 +80653,7 @@
           ]
         }
       },
-      "missing-kyc-review-id-30": {
+      "missing-kyc-review-id-31": {
         "summary": "SOURCE_OF_FUNDS: Missing KYC review ID",
         "value": {
           "type": "/errors/types/validation",
@@ -80053,7 +80669,7 @@
           ]
         }
       },
-      "kyc-review-not-accepting-submissions-30": {
+      "kyc-review-not-accepting-submissions-31": {
         "summary": "SOURCE_OF_FUNDS: KYC review not accepting submissions",
         "value": {
           "type": "/errors/types/validation",
@@ -80069,7 +80685,7 @@
           ]
         }
       },
-      "unknown-requirement-type-30": {
+      "unknown-requirement-type-31": {
         "summary": "SOURCE_OF_FUNDS: Unknown requirement type",
         "value": {
           "type": "/errors/types/validation",
@@ -80085,7 +80701,7 @@
           ]
         }
       },
-      "no-files-or-submission-data-30": {
+      "no-files-or-submission-data-31": {
         "summary": "SOURCE_OF_FUNDS: No files or submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80096,7 +80712,7 @@
           "errors": []
         }
       },
-      "missing-submission-data-31": {
+      "missing-submission-data-32": {
         "summary": "SOURCE_OF_WEALTH: Missing submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80112,7 +80728,7 @@
           ]
         }
       },
-      "missing-kyc-review-id-31": {
+      "missing-kyc-review-id-32": {
         "summary": "SOURCE_OF_WEALTH: Missing KYC review ID",
         "value": {
           "type": "/errors/types/validation",
@@ -80128,7 +80744,7 @@
           ]
         }
       },
-      "kyc-review-not-accepting-submissions-31": {
+      "kyc-review-not-accepting-submissions-32": {
         "summary": "SOURCE_OF_WEALTH: KYC review not accepting submissions",
         "value": {
           "type": "/errors/types/validation",
@@ -80144,7 +80760,7 @@
           ]
         }
       },
-      "unknown-requirement-type-31": {
+      "unknown-requirement-type-32": {
         "summary": "SOURCE_OF_WEALTH: Unknown requirement type",
         "value": {
           "type": "/errors/types/validation",
@@ -80160,7 +80776,7 @@
           ]
         }
       },
-      "no-files-or-submission-data-31": {
+      "no-files-or-submission-data-32": {
         "summary": "SOURCE_OF_WEALTH: No files or submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80171,7 +80787,7 @@
           "errors": []
         }
       },
-      "missing-submission-data-32": {
+      "missing-submission-data-33": {
         "summary": "SOURCE_OF_WEALTH_INFO: Missing submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80187,7 +80803,7 @@
           ]
         }
       },
-      "invalid-submission-data-25": {
+      "invalid-submission-data-26": {
         "summary": "SOURCE_OF_WEALTH_INFO: Invalid submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80203,7 +80819,7 @@
           ]
         }
       },
-      "missing-kyc-review-id-32": {
+      "missing-kyc-review-id-33": {
         "summary": "SOURCE_OF_WEALTH_INFO: Missing KYC review ID",
         "value": {
           "type": "/errors/types/validation",
@@ -80219,7 +80835,7 @@
           ]
         }
       },
-      "kyc-review-not-accepting-submissions-32": {
+      "kyc-review-not-accepting-submissions-33": {
         "summary": "SOURCE_OF_WEALTH_INFO: KYC review not accepting submissions",
         "value": {
           "type": "/errors/types/validation",
@@ -80235,7 +80851,7 @@
           ]
         }
       },
-      "unknown-requirement-type-32": {
+      "unknown-requirement-type-33": {
         "summary": "SOURCE_OF_WEALTH_INFO: Unknown requirement type",
         "value": {
           "type": "/errors/types/validation",
@@ -80251,7 +80867,7 @@
           ]
         }
       },
-      "no-files-or-submission-data-32": {
+      "no-files-or-submission-data-33": {
         "summary": "SOURCE_OF_WEALTH_INFO: No files or submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80273,7 +80889,7 @@
           "errors": []
         }
       },
-      "missing-submission-data-33": {
+      "missing-submission-data-34": {
         "summary": "SOURCE_OF_WEALTH_PROOF: Missing submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80289,7 +80905,7 @@
           ]
         }
       },
-      "invalid-submission-data-26": {
+      "invalid-submission-data-27": {
         "summary": "SOURCE_OF_WEALTH_PROOF: Invalid submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80305,7 +80921,7 @@
           ]
         }
       },
-      "missing-kyc-review-id-33": {
+      "missing-kyc-review-id-34": {
         "summary": "SOURCE_OF_WEALTH_PROOF: Missing KYC review ID",
         "value": {
           "type": "/errors/types/validation",
@@ -80321,7 +80937,7 @@
           ]
         }
       },
-      "kyc-review-not-accepting-submissions-33": {
+      "kyc-review-not-accepting-submissions-34": {
         "summary": "SOURCE_OF_WEALTH_PROOF: KYC review not accepting submissions",
         "value": {
           "type": "/errors/types/validation",
@@ -80337,7 +80953,7 @@
           ]
         }
       },
-      "unknown-requirement-type-33": {
+      "unknown-requirement-type-34": {
         "summary": "SOURCE_OF_WEALTH_PROOF: Unknown requirement type",
         "value": {
           "type": "/errors/types/validation",
@@ -80353,7 +80969,7 @@
           ]
         }
       },
-      "no-files-or-submission-data-33": {
+      "no-files-or-submission-data-34": {
         "summary": "SOURCE_OF_WEALTH_PROOF: No files or submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80422,7 +81038,7 @@
           ]
         }
       },
-      "missing-submission-data-34": {
+      "missing-submission-data-35": {
         "summary": "SSN_DECLARATION: Missing submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80438,7 +81054,7 @@
           ]
         }
       },
-      "invalid-submission-data-27": {
+      "invalid-submission-data-28": {
         "summary": "SSN_DECLARATION: Invalid submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80454,7 +81070,7 @@
           ]
         }
       },
-      "missing-kyc-review-id-34": {
+      "missing-kyc-review-id-35": {
         "summary": "SSN_DECLARATION: Missing KYC review ID",
         "value": {
           "type": "/errors/types/validation",
@@ -80470,7 +81086,7 @@
           ]
         }
       },
-      "kyc-review-not-accepting-submissions-34": {
+      "kyc-review-not-accepting-submissions-35": {
         "summary": "SSN_DECLARATION: KYC review not accepting submissions",
         "value": {
           "type": "/errors/types/validation",
@@ -80486,7 +81102,7 @@
           ]
         }
       },
-      "unknown-requirement-type-34": {
+      "unknown-requirement-type-35": {
         "summary": "SSN_DECLARATION: Unknown requirement type",
         "value": {
           "type": "/errors/types/validation",
@@ -80502,7 +81118,7 @@
           ]
         }
       },
-      "no-files-or-submission-data-34": {
+      "no-files-or-submission-data-35": {
         "summary": "SSN_DECLARATION: No files or submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80536,7 +81152,7 @@
           ]
         }
       },
-      "missing-submission-data-35": {
+      "missing-submission-data-36": {
         "summary": "TAX_RESIDENCY: Missing submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80552,7 +81168,7 @@
           ]
         }
       },
-      "invalid-submission-data-28": {
+      "invalid-submission-data-29": {
         "summary": "TAX_RESIDENCY: Invalid submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80568,7 +81184,7 @@
           ]
         }
       },
-      "missing-kyc-review-id-35": {
+      "missing-kyc-review-id-36": {
         "summary": "TAX_RESIDENCY: Missing KYC review ID",
         "value": {
           "type": "/errors/types/validation",
@@ -80584,7 +81200,7 @@
           ]
         }
       },
-      "kyc-review-not-accepting-submissions-35": {
+      "kyc-review-not-accepting-submissions-36": {
         "summary": "TAX_RESIDENCY: KYC review not accepting submissions",
         "value": {
           "type": "/errors/types/validation",
@@ -80600,7 +81216,7 @@
           ]
         }
       },
-      "unknown-requirement-type-35": {
+      "unknown-requirement-type-36": {
         "summary": "TAX_RESIDENCY: Unknown requirement type",
         "value": {
           "type": "/errors/types/validation",
@@ -80616,7 +81232,7 @@
           ]
         }
       },
-      "no-files-or-submission-data-35": {
+      "no-files-or-submission-data-36": {
         "summary": "TAX_RESIDENCY: No files or submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80659,7 +81275,7 @@
           ]
         }
       },
-      "missing-submission-data-36": {
+      "missing-submission-data-37": {
         "summary": "USE_CASE_COUNTRIES: Missing submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80675,7 +81291,7 @@
           ]
         }
       },
-      "invalid-submission-data-29": {
+      "invalid-submission-data-30": {
         "summary": "USE_CASE_COUNTRIES: Invalid submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -80691,7 +81307,7 @@
           ]
         }
       },
-      "missing-kyc-review-id-36": {
+      "missing-kyc-review-id-37": {
         "summary": "USE_CASE_COUNTRIES: Missing KYC review ID",
         "value": {
           "type": "/errors/types/validation",
@@ -80707,7 +81323,7 @@
           ]
         }
       },
-      "kyc-review-not-accepting-submissions-36": {
+      "kyc-review-not-accepting-submissions-37": {
         "summary": "USE_CASE_COUNTRIES: KYC review not accepting submissions",
         "value": {
           "type": "/errors/types/validation",
@@ -80723,7 +81339,7 @@
           ]
         }
       },
-      "unknown-requirement-type-36": {
+      "unknown-requirement-type-37": {
         "summary": "USE_CASE_COUNTRIES: Unknown requirement type",
         "value": {
           "type": "/errors/types/validation",
@@ -80739,7 +81355,7 @@
           ]
         }
       },
-      "no-files-or-submission-data-36": {
+      "no-files-or-submission-data-37": {
         "summary": "USE_CASE_COUNTRIES: No files or submission data",
         "value": {
           "type": "/errors/types/validation",
@@ -84031,6 +84647,66 @@
         }
       ]
     },
+    "RightToReside2": {
+      "title": "RIGHT_TO_RESIDE",
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/RightToReside2InvalidDocumentType"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2InvalidIssuingCountry"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2PersonalProfileHasNoAddress"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2WrongNumberOfFiles"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2FileNotFound"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2UnsupportedFileType"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2MissingFrontSideFileName"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2MissingBackSideFileName"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2SameFrontAndBackSideFileName"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2MissingShareCode"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2InvalidShareCode"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2FilesSentWithShareCode"
+        },
+        {
+          "$ref": "#/components/schemas/MissingSubmissionData"
+        },
+        {
+          "$ref": "#/components/schemas/InvalidSubmissionData"
+        },
+        {
+          "$ref": "#/components/schemas/MissingKycReviewId"
+        },
+        {
+          "$ref": "#/components/schemas/KycReviewNotAcceptingSubmissions"
+        },
+        {
+          "$ref": "#/components/schemas/UnknownRequirementType"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2NoFilesOrSubmissionData"
+        }
+      ],
+      "description": "Returns all validation errors together in one \u0060errors\u0060 array. Each error has the \u0060ref\u0060 of the field it applies to.\n"
+    },
     "SourceOfFunds2": {
       "title": "SOURCE_OF_FUNDS",
       "anyOf": [
@@ -84298,6 +84974,9 @@
         },
         {
           "$ref": "#/components/schemas/ProofOfTradingAddress2"
+        },
+        {
+          "$ref": "#/components/schemas/RightToReside2"
         },
         {
           "$ref": "#/components/schemas/SourceOfFunds2"
@@ -87973,6 +88652,153 @@
         }
       }
     },
+    "RightToReside2InvalidDocumentTypeAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2InvalidDocumentTypeAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2InvalidIssuingCountryAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2InvalidIssuingCountryAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2PersonalProfileHasNoAddressAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2WrongNumberOfFilesAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2WrongNumberOfFilesAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2FileNotFoundAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2FileNotFoundAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2UnsupportedFileTypeAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2UnsupportedFileTypeAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2MissingFrontSideFileNameAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2MissingFrontSideFileNameAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2MissingBackSideFileNameAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2MissingBackSideFileNameAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2SameFrontAndBackSideFileNameAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2MissingShareCodeAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2MissingShareCodeAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2InvalidShareCodeAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2InvalidShareCodeAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2FilesSentWithShareCodeAllOf2": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2FilesSentWithShareCodeAllOf2ErrorsItem"
+          }
+        }
+      }
+    },
+    "RightToReside2NoFilesOrSubmissionDataAllOf2": {
+      "type": "object",
+      "properties": {
+        "detail": {
+          "$ref": "#/components/schemas/RightToReside2NoFilesOrSubmissionDataAllOf2Detail"
+        },
+        "errors": {
+          "maxItems": 0,
+          "type": "array",
+          "items": {
+            "description": "Fallback array item schema"
+          }
+        }
+      }
+    },
     "SourceOfFunds2NoFilesOrSubmissionDataAllOf2": {
       "type": "object",
       "properties": {
@@ -88967,6 +89793,183 @@
         }
       }
     },
+    "RightToReside2InvalidDocumentTypeAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2InvalidDocumentTypeAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2InvalidDocumentTypeAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/components/schemas/RightToReside2InvalidDocumentTypeAllOf2ErrorsItemAttributes"
+        }
+      }
+    },
+    "RightToReside2InvalidIssuingCountryAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2InvalidIssuingCountryAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2InvalidIssuingCountryAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/components/schemas/RightToReside2InvalidIssuingCountryAllOf2ErrorsItemAttributes"
+        }
+      }
+    },
+    "RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2WrongNumberOfFilesAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2WrongNumberOfFilesAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2WrongNumberOfFilesAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2FileNotFoundAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2FileNotFoundAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2FileNotFoundAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2UnsupportedFileTypeAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2UnsupportedFileTypeAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2UnsupportedFileTypeAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/components/schemas/RightToReside2UnsupportedFileTypeAllOf2ErrorsItemAttributes"
+        }
+      }
+    },
+    "RightToReside2MissingFrontSideFileNameAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2MissingFrontSideFileNameAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/FrontSideFileNameRefEnum"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2MissingBackSideFileNameAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2MissingBackSideFileNameAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2MissingBackSideFileNameAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2MissingShareCodeAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2MissingShareCodeAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/ShareCodeRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2InvalidShareCodeAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/InvalidFormatCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2InvalidShareCodeAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "RightToReside2FilesSentWithShareCodeAllOf2ErrorsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/components/schemas/RightToReside2FilesSentWithShareCodeAllOf2ErrorsItemCode"
+        },
+        "ref": {
+          "$ref": "#/components/schemas/RightToReside2FilesSentWithShareCodeAllOf2ErrorsItemRef"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
     "SsnDeclaration2InvalidSsnAllOf2ErrorsItem": {
       "type": "object",
       "properties": {
@@ -89260,6 +90263,39 @@
             "type": "string"
           },
           "description": "Every ID document type."
+        }
+      }
+    },
+    "RightToReside2InvalidDocumentTypeAllOf2ErrorsItemAttributes": {
+      "type": "object",
+      "properties": {
+        "acceptedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "RightToReside2InvalidIssuingCountryAllOf2ErrorsItemAttributes": {
+      "type": "object",
+      "properties": {
+        "acceptedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "RightToReside2UnsupportedFileTypeAllOf2ErrorsItemAttributes": {
+      "type": "object",
+      "properties": {
+        "acceptedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -91920,6 +92956,426 @@
       },
       "description": "\u0060errors\u0060 is empty, and \u0060detail\u0060 is \u0060No files or submissionData is submitted\u0060: you sent neither \u0060submissionData.data\u0060 nor files.\n"
     },
+    "RightToReside2InvalidDocumentType": {
+      "title": "Invalid document type",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2InvalidDocumentTypeAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_value\u0060 on \u0060documentType\u0060, with the message \u0060Invalid documentType provided for a customer residing in GB\u0060.\n\nThe \u0060documentType\u0060 isn\u0027t accepted for the customer\u0027s country of residence. The message ends with the country code.\n\n\u0060attributes.acceptedValues\u0060: the document types accepted for that country.\n"
+    },
+    "RightToReside2InvalidIssuingCountry": {
+      "title": "Invalid issuing country",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2InvalidIssuingCountryAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_value\u0060 on \u0060issuingCountry\u0060, with the message \u0060Invalid issuingCountry provided for a customer residing in GB\u0060.\n\nThe \u0060issuingCountry\u0060 isn\u0027t accepted for the customer\u0027s country of residence. The message ends with the country code.\n\n\u0060attributes.acceptedValues\u0060: the country codes accepted for that country.\n"
+    },
+    "RightToReside2PersonalProfileHasNoAddress": {
+      "title": "Personal profile has no address",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_request\u0060 on \u0060profileId\u0060, with the message \u0060The customer\u0027s residence country is unknown, add an address to the customer\u0027s personal profile\u0060.\n\nThe customer\u0027s personal profile has no address, so Wise can\u0027t tell which documents are accepted. Add an address to the personal profile, then submit again.\n"
+    },
+    "RightToReside2WrongNumberOfFiles": {
+      "title": "Wrong number of files",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2WrongNumberOfFilesAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_request\u0060 on \u0060files\u0060, with the message \u0060Exactly 1 file(s) must be submitted for documentType PASSPORT\u0060.\n\nYou uploaded a different number of files than the document type needs. The message says how many.\n"
+    },
+    "RightToReside2FileNotFound": {
+      "title": "File not found",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2FileNotFoundAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_request\u0060 on \u0060files\u0060, with the message \u0060No file was provided with the specified fileName: passport.jpg\u0060.\n\nNone of the uploaded files has the name you gave in \u0060frontSideFileName\u0060 or \u0060backSideFileName\u0060.\n"
+    },
+    "RightToReside2UnsupportedFileType": {
+      "title": "Unsupported file type",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2UnsupportedFileTypeAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_value\u0060 on \u0060files\u0060, with the message \u0060File passport.pdf has unsupported content type application/pdf for documentType PASSPORT\u0060.\n\nA file has a content type that isn\u0027t accepted for the document type. Only \u0060VISA\u0060 accepts PDF.\n\n\u0060attributes.acceptedValues\u0060: the accepted content types.\n"
+    },
+    "RightToReside2MissingFrontSideFileName": {
+      "title": "Missing front side file name",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2MissingFrontSideFileNameAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_request\u0060 on \u0060frontSideFileName\u0060, with the message \u0060frontSideFileName field is missing in the request\u0060.\n\nYou submitted a document without \u0060frontSideFileName\u0060.\n"
+    },
+    "RightToReside2MissingBackSideFileName": {
+      "title": "Missing back side file name",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2MissingBackSideFileNameAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_request\u0060 on \u0060backSideFileName\u0060, with the message \u0060backSideFileName field is missing in the request, documentType ID_CARD has two sides\u0060.\n\nThe document type has a front and back side, and \u0060backSideFileName\u0060 is missing.\n"
+    },
+    "RightToReside2SameFrontAndBackSideFileName": {
+      "title": "Same front and back side file name",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_request\u0060 on \u0060backSideFileName\u0060, with the message \u0060backSideFileName must be different from frontSideFileName\u0060.\n\n\u0060backSideFileName\u0060 is the same as \u0060frontSideFileName\u0060.\n"
+    },
+    "RightToReside2MissingShareCode": {
+      "title": "Missing share code",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2MissingShareCodeAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060missing_value\u0060 on \u0060shareCode\u0060, with the message \u0060shareCode field is missing in the request, documentType EVISA_SHARE_CODE requires it\u0060.\n\nYou used \u0060EVISA_SHARE_CODE\u0060 without a \u0060shareCode\u0060.\n"
+    },
+    "RightToReside2InvalidShareCode": {
+      "title": "Invalid share code",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2InvalidShareCodeAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_format\u0060 on \u0060shareCode\u0060, with the message \u0060shareCode is invalid\u0060.\n\nThe \u0060shareCode\u0060 doesn\u0027t have the format of a UK eVisa share code: \u0060S\u0060 followed by 8 letters or digits.\n"
+    },
+    "RightToReside2FilesSentWithShareCode": {
+      "title": "Files sent with share code",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RightToReside2FilesSentWithShareCodeAllOf2ErrorsItem"
+          }
+        }
+      },
+      "description": "\u0060invalid_request\u0060 on \u0060files\u0060, with the message \u0060files must not be submitted for documentType EVISA_SHARE_CODE\u0060.\n\nYou sent files or file names with \u0060EVISA_SHARE_CODE\u0060.\n"
+    },
+    "RightToReside2NoFilesOrSubmissionData": {
+      "title": "No files or submission data",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The error type. Always \u0060/errors/types/validation\u0060 for these errors.",
+          "example": "/errors/types/validation"
+        },
+        "title": {
+          "type": "string",
+          "description": "A short summary of the error type.",
+          "example": "Validation Error"
+        },
+        "status": {
+          "type": "integer",
+          "description": "The HTTP status code.",
+          "example": 400
+        },
+        "instance": {
+          "type": "string",
+          "description": "The path of the request."
+        },
+        "detail": {
+          "$ref": "#/components/schemas/RightToReside2NoFilesOrSubmissionDataAllOf2Detail"
+        },
+        "errors": {
+          "maxItems": 0,
+          "type": "array",
+          "items": {
+            "description": "Fallback array item schema"
+          }
+        }
+      },
+      "description": "\u0060errors\u0060 is empty, and \u0060detail\u0060 is \u0060No files or submissionData is submitted\u0060: you sent neither \u0060submissionData.data\u0060 nor files.\n"
+    },
     "SourceOfFunds2NoFilesOrSubmissionData": {
       "title": "No files or submission data",
       "type": "object",
@@ -93904,6 +95360,23 @@
         ]
       }
     },
+    "RightToReside2NoFilesOrSubmissionDataAllOf2Detail": {
+      "enum": [
+        "No files or submissionData is submitted"
+      ],
+      "type": "string",
+      "x-client-original-const": "No files or submissionData is submitted",
+      "x-ms-enum": {
+        "name": "RightToReside2NoFilesOrSubmissionDataAllOf2Detail",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "No files or submissionData is submitted",
+            "name": "NoFilesOrSubmissionDataIsSubmitted"
+          }
+        ]
+      }
+    },
     "SourceOfFunds2NoFilesOrSubmissionDataAllOf2Detail": {
       "enum": [
         "No files or submissionData is submitted"
@@ -95289,6 +96762,414 @@
       "x-client-original-const": "files",
       "x-ms-enum": {
         "name": "JpnPersonalMynumber2FileNotFoundAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "files",
+            "name": "Files"
+          }
+        ]
+      }
+    },
+    "RightToReside2InvalidDocumentTypeAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_value"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_value",
+      "x-ms-enum": {
+        "name": "RightToReside2InvalidDocumentTypeAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_value",
+            "name": "InvalidValue"
+          }
+        ]
+      }
+    },
+    "RightToReside2InvalidDocumentTypeAllOf2ErrorsItemRef": {
+      "enum": [
+        "documentType"
+      ],
+      "type": "string",
+      "x-client-original-const": "documentType",
+      "x-ms-enum": {
+        "name": "RightToReside2InvalidDocumentTypeAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "documentType",
+            "name": "DocumentType"
+          }
+        ]
+      }
+    },
+    "RightToReside2InvalidIssuingCountryAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_value"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_value",
+      "x-ms-enum": {
+        "name": "RightToReside2InvalidIssuingCountryAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_value",
+            "name": "InvalidValue"
+          }
+        ]
+      }
+    },
+    "RightToReside2InvalidIssuingCountryAllOf2ErrorsItemRef": {
+      "enum": [
+        "issuingCountry"
+      ],
+      "type": "string",
+      "x-client-original-const": "issuingCountry",
+      "x-ms-enum": {
+        "name": "RightToReside2InvalidIssuingCountryAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "issuingCountry",
+            "name": "IssuingCountry"
+          }
+        ]
+      }
+    },
+    "RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_request"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_request",
+      "x-ms-enum": {
+        "name": "RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_request",
+            "name": "InvalidRequest"
+          }
+        ]
+      }
+    },
+    "RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItemRef": {
+      "enum": [
+        "profileId"
+      ],
+      "type": "string",
+      "x-client-original-const": "profileId",
+      "x-ms-enum": {
+        "name": "RightToReside2PersonalProfileHasNoAddressAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "profileId",
+            "name": "ProfileId"
+          }
+        ]
+      }
+    },
+    "RightToReside2WrongNumberOfFilesAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_request"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_request",
+      "x-ms-enum": {
+        "name": "RightToReside2WrongNumberOfFilesAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_request",
+            "name": "InvalidRequest"
+          }
+        ]
+      }
+    },
+    "RightToReside2WrongNumberOfFilesAllOf2ErrorsItemRef": {
+      "enum": [
+        "files"
+      ],
+      "type": "string",
+      "x-client-original-const": "files",
+      "x-ms-enum": {
+        "name": "RightToReside2WrongNumberOfFilesAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "files",
+            "name": "Files"
+          }
+        ]
+      }
+    },
+    "RightToReside2FileNotFoundAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_request"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_request",
+      "x-ms-enum": {
+        "name": "RightToReside2FileNotFoundAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_request",
+            "name": "InvalidRequest"
+          }
+        ]
+      }
+    },
+    "RightToReside2FileNotFoundAllOf2ErrorsItemRef": {
+      "enum": [
+        "files"
+      ],
+      "type": "string",
+      "x-client-original-const": "files",
+      "x-ms-enum": {
+        "name": "RightToReside2FileNotFoundAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "files",
+            "name": "Files"
+          }
+        ]
+      }
+    },
+    "RightToReside2UnsupportedFileTypeAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_value"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_value",
+      "x-ms-enum": {
+        "name": "RightToReside2UnsupportedFileTypeAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_value",
+            "name": "InvalidValue"
+          }
+        ]
+      }
+    },
+    "RightToReside2UnsupportedFileTypeAllOf2ErrorsItemRef": {
+      "enum": [
+        "files"
+      ],
+      "type": "string",
+      "x-client-original-const": "files",
+      "x-ms-enum": {
+        "name": "RightToReside2UnsupportedFileTypeAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "files",
+            "name": "Files"
+          }
+        ]
+      }
+    },
+    "RightToReside2MissingFrontSideFileNameAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_request"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_request",
+      "x-ms-enum": {
+        "name": "RightToReside2MissingFrontSideFileNameAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_request",
+            "name": "InvalidRequest"
+          }
+        ]
+      }
+    },
+    "FrontSideFileNameRefEnum": {
+      "enum": [
+        "frontSideFileName"
+      ],
+      "type": "string",
+      "x-client-original-const": "frontSideFileName",
+      "x-ms-enum": {
+        "name": "FrontSideFileNameRefEnum",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "frontSideFileName",
+            "name": "FrontSideFileName"
+          }
+        ]
+      }
+    },
+    "RightToReside2MissingBackSideFileNameAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_request"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_request",
+      "x-ms-enum": {
+        "name": "RightToReside2MissingBackSideFileNameAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_request",
+            "name": "InvalidRequest"
+          }
+        ]
+      }
+    },
+    "RightToReside2MissingBackSideFileNameAllOf2ErrorsItemRef": {
+      "enum": [
+        "backSideFileName"
+      ],
+      "type": "string",
+      "x-client-original-const": "backSideFileName",
+      "x-ms-enum": {
+        "name": "RightToReside2MissingBackSideFileNameAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "backSideFileName",
+            "name": "BackSideFileName"
+          }
+        ]
+      }
+    },
+    "RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_request"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_request",
+      "x-ms-enum": {
+        "name": "RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_request",
+            "name": "InvalidRequest"
+          }
+        ]
+      }
+    },
+    "RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItemRef": {
+      "enum": [
+        "backSideFileName"
+      ],
+      "type": "string",
+      "x-client-original-const": "backSideFileName",
+      "x-ms-enum": {
+        "name": "RightToReside2SameFrontAndBackSideFileNameAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "backSideFileName",
+            "name": "BackSideFileName"
+          }
+        ]
+      }
+    },
+    "RightToReside2MissingShareCodeAllOf2ErrorsItemCode": {
+      "enum": [
+        "missing_value"
+      ],
+      "type": "string",
+      "x-client-original-const": "missing_value",
+      "x-ms-enum": {
+        "name": "RightToReside2MissingShareCodeAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "missing_value",
+            "name": "MissingValue"
+          }
+        ]
+      }
+    },
+    "ShareCodeRef": {
+      "enum": [
+        "shareCode"
+      ],
+      "type": "string",
+      "x-client-original-const": "shareCode",
+      "x-ms-enum": {
+        "name": "ShareCodeRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "shareCode",
+            "name": "ShareCode"
+          }
+        ]
+      }
+    },
+    "InvalidFormatCode": {
+      "enum": [
+        "invalid_format"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_format",
+      "x-ms-enum": {
+        "name": "InvalidFormatCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_format",
+            "name": "InvalidFormat"
+          }
+        ]
+      }
+    },
+    "RightToReside2InvalidShareCodeAllOf2ErrorsItemRef": {
+      "enum": [
+        "shareCode"
+      ],
+      "type": "string",
+      "x-client-original-const": "shareCode",
+      "x-ms-enum": {
+        "name": "RightToReside2InvalidShareCodeAllOf2ErrorsItemRef",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "shareCode",
+            "name": "ShareCode"
+          }
+        ]
+      }
+    },
+    "RightToReside2FilesSentWithShareCodeAllOf2ErrorsItemCode": {
+      "enum": [
+        "invalid_request"
+      ],
+      "type": "string",
+      "x-client-original-const": "invalid_request",
+      "x-ms-enum": {
+        "name": "RightToReside2FilesSentWithShareCodeAllOf2ErrorsItemCode",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "invalid_request",
+            "name": "InvalidRequest"
+          }
+        ]
+      }
+    },
+    "RightToReside2FilesSentWithShareCodeAllOf2ErrorsItemRef": {
+      "enum": [
+        "files"
+      ],
+      "type": "string",
+      "x-client-original-const": "files",
+      "x-ms-enum": {
+        "name": "RightToReside2FilesSentWithShareCodeAllOf2ErrorsItemRef",
         "modelAsString": false,
         "values": [
           {

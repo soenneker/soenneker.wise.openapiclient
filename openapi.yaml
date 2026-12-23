@@ -10228,6 +10228,7 @@ paths:
           "LEGAL_ENTITY_SHAREHOLDER",
           "PERSONAL_PROOF_OF_ADDRESS",
           "PROOF_OF_TRADING_ADDRESS",
+          "RIGHT_TO_RESIDE",
           "SOURCE_OF_FUNDS",
           "SOURCE_OF_WEALTH",
           "SOURCE_OF_WEALTH_INFO",
@@ -10302,6 +10303,7 @@ paths:
               - LEGAL_ENTITY_SHAREHOLDER
               - PERSONAL_PROOF_OF_ADDRESS
               - PROOF_OF_TRADING_ADDRESS
+              - RIGHT_TO_RESIDE
               - SOURCE_OF_FUNDS
               - SOURCE_OF_WEALTH
               - SOURCE_OF_WEALTH_INFO
@@ -10744,54 +10746,90 @@ paths:
                   $ref: '#/components/examples/unknown-requirement-type-29'
                 proof-of-trading-address--no-files-or-submission-data:
                   $ref: '#/components/examples/no-files-or-submission-data-29'
-                source-of-funds--missing-submission-data:
+                right-to-reside--invalid-document-type:
+                  $ref: '#/components/examples/invalid-document-type-3'
+                right-to-reside--invalid-issuing-country:
+                  $ref: '#/components/examples/invalid-issuing-country-2'
+                right-to-reside--personal-profile-without-address:
+                  $ref: '#/components/examples/personal-profile-without-address'
+                right-to-reside--wrong-number-of-files:
+                  $ref: '#/components/examples/wrong-number-of-files'
+                right-to-reside--file-not-found:
+                  $ref: '#/components/examples/file-not-found-4'
+                right-to-reside--unsupported-file-type:
+                  $ref: '#/components/examples/unsupported-file-type'
+                right-to-reside--missing-front-side-file-name:
+                  $ref: '#/components/examples/missing-front-side-file-name-2'
+                right-to-reside--missing-back-side-file-name:
+                  $ref: '#/components/examples/missing-back-side-file-name-2'
+                right-to-reside--same-front-and-back-side-file-name:
+                  $ref: '#/components/examples/same-front-and-back-side-file-name'
+                right-to-reside--missing-share-code:
+                  $ref: '#/components/examples/missing-share-code'
+                right-to-reside--invalid-share-code:
+                  $ref: '#/components/examples/invalid-share-code'
+                right-to-reside--files-with-share-code:
+                  $ref: '#/components/examples/files-with-share-code'
+                right-to-reside--missing-submission-data:
                   $ref: '#/components/examples/missing-submission-data-30'
-                source-of-funds--invalid-submission-data:
+                right-to-reside--invalid-submission-data:
                   $ref: '#/components/examples/invalid-submission-data-24'
-                source-of-funds--missing-kyc-review-id:
+                right-to-reside--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-30'
-                source-of-funds--kyc-review-not-accepting-submissions:
+                right-to-reside--kyc-review-not-accepting-submissions:
                   $ref: '#/components/examples/kyc-review-not-accepting-submissions-30'
-                source-of-funds--unknown-requirement-type:
+                right-to-reside--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-30'
-                source-of-funds--no-files-or-submission-data:
+                right-to-reside--no-files-or-submission-data:
                   $ref: '#/components/examples/no-files-or-submission-data-30'
-                source-of-wealth--missing-submission-data:
+                source-of-funds--missing-submission-data:
                   $ref: '#/components/examples/missing-submission-data-31'
-                source-of-wealth--missing-kyc-review-id:
-                  $ref: '#/components/examples/missing-kyc-review-id-31'
-                source-of-wealth--kyc-review-not-accepting-submissions:
-                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-31'
-                source-of-wealth--unknown-requirement-type:
-                  $ref: '#/components/examples/unknown-requirement-type-31'
-                source-of-wealth--no-files-or-submission-data:
-                  $ref: '#/components/examples/no-files-or-submission-data-31'
-                source-of-wealth-info--missing-submission-data:
-                  $ref: '#/components/examples/missing-submission-data-32'
-                source-of-wealth-info--invalid-submission-data:
+                source-of-funds--invalid-submission-data:
                   $ref: '#/components/examples/invalid-submission-data-25'
-                source-of-wealth-info--missing-kyc-review-id:
+                source-of-funds--missing-kyc-review-id:
+                  $ref: '#/components/examples/missing-kyc-review-id-31'
+                source-of-funds--kyc-review-not-accepting-submissions:
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-31'
+                source-of-funds--unknown-requirement-type:
+                  $ref: '#/components/examples/unknown-requirement-type-31'
+                source-of-funds--no-files-or-submission-data:
+                  $ref: '#/components/examples/no-files-or-submission-data-31'
+                source-of-wealth--missing-submission-data:
+                  $ref: '#/components/examples/missing-submission-data-32'
+                source-of-wealth--missing-kyc-review-id:
                   $ref: '#/components/examples/missing-kyc-review-id-32'
-                source-of-wealth-info--kyc-review-not-accepting-submissions:
+                source-of-wealth--kyc-review-not-accepting-submissions:
                   $ref: '#/components/examples/kyc-review-not-accepting-submissions-32'
-                source-of-wealth-info--unknown-requirement-type:
+                source-of-wealth--unknown-requirement-type:
                   $ref: '#/components/examples/unknown-requirement-type-32'
-                source-of-wealth-info--no-files-or-submission-data:
+                source-of-wealth--no-files-or-submission-data:
                   $ref: '#/components/examples/no-files-or-submission-data-32'
+                source-of-wealth-info--missing-submission-data:
+                  $ref: '#/components/examples/missing-submission-data-33'
+                source-of-wealth-info--invalid-submission-data:
+                  $ref: '#/components/examples/invalid-submission-data-26'
+                source-of-wealth-info--missing-kyc-review-id:
+                  $ref: '#/components/examples/missing-kyc-review-id-33'
+                source-of-wealth-info--kyc-review-not-accepting-submissions:
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-33'
+                source-of-wealth-info--unknown-requirement-type:
+                  $ref: '#/components/examples/unknown-requirement-type-33'
+                source-of-wealth-info--no-files-or-submission-data:
+                  $ref: '#/components/examples/no-files-or-submission-data-33'
                 source-of-wealth-info--amount-zero-or-negative:
                   $ref: '#/components/examples/amount-zero-or-negative-5'
                 source-of-wealth-proof--missing-submission-data:
-                  $ref: '#/components/examples/missing-submission-data-33'
+                  $ref: '#/components/examples/missing-submission-data-34'
                 source-of-wealth-proof--invalid-submission-data:
-                  $ref: '#/components/examples/invalid-submission-data-26'
+                  $ref: '#/components/examples/invalid-submission-data-27'
                 source-of-wealth-proof--missing-kyc-review-id:
-                  $ref: '#/components/examples/missing-kyc-review-id-33'
+                  $ref: '#/components/examples/missing-kyc-review-id-34'
                 source-of-wealth-proof--kyc-review-not-accepting-submissions:
-                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-33'
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-34'
                 source-of-wealth-proof--unknown-requirement-type:
-                  $ref: '#/components/examples/unknown-requirement-type-33'
+                  $ref: '#/components/examples/unknown-requirement-type-34'
                 source-of-wealth-proof--no-files-or-submission-data:
-                  $ref: '#/components/examples/no-files-or-submission-data-33'
+                  $ref: '#/components/examples/no-files-or-submission-data-34'
                 ssn-declaration--invalid-ssn:
                   $ref: '#/components/examples/invalid-ssn'
                 ssn-declaration--ssn-not-verified:
@@ -10799,47 +10837,47 @@ paths:
                 ssn-declaration--invalid-ssn-unavailable-reason:
                   $ref: '#/components/examples/invalid-ssn-unavailable-reason'
                 ssn-declaration--missing-submission-data:
-                  $ref: '#/components/examples/missing-submission-data-34'
+                  $ref: '#/components/examples/missing-submission-data-35'
                 ssn-declaration--invalid-submission-data:
-                  $ref: '#/components/examples/invalid-submission-data-27'
+                  $ref: '#/components/examples/invalid-submission-data-28'
                 ssn-declaration--missing-kyc-review-id:
-                  $ref: '#/components/examples/missing-kyc-review-id-34'
+                  $ref: '#/components/examples/missing-kyc-review-id-35'
                 ssn-declaration--kyc-review-not-accepting-submissions:
-                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-34'
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-35'
                 ssn-declaration--unknown-requirement-type:
-                  $ref: '#/components/examples/unknown-requirement-type-34'
+                  $ref: '#/components/examples/unknown-requirement-type-35'
                 ssn-declaration--no-files-or-submission-data:
-                  $ref: '#/components/examples/no-files-or-submission-data-34'
+                  $ref: '#/components/examples/no-files-or-submission-data-35'
                 tax-residency--invalid-golden-visa-declaration:
                   $ref: '#/components/examples/invalid-golden-visa-declaration'
                 tax-residency--missing-submission-data:
-                  $ref: '#/components/examples/missing-submission-data-35'
+                  $ref: '#/components/examples/missing-submission-data-36'
                 tax-residency--invalid-submission-data:
-                  $ref: '#/components/examples/invalid-submission-data-28'
+                  $ref: '#/components/examples/invalid-submission-data-29'
                 tax-residency--missing-kyc-review-id:
-                  $ref: '#/components/examples/missing-kyc-review-id-35'
+                  $ref: '#/components/examples/missing-kyc-review-id-36'
                 tax-residency--kyc-review-not-accepting-submissions:
-                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-35'
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-36'
                 tax-residency--unknown-requirement-type:
-                  $ref: '#/components/examples/unknown-requirement-type-35'
+                  $ref: '#/components/examples/unknown-requirement-type-36'
                 tax-residency--no-files-or-submission-data:
-                  $ref: '#/components/examples/no-files-or-submission-data-35'
+                  $ref: '#/components/examples/no-files-or-submission-data-36'
                 use-case-countries--missing-use-case-countries:
                   $ref: '#/components/examples/missing-use-case-countries'
                 use-case-countries--invalid-country-codes:
                   $ref: '#/components/examples/invalid-country-codes'
                 use-case-countries--missing-submission-data:
-                  $ref: '#/components/examples/missing-submission-data-36'
+                  $ref: '#/components/examples/missing-submission-data-37'
                 use-case-countries--invalid-submission-data:
-                  $ref: '#/components/examples/invalid-submission-data-29'
+                  $ref: '#/components/examples/invalid-submission-data-30'
                 use-case-countries--missing-kyc-review-id:
-                  $ref: '#/components/examples/missing-kyc-review-id-36'
+                  $ref: '#/components/examples/missing-kyc-review-id-37'
                 use-case-countries--kyc-review-not-accepting-submissions:
-                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-36'
+                  $ref: '#/components/examples/kyc-review-not-accepting-submissions-37'
                 use-case-countries--unknown-requirement-type:
-                  $ref: '#/components/examples/unknown-requirement-type-36'
+                  $ref: '#/components/examples/unknown-requirement-type-37'
                 use-case-countries--no-files-or-submission-data:
-                  $ref: '#/components/examples/no-files-or-submission-data-36'
+                  $ref: '#/components/examples/no-files-or-submission-data-37'
           headers:
             X-External-Correlation-Id:
               $ref: '#/components/headers/X-External-Correlation-Id'
@@ -34764,6 +34802,202 @@ components:
             ["document.pdf"]
 
             ```
+    right-to-reside:
+      title: RIGHT_TO_RESIDE
+      description: >
+        Evidence that the customer has the legal right to live in the country
+        recorded in their personal profile's address.
+
+
+        Submit either a document or, for a customer living in the UK, a UK eVisa
+        share code. Select **Document upload** or **UK eVisa share code** to see
+        the required fields.
+
+
+        For a business KYC review, we record the evidence on the linked business
+        representative's personal profile. The personal profile must have an
+        address.
+
+
+        For accepted document types and issuing countries, see the [KYC
+        requirement
+        types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types)
+        guide.
+      type: object
+      anyOf:
+        - title: Document upload
+          description: >-
+            Submit a document that shows the customer's right to reside. Upload
+            the document in `files`, with file names matching
+            `frontSideFileName` and `backSideFileName`.
+          type: object
+          required:
+            - submissionData
+            - files
+          properties:
+            submissionData:
+              description: |
+                ```json {% title="Example" %}
+                {
+                  "data": {
+                    "documentType": "PASSPORT",
+                    "issuingCountry": "PL",
+                    "frontSideFileName": "passport.jpg"
+                  },
+                  "version": "V1",
+                  "kycReviewId": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+                }
+                ```
+              type: object
+              required:
+                - data
+                - version
+                - kycReviewId
+              properties:
+                data:
+                  type: object
+                  required:
+                    - documentType
+                    - issuingCountry
+                    - frontSideFileName
+                  properties:
+                    documentType:
+                      type: string
+                      description: >-
+                        The type of document. Which values are accepted depends
+                        on the customer's country of residence. `WORK_PERMIT` is
+                        accepted for some countries only.
+                      enum:
+                        - PASSPORT
+                        - ID_CARD
+                        - RESIDENCE_PERMIT
+                        - VISA
+                        - REFUGEE_IDENTITY_DOCUMENT
+                        - WORK_PERMIT
+                      example: PASSPORT
+                    issuingCountry:
+                      type: string
+                      description: >-
+                        The country that issued the document, as an uppercase
+                        ISO 3166-1 alpha-2 country code (for example, `PL`). The
+                        accepted countries depend on the customer's country of
+                        residence.
+                      pattern: ^[A-Z]{2}$
+                      example: PL
+                    frontSideFileName:
+                      type: string
+                      description: >-
+                        The file name of the front side of the document. If you
+                        upload only one file, use its name. Must exactly match
+                        the name of an uploaded file.
+                      example: passport.jpg
+                    backSideFileName:
+                      type: string
+                      description: >-
+                        The file name of the back side of the document. Required
+                        if the document type has a front and back side, and it
+                        must be different from `frontSideFileName`. Must exactly
+                        match the name of an uploaded file.
+                      example: id_card_back.jpg
+                version:
+                  $ref: '#/components/schemas/version'
+                kycReviewId:
+                  $ref: '#/components/schemas/kyc-review-id'
+            files:
+              type: array
+              minItems: 1
+              maxItems: 2
+              items:
+                type: string
+                format: binary
+              examples:
+                - - passport.jpg
+              description: >
+                Upload 1 file, or 2 files for a document type with a front and
+                back side. The file names must match `frontSideFileName` and
+                `backSideFileName`.
+
+
+                Accepted file types: `image/png` (`.png`) and `image/jpeg`
+                (`.jpg` or `.jpeg`). For `VISA` you can also upload
+                `application/pdf` (`.pdf`). The content type must match the file
+                extension.
+
+
+                ```json {% title="Example" %}
+
+                ["passport.jpg"]
+
+                ```
+
+
+                {% admonition type="warning" name="File names must match" %}
+
+                File names in `submissionData` must exactly match the names of
+                the uploaded files, including case. Use lowercase file
+                extensions: `.png`, `.jpg`, `.jpeg` or `.pdf`.
+
+                {% /admonition %}
+        - title: UK eVisa share code
+          description: >-
+            For a customer residing in the UK, submit the customer's UK eVisa
+            share code instead of a document. No files are needed, and files are
+            rejected.
+          type: object
+          required:
+            - submissionData
+          properties:
+            submissionData:
+              description: |
+                ```json {% title="Example" %}
+                {
+                  "data": {
+                    "documentType": "EVISA_SHARE_CODE",
+                    "issuingCountry": "GB",
+                    "shareCode": "S12AB34CD"
+                  },
+                  "version": "V1",
+                  "kycReviewId": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
+                }
+                ```
+              type: object
+              required:
+                - data
+                - version
+                - kycReviewId
+              properties:
+                data:
+                  type: object
+                  required:
+                    - documentType
+                    - issuingCountry
+                    - shareCode
+                  properties:
+                    documentType:
+                      type: string
+                      enum:
+                        - EVISA_SHARE_CODE
+                      example: EVISA_SHARE_CODE
+                    issuingCountry:
+                      type: string
+                      description: >-
+                        The country that issued the eVisa, as an uppercase ISO
+                        3166-1 alpha-2 country code (for example, `GB`). The
+                        accepted countries depend on the customer's country of
+                        residence.
+                      pattern: ^[A-Z]{2}$
+                      example: GB
+                    shareCode:
+                      type: string
+                      description: >-
+                        The customer's UK eVisa share code. It has 9 characters
+                        and starts with `S`, for example `S12AB34CD`.
+                      pattern: ^[sS][a-zA-Z0-9]{8}$
+                      example: S12AB34CD
+                version:
+                  $ref: '#/components/schemas/version'
+                kycReviewId:
+                  $ref: '#/components/schemas/kyc-review-id'
     source-of-funds:
       title: SOURCE_OF_FUNDS
       description: >
@@ -35693,6 +35927,7 @@ components:
         - $ref: '#/components/schemas/legal-entity-shareholder'
         - $ref: '#/components/schemas/personal-proof-of-address'
         - $ref: '#/components/schemas/proof-of-trading-address'
+        - $ref: '#/components/schemas/right-to-reside'
         - $ref: '#/components/schemas/source-of-funds'
         - $ref: '#/components/schemas/source-of-wealth'
         - $ref: '#/components/schemas/source-of-wealth-info'
@@ -37585,6 +37820,362 @@ components:
                 errors:
                   type: array
                   maxItems: 0
+    right-to-reside-2:
+      title: RIGHT_TO_RESIDE
+      description: >
+        Returns all validation errors together in one `errors` array. Each error
+        has the `ref` of the field it applies to.
+      anyOf:
+        - title: Invalid document type
+          description: >
+            `invalid_value` on `documentType`, with the message `Invalid
+            documentType provided for a customer residing in GB`.
+
+
+            The `documentType` isn't accepted for the customer's country of
+            residence. The message ends with the country code.
+
+
+            `attributes.acceptedValues`: the document types accepted for that
+            country.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_value
+                      ref:
+                        type: string
+                        const: documentType
+                      detail:
+                        type: string
+                      attributes:
+                        type: object
+                        properties:
+                          acceptedValues:
+                            type: array
+                            items:
+                              type: string
+        - title: Invalid issuing country
+          description: >
+            `invalid_value` on `issuingCountry`, with the message `Invalid
+            issuingCountry provided for a customer residing in GB`.
+
+
+            The `issuingCountry` isn't accepted for the customer's country of
+            residence. The message ends with the country code.
+
+
+            `attributes.acceptedValues`: the country codes accepted for that
+            country.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_value
+                      ref:
+                        type: string
+                        const: issuingCountry
+                      detail:
+                        type: string
+                      attributes:
+                        type: object
+                        properties:
+                          acceptedValues:
+                            type: array
+                            items:
+                              type: string
+        - title: Personal profile has no address
+          description: >
+            `invalid_request` on `profileId`, with the message `The customer's
+            residence country is unknown, add an address to the customer's
+            personal profile`.
+
+
+            The customer's personal profile has no address, so Wise can't tell
+            which documents are accepted. Add an address to the personal
+            profile, then submit again.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_request
+                      ref:
+                        type: string
+                        const: profileId
+                      detail:
+                        type: string
+        - title: Wrong number of files
+          description: >
+            `invalid_request` on `files`, with the message `Exactly 1 file(s)
+            must be submitted for documentType PASSPORT`.
+
+
+            You uploaded a different number of files than the document type
+            needs. The message says how many.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_request
+                      ref:
+                        type: string
+                        const: files
+                      detail:
+                        type: string
+        - title: File not found
+          description: >
+            `invalid_request` on `files`, with the message `No file was provided
+            with the specified fileName: passport.jpg`.
+
+
+            None of the uploaded files has the name you gave in
+            `frontSideFileName` or `backSideFileName`.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_request
+                      ref:
+                        type: string
+                        const: files
+                      detail:
+                        type: string
+        - title: Unsupported file type
+          description: >
+            `invalid_value` on `files`, with the message `File passport.pdf has
+            unsupported content type application/pdf for documentType PASSPORT`.
+
+
+            A file has a content type that isn't accepted for the document type.
+            Only `VISA` accepts PDF.
+
+
+            `attributes.acceptedValues`: the accepted content types.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_value
+                      ref:
+                        type: string
+                        const: files
+                      detail:
+                        type: string
+                      attributes:
+                        type: object
+                        properties:
+                          acceptedValues:
+                            type: array
+                            items:
+                              type: string
+        - title: Missing front side file name
+          description: >
+            `invalid_request` on `frontSideFileName`, with the message
+            `frontSideFileName field is missing in the request`.
+
+
+            You submitted a document without `frontSideFileName`.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_request
+                      ref:
+                        type: string
+                        const: frontSideFileName
+                      detail:
+                        type: string
+        - title: Missing back side file name
+          description: >
+            `invalid_request` on `backSideFileName`, with the message
+            `backSideFileName field is missing in the request, documentType
+            ID_CARD has two sides`.
+
+
+            The document type has a front and back side, and `backSideFileName`
+            is missing.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_request
+                      ref:
+                        type: string
+                        const: backSideFileName
+                      detail:
+                        type: string
+        - title: Same front and back side file name
+          description: >
+            `invalid_request` on `backSideFileName`, with the message
+            `backSideFileName must be different from frontSideFileName`.
+
+
+            `backSideFileName` is the same as `frontSideFileName`.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_request
+                      ref:
+                        type: string
+                        const: backSideFileName
+                      detail:
+                        type: string
+        - title: Missing share code
+          description: >
+            `missing_value` on `shareCode`, with the message `shareCode field is
+            missing in the request, documentType EVISA_SHARE_CODE requires it`.
+
+
+            You used `EVISA_SHARE_CODE` without a `shareCode`.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: missing_value
+                      ref:
+                        type: string
+                        const: shareCode
+                      detail:
+                        type: string
+        - title: Invalid share code
+          description: >
+            `invalid_format` on `shareCode`, with the message `shareCode is
+            invalid`.
+
+
+            The `shareCode` doesn't have the format of a UK eVisa share code:
+            `S` followed by 8 letters or digits.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_format
+                      ref:
+                        type: string
+                        const: shareCode
+                      detail:
+                        type: string
+        - title: Files sent with share code
+          description: >
+            `invalid_request` on `files`, with the message `files must not be
+            submitted for documentType EVISA_SHARE_CODE`.
+
+
+            You sent files or file names with `EVISA_SHARE_CODE`.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                errors:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        const: invalid_request
+                      ref:
+                        type: string
+                        const: files
+                      detail:
+                        type: string
+        - $ref: '#/components/schemas/missing-submission-data'
+        - $ref: '#/components/schemas/invalid-submission-data'
+        - $ref: '#/components/schemas/missing-kyc-review-id'
+        - $ref: '#/components/schemas/kyc-review-not-accepting-submissions'
+        - $ref: '#/components/schemas/unknown-requirement-type'
+        - title: No files or submission data
+          description: >
+            `errors` is empty, and `detail` is `No files or submissionData is
+            submitted`: you sent neither `submissionData.data` nor files.
+          allOf:
+            - $ref: '#/components/schemas/validation-error'
+            - type: object
+              properties:
+                detail:
+                  type: string
+                  const: No files or submissionData is submitted
+                errors:
+                  type: array
+                  maxItems: 0
     source-of-funds-2:
       title: SOURCE_OF_FUNDS
       anyOf:
@@ -37985,6 +38576,7 @@ components:
         - $ref: '#/components/schemas/legal-entity-shareholder-2'
         - $ref: '#/components/schemas/personal-proof-of-address-2'
         - $ref: '#/components/schemas/proof-of-trading-address-2'
+        - $ref: '#/components/schemas/right-to-reside-2'
         - $ref: '#/components/schemas/source-of-funds-2'
         - $ref: '#/components/schemas/source-of-wealth-2'
         - $ref: '#/components/schemas/source-of-wealth-info-2'
@@ -56524,7 +57116,264 @@ components:
         detail: No files or submissionData is submitted
         instance: /v2/profiles/{profileId}/kyc-requirements/PROOF_OF_TRADING_ADDRESS
         errors: []
+    invalid-document-type-3:
+      summary: 'RIGHT_TO_RESIDE: Invalid document type'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_value
+            ref: documentType
+            detail: Invalid documentType provided for a customer residing in GB
+            attributes:
+              acceptedValues:
+                - PASSPORT
+                - EVISA_SHARE_CODE
+                - VISA
+    invalid-issuing-country-2:
+      summary: 'RIGHT_TO_RESIDE: Invalid issuing country'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_value
+            ref: issuingCountry
+            detail: Invalid issuingCountry provided for a customer residing in GB
+            attributes:
+              acceptedValues:
+                - AT
+                - BE
+                - BG
+                - BL
+                - CH
+                - CY
+                - CZ
+                - DE
+                - DK
+                - EE
+                - ES
+                - FI
+                - FR
+                - GB
+                - GF
+                - GP
+                - GR
+                - HR
+                - HU
+                - IE
+                - IS
+                - IT
+                - LI
+                - LT
+                - LU
+                - LV
+                - MF
+                - MQ
+                - MT
+                - NL
+                - 'NO'
+                - PL
+                - PT
+                - RE
+                - RO
+                - SE
+                - SI
+                - SK
+                - YT
+    personal-profile-without-address:
+      summary: 'RIGHT_TO_RESIDE: Personal profile has no address'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: profileId
+            detail: >-
+              The customer's residence country is unknown, add an address to the
+              customer's personal profile
+    wrong-number-of-files:
+      summary: 'RIGHT_TO_RESIDE: Wrong number of files'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: files
+            detail: Exactly 1 file(s) must be submitted for documentType PASSPORT
+    file-not-found-4:
+      summary: 'RIGHT_TO_RESIDE: File not found'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: files
+            detail: 'No file was provided with the specified fileName: passport.jpg'
+    unsupported-file-type:
+      summary: 'RIGHT_TO_RESIDE: Unsupported file type'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_value
+            ref: files
+            detail: >-
+              File passport.pdf has unsupported content type application/pdf for
+              documentType PASSPORT
+            attributes:
+              acceptedValues:
+                - image/jpeg
+                - image/jpg
+                - image/png
+    missing-front-side-file-name-2:
+      summary: 'RIGHT_TO_RESIDE: Missing front side file name'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: frontSideFileName
+            detail: frontSideFileName field is missing in the request
+    missing-back-side-file-name-2:
+      summary: 'RIGHT_TO_RESIDE: Missing back side file name'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: backSideFileName
+            detail: >-
+              backSideFileName field is missing in the request, documentType
+              ID_CARD has two sides
+    same-front-and-back-side-file-name:
+      summary: 'RIGHT_TO_RESIDE: Same front and back side file name'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: backSideFileName
+            detail: backSideFileName must be different from frontSideFileName
+    missing-share-code:
+      summary: 'RIGHT_TO_RESIDE: Missing share code'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: missing_value
+            ref: shareCode
+            detail: >-
+              shareCode field is missing in the request, documentType
+              EVISA_SHARE_CODE requires it
+    invalid-share-code:
+      summary: 'RIGHT_TO_RESIDE: Invalid share code'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_format
+            ref: shareCode
+            detail: shareCode is invalid
+    files-with-share-code:
+      summary: 'RIGHT_TO_RESIDE: Files sent with share code'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: files
+            detail: files must not be submitted for documentType EVISA_SHARE_CODE
     missing-submission-data-30:
+      summary: 'RIGHT_TO_RESIDE: Missing submission data'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_value
+            ref: submissionData
+            detail: submissionData must not be empty
+    invalid-submission-data-24:
+      summary: 'RIGHT_TO_RESIDE: Invalid submission data'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_request
+            ref: submissionData
+            detail: submitted data is invalid
+    missing-kyc-review-id-30:
+      summary: 'RIGHT_TO_RESIDE: Missing KYC review ID'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_value
+            ref: submissionData.kycReviewId
+            detail: kycReviewId must not be empty
+    kyc-review-not-accepting-submissions-30:
+      summary: 'RIGHT_TO_RESIDE: KYC review not accepting submissions'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_value
+            ref: kycReview.status
+            detail: >-
+              KYC Requirements can only be provided if the KycReview status is
+              WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
+    unknown-requirement-type-30:
+      summary: 'RIGHT_TO_RESIDE: Unknown requirement type'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors:
+          - code: invalid_value
+            ref: requirementKey
+            detail: 'Unknown requirement key: {requirementKey}'
+    no-files-or-submission-data-30:
+      summary: 'RIGHT_TO_RESIDE: No files or submission data'
+      value:
+        type: /errors/types/validation
+        title: Validation Error
+        status: 400
+        detail: No files or submissionData is submitted
+        instance: /v2/profiles/{profileId}/kyc-requirements/RIGHT_TO_RESIDE
+        errors: []
+    missing-submission-data-31:
       summary: 'SOURCE_OF_FUNDS: Missing submission data'
       value:
         type: /errors/types/validation
@@ -56535,7 +57384,7 @@ components:
           - code: invalid_value
             ref: submissionData
             detail: submissionData must not be empty
-    invalid-submission-data-24:
+    invalid-submission-data-25:
       summary: 'SOURCE_OF_FUNDS: Invalid submission data'
       value:
         type: /errors/types/validation
@@ -56546,7 +57395,7 @@ components:
           - code: invalid_request
             ref: submissionData
             detail: submitted data is invalid
-    missing-kyc-review-id-30:
+    missing-kyc-review-id-31:
       summary: 'SOURCE_OF_FUNDS: Missing KYC review ID'
       value:
         type: /errors/types/validation
@@ -56557,7 +57406,7 @@ components:
           - code: invalid_value
             ref: submissionData.kycReviewId
             detail: kycReviewId must not be empty
-    kyc-review-not-accepting-submissions-30:
+    kyc-review-not-accepting-submissions-31:
       summary: 'SOURCE_OF_FUNDS: KYC review not accepting submissions'
       value:
         type: /errors/types/validation
@@ -56570,7 +57419,7 @@ components:
             detail: >-
               KYC Requirements can only be provided if the KycReview status is
               WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
-    unknown-requirement-type-30:
+    unknown-requirement-type-31:
       summary: 'SOURCE_OF_FUNDS: Unknown requirement type'
       value:
         type: /errors/types/validation
@@ -56581,7 +57430,7 @@ components:
           - code: invalid_value
             ref: requirementKey
             detail: 'Unknown requirement key: {requirementKey}'
-    no-files-or-submission-data-30:
+    no-files-or-submission-data-31:
       summary: 'SOURCE_OF_FUNDS: No files or submission data'
       value:
         type: /errors/types/validation
@@ -56590,7 +57439,7 @@ components:
         detail: No files or submissionData is submitted
         instance: /v2/profiles/{profileId}/kyc-requirements/SOURCE_OF_FUNDS
         errors: []
-    missing-submission-data-31:
+    missing-submission-data-32:
       summary: 'SOURCE_OF_WEALTH: Missing submission data'
       value:
         type: /errors/types/validation
@@ -56601,7 +57450,7 @@ components:
           - code: invalid_value
             ref: submissionData
             detail: submissionData must not be empty
-    missing-kyc-review-id-31:
+    missing-kyc-review-id-32:
       summary: 'SOURCE_OF_WEALTH: Missing KYC review ID'
       value:
         type: /errors/types/validation
@@ -56612,7 +57461,7 @@ components:
           - code: invalid_value
             ref: submissionData.kycReviewId
             detail: kycReviewId must not be empty
-    kyc-review-not-accepting-submissions-31:
+    kyc-review-not-accepting-submissions-32:
       summary: 'SOURCE_OF_WEALTH: KYC review not accepting submissions'
       value:
         type: /errors/types/validation
@@ -56625,7 +57474,7 @@ components:
             detail: >-
               KYC Requirements can only be provided if the KycReview status is
               WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
-    unknown-requirement-type-31:
+    unknown-requirement-type-32:
       summary: 'SOURCE_OF_WEALTH: Unknown requirement type'
       value:
         type: /errors/types/validation
@@ -56636,7 +57485,7 @@ components:
           - code: invalid_value
             ref: requirementKey
             detail: 'Unknown requirement key: {requirementKey}'
-    no-files-or-submission-data-31:
+    no-files-or-submission-data-32:
       summary: 'SOURCE_OF_WEALTH: No files or submission data'
       value:
         type: /errors/types/validation
@@ -56645,7 +57494,7 @@ components:
         detail: No files or submissionData is submitted
         instance: /v2/profiles/{profileId}/kyc-requirements/SOURCE_OF_WEALTH
         errors: []
-    missing-submission-data-32:
+    missing-submission-data-33:
       summary: 'SOURCE_OF_WEALTH_INFO: Missing submission data'
       value:
         type: /errors/types/validation
@@ -56656,7 +57505,7 @@ components:
           - code: invalid_value
             ref: submissionData
             detail: submissionData must not be empty
-    invalid-submission-data-25:
+    invalid-submission-data-26:
       summary: 'SOURCE_OF_WEALTH_INFO: Invalid submission data'
       value:
         type: /errors/types/validation
@@ -56667,7 +57516,7 @@ components:
           - code: invalid_request
             ref: submissionData
             detail: submitted data is invalid
-    missing-kyc-review-id-32:
+    missing-kyc-review-id-33:
       summary: 'SOURCE_OF_WEALTH_INFO: Missing KYC review ID'
       value:
         type: /errors/types/validation
@@ -56678,7 +57527,7 @@ components:
           - code: invalid_value
             ref: submissionData.kycReviewId
             detail: kycReviewId must not be empty
-    kyc-review-not-accepting-submissions-32:
+    kyc-review-not-accepting-submissions-33:
       summary: 'SOURCE_OF_WEALTH_INFO: KYC review not accepting submissions'
       value:
         type: /errors/types/validation
@@ -56691,7 +57540,7 @@ components:
             detail: >-
               KYC Requirements can only be provided if the KycReview status is
               WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
-    unknown-requirement-type-32:
+    unknown-requirement-type-33:
       summary: 'SOURCE_OF_WEALTH_INFO: Unknown requirement type'
       value:
         type: /errors/types/validation
@@ -56702,7 +57551,7 @@ components:
           - code: invalid_value
             ref: requirementKey
             detail: 'Unknown requirement key: {requirementKey}'
-    no-files-or-submission-data-32:
+    no-files-or-submission-data-33:
       summary: 'SOURCE_OF_WEALTH_INFO: No files or submission data'
       value:
         type: /errors/types/validation
@@ -56720,7 +57569,7 @@ components:
         detail: Amount must be greater than zero.
         instance: /v2/profiles/{profileId}/kyc-requirements/SOURCE_OF_WEALTH_INFO
         errors: []
-    missing-submission-data-33:
+    missing-submission-data-34:
       summary: 'SOURCE_OF_WEALTH_PROOF: Missing submission data'
       value:
         type: /errors/types/validation
@@ -56731,7 +57580,7 @@ components:
           - code: invalid_value
             ref: submissionData
             detail: submissionData must not be empty
-    invalid-submission-data-26:
+    invalid-submission-data-27:
       summary: 'SOURCE_OF_WEALTH_PROOF: Invalid submission data'
       value:
         type: /errors/types/validation
@@ -56742,7 +57591,7 @@ components:
           - code: invalid_request
             ref: submissionData
             detail: submitted data is invalid
-    missing-kyc-review-id-33:
+    missing-kyc-review-id-34:
       summary: 'SOURCE_OF_WEALTH_PROOF: Missing KYC review ID'
       value:
         type: /errors/types/validation
@@ -56753,7 +57602,7 @@ components:
           - code: invalid_value
             ref: submissionData.kycReviewId
             detail: kycReviewId must not be empty
-    kyc-review-not-accepting-submissions-33:
+    kyc-review-not-accepting-submissions-34:
       summary: 'SOURCE_OF_WEALTH_PROOF: KYC review not accepting submissions'
       value:
         type: /errors/types/validation
@@ -56766,7 +57615,7 @@ components:
             detail: >-
               KYC Requirements can only be provided if the KycReview status is
               WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
-    unknown-requirement-type-33:
+    unknown-requirement-type-34:
       summary: 'SOURCE_OF_WEALTH_PROOF: Unknown requirement type'
       value:
         type: /errors/types/validation
@@ -56777,7 +57626,7 @@ components:
           - code: invalid_value
             ref: requirementKey
             detail: 'Unknown requirement key: {requirementKey}'
-    no-files-or-submission-data-33:
+    no-files-or-submission-data-34:
       summary: 'SOURCE_OF_WEALTH_PROOF: No files or submission data'
       value:
         type: /errors/types/validation
@@ -56825,7 +57674,7 @@ components:
             attributes:
               acceptedValues:
                 - NON_US_CITIZEN
-    missing-submission-data-34:
+    missing-submission-data-35:
       summary: 'SSN_DECLARATION: Missing submission data'
       value:
         type: /errors/types/validation
@@ -56836,7 +57685,7 @@ components:
           - code: invalid_value
             ref: submissionData
             detail: submissionData must not be empty
-    invalid-submission-data-27:
+    invalid-submission-data-28:
       summary: 'SSN_DECLARATION: Invalid submission data'
       value:
         type: /errors/types/validation
@@ -56847,7 +57696,7 @@ components:
           - code: invalid_request
             ref: submissionData
             detail: submitted data is invalid
-    missing-kyc-review-id-34:
+    missing-kyc-review-id-35:
       summary: 'SSN_DECLARATION: Missing KYC review ID'
       value:
         type: /errors/types/validation
@@ -56858,7 +57707,7 @@ components:
           - code: invalid_value
             ref: submissionData.kycReviewId
             detail: kycReviewId must not be empty
-    kyc-review-not-accepting-submissions-34:
+    kyc-review-not-accepting-submissions-35:
       summary: 'SSN_DECLARATION: KYC review not accepting submissions'
       value:
         type: /errors/types/validation
@@ -56871,7 +57720,7 @@ components:
             detail: >-
               KYC Requirements can only be provided if the KycReview status is
               WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
-    unknown-requirement-type-34:
+    unknown-requirement-type-35:
       summary: 'SSN_DECLARATION: Unknown requirement type'
       value:
         type: /errors/types/validation
@@ -56882,7 +57731,7 @@ components:
           - code: invalid_value
             ref: requirementKey
             detail: 'Unknown requirement key: {requirementKey}'
-    no-files-or-submission-data-34:
+    no-files-or-submission-data-35:
       summary: 'SSN_DECLARATION: No files or submission data'
       value:
         type: /errors/types/validation
@@ -56909,7 +57758,7 @@ components:
                 - NO_OTHER_RESIDENCE
                 - WITHIN_TIME_FRAME
                 - DID_NOT_FILE_INCOME
-    missing-submission-data-35:
+    missing-submission-data-36:
       summary: 'TAX_RESIDENCY: Missing submission data'
       value:
         type: /errors/types/validation
@@ -56920,7 +57769,7 @@ components:
           - code: invalid_value
             ref: submissionData
             detail: submissionData must not be empty
-    invalid-submission-data-28:
+    invalid-submission-data-29:
       summary: 'TAX_RESIDENCY: Invalid submission data'
       value:
         type: /errors/types/validation
@@ -56931,7 +57780,7 @@ components:
           - code: invalid_request
             ref: submissionData
             detail: submitted data is invalid
-    missing-kyc-review-id-35:
+    missing-kyc-review-id-36:
       summary: 'TAX_RESIDENCY: Missing KYC review ID'
       value:
         type: /errors/types/validation
@@ -56942,7 +57791,7 @@ components:
           - code: invalid_value
             ref: submissionData.kycReviewId
             detail: kycReviewId must not be empty
-    kyc-review-not-accepting-submissions-35:
+    kyc-review-not-accepting-submissions-36:
       summary: 'TAX_RESIDENCY: KYC review not accepting submissions'
       value:
         type: /errors/types/validation
@@ -56955,7 +57804,7 @@ components:
             detail: >-
               KYC Requirements can only be provided if the KycReview status is
               WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
-    unknown-requirement-type-35:
+    unknown-requirement-type-36:
       summary: 'TAX_RESIDENCY: Unknown requirement type'
       value:
         type: /errors/types/validation
@@ -56966,7 +57815,7 @@ components:
           - code: invalid_value
             ref: requirementKey
             detail: 'Unknown requirement key: {requirementKey}'
-    no-files-or-submission-data-35:
+    no-files-or-submission-data-36:
       summary: 'TAX_RESIDENCY: No files or submission data'
       value:
         type: /errors/types/validation
@@ -56997,7 +57846,7 @@ components:
           - code: invalid_value
             ref: useCaseCountries
             detail: 'Invalid ISO3 codes: [XYZ]'
-    missing-submission-data-36:
+    missing-submission-data-37:
       summary: 'USE_CASE_COUNTRIES: Missing submission data'
       value:
         type: /errors/types/validation
@@ -57008,7 +57857,7 @@ components:
           - code: invalid_value
             ref: submissionData
             detail: submissionData must not be empty
-    invalid-submission-data-29:
+    invalid-submission-data-30:
       summary: 'USE_CASE_COUNTRIES: Invalid submission data'
       value:
         type: /errors/types/validation
@@ -57019,7 +57868,7 @@ components:
           - code: invalid_request
             ref: submissionData
             detail: submitted data is invalid
-    missing-kyc-review-id-36:
+    missing-kyc-review-id-37:
       summary: 'USE_CASE_COUNTRIES: Missing KYC review ID'
       value:
         type: /errors/types/validation
@@ -57030,7 +57879,7 @@ components:
           - code: invalid_value
             ref: submissionData.kycReviewId
             detail: kycReviewId must not be empty
-    kyc-review-not-accepting-submissions-36:
+    kyc-review-not-accepting-submissions-37:
       summary: 'USE_CASE_COUNTRIES: KYC review not accepting submissions'
       value:
         type: /errors/types/validation
@@ -57043,7 +57892,7 @@ components:
             detail: >-
               KYC Requirements can only be provided if the KycReview status is
               WAITING_CUSTOMER_INPUT or PASSED_WITH_REQUIREMENTS
-    unknown-requirement-type-36:
+    unknown-requirement-type-37:
       summary: 'USE_CASE_COUNTRIES: Unknown requirement type'
       value:
         type: /errors/types/validation
@@ -57054,7 +57903,7 @@ components:
           - code: invalid_value
             ref: requirementKey
             detail: 'Unknown requirement key: {requirementKey}'
-    no-files-or-submission-data-36:
+    no-files-or-submission-data-37:
       summary: 'USE_CASE_COUNTRIES: No files or submission data'
       value:
         type: /errors/types/validation
